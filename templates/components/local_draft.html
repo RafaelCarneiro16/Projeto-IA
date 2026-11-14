@@ -1,0 +1,13 @@
+{% load static %}
+<section class="card" aria-labelledby="draft-title" data-local-draft="{{ draft_module }}">
+  <h2 id="draft-title" class="section-title">Suas anotações locais</h2>
+  <p class="small muted mt-2 mb-5">Este texto fica somente neste navegador, sem envio ao servidor ou sincronização. Evite dados sensíveis em dispositivos compartilhados. Entrar na conta não importa estes dados automaticamente.</p>
+  <form data-draft-form>
+    <label for="local-notes" class="sr-only">Anotações</label>
+    <textarea id="local-notes" class="input-base" placeholder="Uma ideia, uma revisão, um próximo passo…" data-draft-notes maxlength="10000" rows="5" disabled></textarea>
+    <div class="actions mt-4"><button type="submit" class="btn btn-secondary btn-small" data-draft-save disabled>Salvar neste navegador</button><button type="button" class="btn btn-ghost btn-small" data-draft-clear disabled>Apagar rascunho</button></div>
+  </form>
+  <p class="small muted mt-3" data-draft-status role="status" aria-live="polite"></p>
+  <noscript>Ative o JavaScript para salvar rascunhos neste navegador.</noscript>
+</section>
+<script src="{% static 'js/guest-drafts.js' %}" defer></script>

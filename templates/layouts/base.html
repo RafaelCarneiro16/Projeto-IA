@@ -1,0 +1,31 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-BR" data-account-theme="{{ request.session.account_theme|default:'' }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}ELEVA{% endblock %}</title>
+    {% include "components/brand_head.html" %}
+    <script src="{% static 'js/theme-init.js' %}"></script>
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
+    <script src="{% static 'js/app.js' %}" defer></script>
+    <script src="{% static 'vendor/alpine.min.js' %}" defer></script>
+    {% block head %}{% endblock %}
+  </head>
+  <body x-data="appShell" :class="{ 'mobile-open': mobileOpen, 'collapsed': collapsed }" @keydown.escape.window="closeMenus" @keydown.window="trapMenu($event)">
+    <a href="#main-content" class="skip-link">Ir para o conteúdo</a>
+    {% include "components/icons.html" %}
+    <button class="sidebar-overlay mobile-only" x-show="mobileOpen" x-cloak @click="closeMenus" aria-label="Fechar navegação" tabindex="-1"></button>
+    {% include "components/sidebar.html" %}
+    <div class="app-main" :inert="small && mobileOpen">
+      {% include "components/navbar.html" %}
+      <main id="main-content" class="page-content" tabindex="-1">
+        {% include "components/messages.html" %}
+        {% block content %}{% endblock %}
+      </main>
+      {% include "components/footer.html" %}
+    </div>
+    <noscript><nav aria-label="Navegação sem JavaScript">{% for item in navigation_items %}<a href="{{ item.url }}">{{ item.label }}</a> · {% endfor %}<a href="{% url 'accounts:login' %}">Entrar</a> · <a href="{% url 'accounts:settings' %}">Configurações</a></nav></noscript>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

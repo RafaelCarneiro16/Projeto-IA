@@ -1,0 +1,6 @@
+{% extends "layouts/base.html" %}
+{% block title %}Meu perfil — ELEVA{% endblock %}
+{% block content %}
+  {% include "components/page_heading.html" with title="Meu perfil" description="Cuide das informações que identificam você no ELEVA." %}
+  <div class="split-layout"><div class="card"><h2 class="section-title mb-6">Informações pessoais</h2><form method="post" class="form-fields" data-submit-once>{% csrf_token %}{% include "components/form_fields.html" %}<button type="submit" class="btn btn-primary">Salvar perfil</button></form></div><aside class="card stack"><div class="avatar">{{ student.username|slice:':1'|upper }}</div><div><h2 class="section-title">{{ student.get_full_name|default:student.username }}</h2><p class="small muted mt-2">{{ student.email }}</p></div><p class="small muted">Usuário: {{ student.username }}<br>Na plataforma desde {{ student.date_joined|date:"d/m/Y" }}.</p><a href="{% url 'accounts:settings' %}" class="btn btn-secondary">Preferências de estudo</a><a href="{% url 'accounts:password_change' %}" class="link small">Alterar minha senha</a></aside></div>
+{% endblock %}

@@ -1,0 +1,37 @@
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Python environments and caches
+.venv/
+.python/
+.cache/
+.postgres/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# Generated assets and user uploads
+staticfiles/
+media/
+node_modules/
+static/css/app.css
+static/css/app.css.map
+static/vendor/
+static/fonts/
+
+# Local databases and logs
+*.sqlite3
+*.log
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

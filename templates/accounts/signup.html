@@ -1,0 +1,11 @@
+{% extends "layouts/base.html" %}
+{% block title %}Criar conta — ELEVA{% endblock %}
+{% block content %}
+  <section class="auth-panel"><div class="auth-intro"><div class="auth-brand">{% include "components/brand_logo.html" %}</div><p class="eyebrow">Comece com tranquilidade</p><h1 class="page-title">Um lugar para organizar seus estudos.</h1><p class="page-description">Crie sua conta para manter seu planejamento com você.</p></div><div class="card">
+  <form method="post" action="{% url 'accounts:signup' %}" class="form-fields" data-submit-once>
+    {% csrf_token %}
+    {% include "components/form_fields.html" %}
+    <button type="submit" class="btn btn-primary w-full">Criar minha conta</button>
+  </form>
+  <p class="small muted mt-5">Rascunhos deste navegador não serão importados automaticamente.</p><p class="small text-center mt-5">Já tem uma conta? <a href="{% url 'accounts:login' %}" class="link">Entrar</a></p></div></section>
+{% endblock %}

@@ -1,0 +1,14 @@
+{
+  "name": "ELEVA",
+  "short_name": "ELEVA",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#081F40",
+  "theme_color": "#081F40",
+  "icons": [
+    { "src": "images/eleva-v2/icone_app.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "images/eleva-v2/icone_app.png", "sizes": "1536x1536", "type": "image/png", "purpose": "any" }
+  ]
+}

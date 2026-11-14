@@ -1,0 +1,15 @@
+/* Explicit layers and sources keep the build independent of the shell's cwd. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "./fonts.css";
+@import "./tokens.css";
+@import "./base.css";
+@import "./components.css";
+
+@source "../../templates";
+@source "../../apps";
+@source "../../static/js";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));

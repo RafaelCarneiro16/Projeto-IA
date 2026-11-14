@@ -1,0 +1,13 @@
+<header class="topbar">
+  <div class="actions"><button class="btn btn-ghost btn-icon" data-sidebar-toggle @click="toggleSidebar" :aria-expanded="small ? mobileOpen : !collapsed" aria-controls="sidebar" aria-label="Alternar menu lateral">{% include "components/icon.html" with name="menu" %}</button><span class="topbar-title desktop-only">{{ current_page_title }}</span><span class="mobile-only navbar-brand">{% include "components/brand_logo.html" %}</span></div>
+  <div class="actions">
+    {% if not request.user.is_authenticated %}<span class="badge badge-muted desktop-only">Modo visitante</span>{% endif %}
+    <a href="{% url 'accounts:settings' %}" class="btn btn-ghost btn-icon" aria-label="Configurações">{% include "components/icon.html" with name="settings" %}</a>
+    <div class="relative" @click.outside="profileOpen = false">
+      <button class="avatar" @click="profileOpen = !profileOpen" :aria-expanded="profileOpen" aria-controls="profile-menu" aria-label="Menu da conta">{% if request.user.is_authenticated %}{{ request.user.first_name|default:request.user.username|slice:':1'|upper }}{% else %}{% include "components/icon.html" with name="user" %}{% endif %}</button>
+      <div id="profile-menu" class="dropdown" x-show="profileOpen" x-cloak>
+        {% if request.user.is_authenticated %}<div class="dropdown-summary"><strong class="small">{{ request.user.get_short_name|default:request.user.username }}</strong><p class="small muted">Sua conta ELEVA</p></div><a href="{% url 'accounts:profile' %}">{% include "components/icon.html" with name="user" %}Meu perfil</a><a href="{% url 'accounts:settings' %}">{% include "components/icon.html" with name="settings" %}Configurações</a><form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button type="submit">{% include "components/icon.html" with name="logout" %}Sair</button></form>{% else %}<a href="{% url 'accounts:login' %}">Entrar</a><a href="{% url 'accounts:signup' %}">Criar conta</a>{% endif %}
+      </div>
+    </div>
+  </div>
+</header>

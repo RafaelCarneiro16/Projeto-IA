@@ -1,0 +1,12 @@
+{% extends "layouts/base.html" %}
+{% block title %}Entrar — ELEVA{% endblock %}
+{% block content %}
+  <section class="auth-panel"><div class="auth-intro"><div class="auth-brand">{% include "components/brand_logo.html" %}</div><p class="eyebrow">Que bom ter você por aqui</p><h1 class="page-title">Seu próximo passo começa aqui.</h1><p class="page-description">Entre para acessar o planejamento salvo na sua conta.</p></div><div class="card">
+  <form method="post" action="{% url 'accounts:login' %}" class="form-fields" data-submit-once>
+    {% csrf_token %}
+    {% include "components/form_fields.html" %}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    <button type="submit" class="btn btn-primary w-full">Entrar na minha conta {% include "components/icon.html" with name="arrow" %}</button>
+  </form>
+  <p class="small muted text-center mt-5">Ainda não tem uma conta? <a class="link" href="{% url 'accounts:signup' %}">Criar conta</a></p></div><p class="small muted text-center mt-5">Você pode continuar explorando as quatro páginas sem login.</p></section>
+{% endblock %}

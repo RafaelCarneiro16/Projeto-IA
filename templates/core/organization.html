@@ -1,0 +1,7 @@
+{% extends "layouts/base.html" %}
+{% block title %}{{ page_title }} — ELEVA{% endblock %}
+{% block content %}
+  <h1>{{ page_title }}</h1>
+  <p>Use este espaço para anotar ideias de organização. Calendário, disciplinas e planos completos serão disponibilizados nas próximas fases.</p>
+  {% include "components/local_draft.html" %}
+{% endblock %}

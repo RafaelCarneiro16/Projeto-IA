@@ -1,0 +1,35 @@
+@layer base {
+  *,
+  ::before,
+  ::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--text);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+  [x-cloak], [hidden] { display: none !important; }
+  button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+  button, select { cursor: pointer; }
+  button:disabled { cursor: not-allowed; opacity: .55; }
+  input, select, textarea { font: inherit; max-width: 100%; }
+  textarea { resize: vertical; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.25; letter-spacing: -.025em; }
+  p { overflow-wrap: anywhere; }
+  a { text-underline-offset: .2em; }
+  svg.icon { width: 1.2rem; height: 1.2rem; flex-shrink: 0; }
+  ::selection { background: var(--primary-soft); color: var(--primary-text); }
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+  }
+}

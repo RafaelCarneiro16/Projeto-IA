@@ -1,0 +1,13 @@
+<aside class="app-sidebar" id="sidebar" aria-label="Navegação principal" :inert="small ? !mobileOpen : collapsed">
+  <div class="actions justify-between">{% include "components/brand_logo.html" %}<button type="button" class="btn btn-ghost btn-icon mobile-only" @click="closeMenus" aria-label="Fechar menu">{% include "components/icon.html" with name="close" %}</button></div>
+  <p class="sidebar-label">Seu espaço de estudo</p>
+  <nav class="nav-list">
+    {% for item in navigation_items %}<a href="{{ item.url }}" class="nav-item{% if item.active %} active{% endif %}" {% if item.active %}aria-current="page"{% endif %}>{% include "components/icon.html" with name=item.icon %}<span>{{ item.label }}</span></a>{% endfor %}
+  </nav>
+  <div class="sidebar-footer">
+    <div class="sidebar-note">
+      {% if request.user.is_authenticated %}<span class="badge badge-success">Conta conectada</span><p>Seu planejamento, organizado em um só lugar.</p>{% else %}<span class="badge">Explore no seu ritmo</span><p>Use rascunhos locais ou entre para salvar seu planejamento na conta.</p><a class="btn btn-primary w-full" href="{% url 'accounts:login' %}">Entrar na minha conta</a>{% endif %}
+    </div>
+    <p class="small muted mt-5">Um passo de cada vez.</p>
+  </div>
+</aside>

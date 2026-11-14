@@ -1,0 +1,6 @@
+{% extends "layouts/base.html" %}
+{% block title %}{{ title }} — ELEVA{% endblock %}
+{% block content %}
+{% include "components/page_heading.html" with description="Preencha as informações abaixo para manter seu planejamento em dia." %}
+<div class="card max-w-3xl"><form method="post" class="form-fields" data-submit-once>{% csrf_token %}{% include "components/form_fields.html" %}<div class="actions mt-6"><button type="submit" class="btn btn-primary">Salvar alterações</button><a class="btn btn-secondary" href="{{ return_url }}">Cancelar</a>{% if delete_url %}<a href="{{ delete_url }}" class="btn btn-danger">Excluir registro</a>{% endif %}</div></form></div>
+{% endblock %}

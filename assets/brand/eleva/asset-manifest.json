@@ -1,0 +1,106 @@
+{
+  "source_archive": "ELEVA_Kit_IdentidadeVisual.zip",
+  "source_sha256": "6a6937dc905c3665ebf7735c352309cf12dab517034d1fed1679f1b79ded797a",
+  "files": [
+    {
+      "name": "logo_horizontal_fundo_escuro.png",
+      "sha256": "1c9e66f77954d3cdd8644bf8292b70db837d53278677e767888d1e5b0b3e2647",
+      "bytes": 85527
+    },
+    {
+      "name": "padrao_gradiente.png",
+      "sha256": "7e4fb35c08de51b9f6e3d384050d219e0e4dfee560135d63e760ea73dd5fdbd1",
+      "bytes": 117286
+    },
+    {
+      "name": "favicon.png",
+      "sha256": "764a61d25a4bbf39b9e1e167461c9335ba650c9b3b2c7d0d9388eda575c5545e",
+      "bytes": 34231
+    },
+    {
+      "name": "favicon.svg",
+      "sha256": "a114e45141eddbbbc11e999d28aa41e2fa04d367c7faa3695cc3a70575e29baf",
+      "bytes": 687
+    },
+    {
+      "name": "icone_app.svg",
+      "sha256": "76fc6e4d234a244f8b36dcbf8e319a6d2a16f638d729bcc337990ee9cb09847e",
+      "bytes": 676
+    },
+    {
+      "name": "logo_horizontal_transparente.svg",
+      "sha256": "2ac16d409fed7f223707274b97040c5ccbdf683ec778f6810b14c58316fd12c3",
+      "bytes": 759
+    },
+    {
+      "name": "logo_horizontal_fundo_claro.png",
+      "sha256": "2b624114aed014d8fdeb65ed1e0285a5bc096c8c938845623427d2cb1447634a",
+      "bytes": 80101
+    },
+    {
+      "name": "logo_monocromatico.png",
+      "sha256": "47d44969252bebb56cb88f932d5f6ce5a80c32e0a0582b460f99091a9b11096c",
+      "bytes": 52601
+    },
+    {
+      "name": "logo_monocromatico.svg",
+      "sha256": "311dff900db8386a39af0800ae78a601641aafa1d4f9fc5a2177ea597b22b67d",
+      "bytes": 759
+    },
+    {
+      "name": "padrao_linhas.svg",
+      "sha256": "fa3401d62a6822b690be7d4d2c41556f3dc6a8547701a8fb0d1fe98d0b0885bf",
+      "bytes": 2310
+    },
+    {
+      "name": "fundo_hero.svg",
+      "sha256": "38d3b09ef27861c2263b2940208cad36952c61db2a33dc09c2e427d6b8af5870",
+      "bytes": 736
+    },
+    {
+      "name": "fundo_hero.png",
+      "sha256": "b68be3d32d9a6cdf2701eab3f61d242340d2d439cc804d748be92de917f06e11",
+      "bytes": 170316
+    },
+    {
+      "name": "simbolo_transparente.svg",
+      "sha256": "35b1eecd8d4474b9364a1705f9b603b940b043c04087a5f29a50696e06358197",
+      "bytes": 617
+    },
+    {
+      "name": "icone_app.png",
+      "sha256": "bb514b8d82eb74c12d1efdfa5b75c36e9216dc98acf603938e04ee153653e7f0",
+      "bytes": 136034
+    },
+    {
+      "name": "logo_horizontal_transparente.png",
+      "sha256": "a3b79a3e14fba485898fb48e9bf9171a67bb9e278a29d6d832aa3162fd576b9e",
+      "bytes": 84580
+    },
+    {
+      "name": "padrao_linhas.png",
+      "sha256": "50fbc9412ba0f215a4affbdd86a5420e59cf42b8f103753312b9a6db88bb5ced",
+      "bytes": 225149
+    },
+    {
+      "name": "logo_horizontal_fundo_escuro.svg",
+      "sha256": "e43c3284adbf798e352f93b35e5c24831f0102401b5586bf8d077d38cf39b5da",
+      "bytes": 807
+    },
+    {
+      "name": "logo_horizontal_fundo_claro.svg",
+      "sha256": "654e0b12d8d393f5c58b204013964638d1a02612784ae8643cccaf77b6aaff1d",
+      "bytes": 807
+    },
+    {
+      "name": "padrao_gradiente.svg",
+      "sha256": "7a8abeec08044e57c05b2542d60cde6e589205ad3cac95721d30fa6ecd28027e",
+      "bytes": 647
+    },
+    {
+      "name": "simbolo_transparente.png",
+      "sha256": "c916f9e58010f2920444475d9c80e82bb92b68e4a3a7e88c2e4988bf7fee1938",
+      "bytes": 57779
+    }
+  ]
+}

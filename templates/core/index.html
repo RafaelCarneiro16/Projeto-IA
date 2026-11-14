@@ -1,0 +1,9 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}ELEVA — Organização acadêmica{% endblock %}
+
+{% block content %}
+  <section class="brand-hero">{% include "components/brand_logo.html" %}<div class="mt-6">{% include "components/page_heading.html" with eyebrow="Bem-vindo ao seu espaço" title="Mais clareza. Um estudo de cada vez." description="Organize compromissos, conecte suas disciplinas e transforme objetivos em pequenas ações." %}</div></section>
+  <div class="grid-cards">{% for item in navigation_items %}<a class="card stack" href="{{ item.url }}"><div class="empty-icon">{% include "components/icon.html" with name=item.icon %}</div><h2 class="section-title">{{ item.label }}</h2><p class="small muted">{% if forloop.first %}Conheça o espaço do assistente. A integração com IA está em preparação.{% elif forloop.counter == 2 %}Veja compromissos, provas e sessões de estudo no calendário.{% elif forloop.counter == 3 %}Mantenha períodos, disciplinas e avaliações organizados.{% else %}Defina um objetivo e acompanhe cada atividade até chegar lá.{% endif %}</p><span class="actions small link">Abrir espaço {% include "components/icon.html" with name="arrow" %}</span></a>{% endfor %}</div>
+  {% if not request.user.is_authenticated %}<div class="alert mt-6">Explore sem conta. Seus rascunhos ficam neste navegador; entre para salvar dados e acessá-los pela sua conta.</div>{% endif %}
+{% endblock %}

@@ -1,0 +1,91 @@
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-display: "Sora Variable", "Inter Variable", sans-serif;
+  --spacing: 0.25rem;
+  --color-primary: var(--primary);
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-content: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--border);
+  --radius-card: 1rem;
+}
+
+:root {
+  color-scheme: light;
+  /* Official ELEVA palette. Semantic variants below are accessible tints/shades. */
+  --brand-navy: #081F40;
+  --brand-electric: #5B5EFF;
+  --brand-mint: #22D3B6;
+  --brand-gray: #E5E7EB;
+  --brand-purple: #B66BFF;
+  --brand-cyan: #22D9F3;
+  --brand-white: #FFFFFF;
+  /* Intermediate stops are copied from the supplied SVG, not a new gradient. */
+  --brand-gradient: linear-gradient(135deg, #B66BFF 0%, #6657FF 46%, #2253E9 76%, #22D9F3 100%);
+  --primary: #5B5EFF;
+  --primary-hover: #4b4fe0;
+  --on-primary: #ffffff;
+  --primary-soft: #eef0ff;
+  --primary-text: #4345bf;
+  --secondary: #e8edf5;
+  --canvas: #f5f7fb;
+  --surface: #ffffff;
+  --surface-alt: #f7f9fd;
+  --sidebar: #ffffff;
+  --navbar: #ffffff;
+  --text: #081F40;
+  --muted: #52647b;
+  --border: #E5E7EB;
+  --input-border: #7c8ba1;
+  --hover: #eef2f9;
+  --focus: #5B5EFF;
+  --success: #087563;
+  --success-soft: #e5fbf6;
+  --warning: #8c5b12;
+  --warning-soft: #fcf3df;
+  --danger: #b63744;
+  --danger-soft: #fcebed;
+  --info: #254f8c;
+  --info-soft: #eaf1fc;
+  --shadow: 0 4px 24px rgb(8 31 64 / 4%);
+  --shadow-menu: 0 12px 40px rgb(8 31 64 / 14%);
+  --backdrop: rgb(8 31 64 / 60%);
+  --radius: 0.65rem;
+  --radius-lg: 1rem;
+  --sidebar-width: 15.5rem;
+  --header-height: 5rem;
+  --motion: 160ms;
+  --page-width: 82rem;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --primary: #5B5EFF;
+  --primary-hover: #4b4fe0;
+  --primary-soft: #18325d;
+  --primary-text: #b9bdff;
+  --secondary: #1a3658;
+  --canvas: #081F40;
+  --surface: #102b4d;
+  --surface-alt: #153153;
+  --sidebar: #081F40;
+  --navbar: #081F40;
+  --text: #FFFFFF;
+  --muted: #b5c2d5;
+  --border: #304965;
+  --input-border: #7487a2;
+  --hover: #1b385e;
+  --focus: #22D3B6;
+  --success: #22D3B6;
+  --success-soft: #113f43;
+  --warning: #edc374;
+  --warning-soft: #403322;
+  --danger: #ffacb4;
+  --danger-soft: #442831;
+  --info: #a7cbff;
+  --info-soft: #24364c;
+  --shadow: 0 4px 24px rgb(0 0 0 / 8%);
+  --shadow-menu: 0 12px 40px rgb(0 0 0 / 28%);
+}
