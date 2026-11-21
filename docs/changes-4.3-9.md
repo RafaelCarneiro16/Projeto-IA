@@ -20,7 +20,7 @@
 - Modificados: os `urls.py` desses três apps; `apps/accounts/forms.py`,
   `apps/accounts/views.py`, `apps/accounts/urls.py`.
 - Preservados: usuário/perfil existentes, migração de accounts, arquitetura de
-  seis apps, parser de conexão Neon, proteção de chat e notas antigas do navegador.
+  seis apps, configuração PostgreSQL, proteção de chat e notas antigas do navegador.
 
 ## Templates
 
@@ -40,7 +40,7 @@
   `tests/calendar.test.cjs`.
 - Modificados: `tests/test_access.py`, `tests/test_database_config.py`.
 - Documentação: `README.md`, `docs/tailwind.md`, `docs/access-policy.md`,
-  `docs/neon.md`, `docs/architecture.md`, `docs/IMPLEMENTATION_STATUS.md` e este arquivo.
+  `docs/architecture.md`, `docs/IMPLEMENTATION_STATUS.md` e este arquivo.
 
 Nenhuma credencial ou arquivo `.env` foi modificado nesta execução. Nenhum
 arquivo de usuário foi excluído; componentes antigos sem uso foram preservados.

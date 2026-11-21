@@ -8,5 +8,6 @@ urlpatterns = [
     path("agenda/", include("apps.calendar_app.urls")),
     path("semestre/", include("apps.academics.urls")),
     path("planos/", include("apps.study_plans.urls")),
+    path("planejador/", include("apps.planner.urls")),
     path("", include("apps.core.urls")),
 ]

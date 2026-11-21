@@ -2,7 +2,7 @@
 
 Aplicação Django Full Stack para organizar agenda, vida acadêmica e planos de estudo.
 Interface em português, Tailwind CSS 4, Alpine.js e FullCalendar; persistência no
-Neon PostgreSQL. Não há integração real de inteligência artificial nesta versão.
+PostgreSQL local. Não há integração real de inteligência artificial nesta versão.
 
 A identidade ELEVA utiliza o símbolo reforçado e os arquivos do kit fornecido.
 Títulos usam Sora e textos usam Inter, com fontes locais. Veja a aplicação,
@@ -17,6 +17,7 @@ técnicos StudyAgent foram preservados para manter compatibilidade com dados e f
 - Agenda mensal, semanal e diária; eventos e avaliações com categorias.
 - Períodos letivos, disciplinas, professores, horários e avaliações.
 - Planos com objetivos, prazos, atividades e progresso calculado.
+- Rotina semanal, disponibilidade e questionário opcional para adaptar os planos ao ritmo de estudo.
 - Cadastro, login, logout, edição de perfil, preferências e alteração de senha.
 - CRUDs autenticados, CSRF e consultas restritas ao proprietário.
 - Rascunhos de visitantes no navegador, sem importação automática para a conta.
@@ -30,7 +31,7 @@ Veja o relatório e checkpoint em [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMENT
 
 - Python 3.13; Django 5.2.19 e Psycopg 3 conforme `requirements.txt`.
 - Node.js 22+ e npm 10+; ambiente validado com Node 24.14.0 e npm 11.9.0.
-- Neon PostgreSQL com conexão direta e SSL obrigatório. Não exige PostgreSQL local.
+- PostgreSQL instalado e ativo localmente.
 
 ## Instalação no Windows / PowerShell
 
@@ -55,20 +56,20 @@ Copy-Item .env.example .env
 .\.venv\Scripts\python.exe -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
 ```
 
-Salve a chave gerada em `DJANGO_SECRET_KEY` no `.env`, entre aspas simples. Obtenha
-privadamente uma URL direta no painel Neon: projeto `studyagent`, branch
-`development`, banco `studyagent`, role autorizada. Desative **Connection pooling**
-e salve a URL em `NEON_DATABASE_URL`. Preserve SSL e channel binding. Não envie
-URLs completas ou senhas pelo chat, Git ou capturas de tela.
+Salve a chave gerada em `DJANGO_SECRET_KEY` no `.env`, entre aspas simples.
+Configure `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST` e `DB_PORT` para o
+PostgreSQL local. O exemplo usa o banco `studyagent`, o usuário `postgres`,
+host `localhost` e porta `5432`; preencha a senha correspondente à sua instalação.
+Crie o banco `studyagent` pelo pgAdmin ou com `createdb -U postgres studyagent`.
+Não envie senhas pelo chat, Git ou capturas de tela.
 
 Variáveis do processo prevalecem sobre `.env`. `DJANGO_READ_DOT_ENV=False`
-desabilita sua leitura. Não há fallback local/SQLite e variáveis `DB_*` antigas
-não são utilizadas. `NEON_CONNECT_TIMEOUT=15` é o padrão; timeout da URL prevalece.
-`NEON_CONN_MAX_AGE=0` evita conexões persistentes entre requisições.
+desabilita sua leitura. `DB_CONN_MAX_AGE=0` mantém conexões curtas por padrão.
 
 ## Migrações e execução
 
-Antes de migrar, confirme no painel que o endpoint pertence à branch desejada:
+Antes de migrar, confirme que o serviço PostgreSQL local está ativo e que as
+variáveis `DB_*` apontam para o banco correto:
 
 ```powershell
 .\.venv\Scripts\python.exe manage.py check
@@ -76,11 +77,10 @@ Antes de migrar, confirme no painel que o endpoint pertence à branch desejada:
 .\.venv\Scripts\python.exe manage.py migrate --plan
 ```
 
-`check_database` consulta banco, role, TLS e IDs do Neon. Use também
-`--expected-host` e `--expected-branch-id` com os identificadores conferidos no
-painel. O nome `studyagent` sozinho não comprova a branch.
+`check_database` confirma a conexão e o banco local configurado. Use
+`--expected-database` para conferir um nome diferente de `DB_NAME`.
 
-Somente após conferir o SQL, os efeitos e o destino:
+Após conferir o plano e o destino:
 
 ```powershell
 .\.venv\Scripts\python.exe manage.py migrate --noinput
@@ -137,31 +137,25 @@ Para eventos de dia inteiro, o término é exclusivo: meia-noite do dia seguinte
 Excluir período remove suas disciplinas; os eventos permanecem sem esse vínculo.
 Excluir plano remove suas atividades. As telas de confirmação informam os efeitos.
 
-## Testes seguros
+## Testes
 
-O runner padrão bloqueia criação/exclusão de bancos de teste na configuração da
-aplicação. Para verificações sem banco:
+Os testes que usam banco rodam no banco de teste criado pelo Django
+(`test_<DB_NAME>`). A role do PostgreSQL local precisa ter permissão `CREATEDB`.
+Para verificações que não dependem de banco:
 
 ```powershell
 .\.venv\Scripts\python.exe manage.py test tests.test_bootstrap tests.test_settings tests.test_database_config tests.test_access.AnonymousAccessTests tests.test_ui
 npm run test:js
 ```
 
-Para a suíte completa, use **um banco isolado novo**. A role precisa de CREATEDB;
-isso não é uma exigência para o usuário de runtime em produção. O nome deve ser
-único, no formato a seguir:
+Para a suíte completa, execute:
 
 ```powershell
-$env:NEON_ISOLATED_TEST_DATABASE = 'studyagent_test_' + ([guid]::NewGuid().ToString('N').Substring(0,12))
-.\.venv\Scripts\python.exe manage.py test tests --settings=config.settings.testing
+.\.venv\Scripts\python.exe manage.py test tests
 ```
 
-O runner recusa `studyagent`, nomes inválidos, bancos preexistentes, `--keepdb` e
-execução paralela. Cria um banco separado, aplica as migrações nele e remove
-somente o banco criado por aquela execução. Não executa os testes de escrita
-nas tabelas do banco compartilhado. Não contorne essas proteções trocando o
-runner. Em caso de interrupção abrupta, revise o nome do banco isolado antes de
-qualquer limpeza; nunca remova o compartilhado.
+O Django aplica as migrações no banco de teste e o remove ao terminar. Os dados
+do banco de desenvolvimento não são usados pelos testes.
 
 ## Estilos e scripts
 
@@ -183,7 +177,7 @@ atualização parcial que justificasse outra dependência.
 ## Produção
 
 Configure `DJANGO_SETTINGS_MODULE=config.settings.production`, chave forte,
-hosts explícitos e uma URL Neon do ambiente correto. HTTPS, cookies seguros e
+hosts explícitos e as variáveis `DB_*` do PostgreSQL. HTTPS, cookies seguros e
 HSTS estão habilitados. Configure proxy/TLS conforme a infraestrutura; não
 presumir cabeçalhos de proxy confiáveis. DEBUG deve ficar desabilitado.
 
@@ -200,9 +194,9 @@ Uploads de documentos e sua entrega autenticada não foram implementados.
 ## Colaboração e IA futura
 
 O segundo desenvolvedor poderá configurar seu ambiente virtual, executar
-`npm ci`, copiar o exemplo de ambiente e obter privadamente acesso autorizado
-à branch. O convite não foi realizado. Coordenem migrações e mantenham branches
-de código separadas. Não publiquem `.env`, dados pessoais ou ambientes locais.
+`npm ci` e criar um PostgreSQL local conforme o exemplo de ambiente. Coordenem
+migrações e mantenham branches de código separadas. Não publiquem `.env`, dados
+pessoais ou ambientes locais.
 
 A futura IA deve entrar por `apps/assistant`, chamar serviços de domínio e
 aplicar as mesmas regras de usuário dos CRUDs. Conversas, testes de perfil,
@@ -210,7 +204,7 @@ resultados e recomendações exigirão autenticação e autorização explícita
 uso de dados. Não há chamadas a LLM, RAG, predição ou extração inteligente de PDF.
 
 Documentação: [arquitetura](docs/architecture.md), [estado e validação](docs/IMPLEMENTATION_STATUS.md),
-[Neon](docs/neon.md), [estilos](docs/tailwind.md), [política de acesso](docs/access-policy.md).
+[estilos](docs/tailwind.md), [política de acesso](docs/access-policy.md).
 
 ## Licença
 

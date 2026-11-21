@@ -1,0 +1,26 @@
+{% extends "layouts/base.html" %}
+{% block title %}Minha rotina — ELEVA{% endblock %}
+{% block content %}
+{% include "components/page_heading.html" with eyebrow="Para o plano fazer sentido" title="Conte como é a sua rotina." description="Com estas informações, o planejador monta blocos de estudo que cabem na sua semana." %}
+<form method="post" class="stack max-w-3xl" data-submit-once>{% csrf_token %}
+<section class="card">
+<h2 class="section-title mb-2">Seu jeito de estudar</h2>
+<p class="small muted mb-6">Não existe resposta certa. Você pode mudar tudo depois.</p>
+<div class="form-fields">{% include "components/form_fields.html" with form=form %}</div>
+</section>
+<section class="card">
+<h2 class="section-title mb-2">Horários disponíveis</h2>
+<p class="small muted mb-6">Informe as janelas em que você pode estudar em cada dia. Pode haver mais de uma por dia. Para remover um horário, marque “Excluir”.</p>
+{{ formset.management_form }}
+{% if formset.non_form_errors %}<div class="alert alert-error" role="alert">{{ formset.non_form_errors }}</div>{% endif %}
+{% for window_form in formset %}<fieldset class="form-fields mb-6">
+<legend class="small muted">{% if window_form.instance.pk %}Horário {{ forloop.counter }}{% else %}Novo horário{% endif %}</legend>
+{% for hidden in window_form.hidden_fields %}{{ hidden }}{% endfor %}
+{% if window_form.non_field_errors %}<div class="alert alert-error" role="alert">{{ window_form.non_field_errors }}</div>{% endif %}
+{% for field in window_form.visible_fields %}<div class="field">{{ field.label_tag }}{{ field }}{{ field.errors }}</div>{% endfor %}
+</fieldset>{% endfor %}
+<p class="small muted">Precisa de mais horários? Salve e novos campos vazios aparecem.</p>
+</section>
+<div class="actions"><button type="submit" class="btn btn-primary">Salvar minha rotina</button><a class="btn btn-secondary" href="{% url 'planner:style' %}">Meu ritmo de estudo</a></div>
+</form>
+{% endblock %}

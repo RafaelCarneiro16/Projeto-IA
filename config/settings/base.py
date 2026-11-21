@@ -3,7 +3,6 @@
 from django.core.exceptions import ImproperlyConfigured
 
 from config.environment import BASE_DIR, env
-from config.database import neon_database
 
 SECRET_KEY = env.str("DJANGO_SECRET_KEY")
 if not SECRET_KEY.strip():
@@ -26,6 +25,7 @@ INSTALLED_APPS = [
     "apps.calendar_app.apps.CalendarConfig",
     "apps.academics.apps.AcademicsConfig",
     "apps.study_plans.apps.StudyPlansConfig",
+    "apps.planner.apps.PlannerConfig",
 ]
 
 MIDDLEWARE = [
@@ -58,15 +58,18 @@ TEMPLATES = [
     },
 ]
 
-# Neon is the only application database. No local or SQLite fallback.
 DATABASES = {
-    "default": neon_database(
-        env.str("NEON_DATABASE_URL", default="").strip(),
-        connect_timeout=env.int("NEON_CONNECT_TIMEOUT", default=15),
-        conn_max_age=env.int("NEON_CONN_MAX_AGE", default=0),
-    ),
+    "default": {
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": env.str("DB_NAME", default="studyagent"),
+        "USER": env.str("DB_USER", default="postgres"),
+        "PASSWORD": env.str("DB_PASSWORD", default=""),
+        "HOST": env.str("DB_HOST", default="localhost"),
+        "PORT": env.int("DB_PORT", default=5432),
+        "CONN_MAX_AGE": env.int("DB_CONN_MAX_AGE", default=0),
+        "CONN_HEALTH_CHECKS": True,
+    }
 }
-TEST_RUNNER = "config.test_runner.SharedDatabaseSafeRunner"
 DEFAULT_EXCEPTION_REPORTER_FILTER = "config.security.DatabaseSecretFilter"
 
 AUTH_USER_MODEL = "accounts.User"

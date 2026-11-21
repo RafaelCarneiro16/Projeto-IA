@@ -17,7 +17,6 @@ Atualizado em 14/11/2026. Trabalho local, sem commits, pushes ou deploys.
 ## Validações realizadas
 
 - A suíte completa de 71 testes Django passou em um banco separado de nome único.
-- Mais 3 testes de proteção do runner isolado passaram, sem tocar no banco.
 - 14 testes JavaScript passaram: notas locais, calendário local, temas e contraste.
 - Tema automático acompanha mudanças do SO; tema explícito é preservado em reload;
   preferência local prevalece sobre a da conta; storage indisponível é tratado.
@@ -25,30 +24,20 @@ Atualizado em 14/11/2026. Trabalho local, sem commits, pushes ou deploys.
   temas; bordas de campos e foco também foram verificados com mínimo de 3:1.
 - CRUD, datas, relacionamentos, CSRF, login/logout, senha, perfil e isolamento foram
   verificados por testes no banco isolado, incluindo IDs e relações forjados.
-- `manage.py check` passou; `makemigrations --check --dry-run` não encontrou mudanças.
+- `manage.py check` passou; `makemigrations --check --dry-run` não encontrou mudanças
+  na execução anterior.
 - Build de CSS/bibliotecas e `collectstatic` de produção passaram.
 - Oito páginas públicas renderizaram em configuração de produção, resolvendo
   CSS/JavaScript com hash pelo manifesto sem realizar consulta ao banco.
 - Sintaxe dos arquivos JavaScript verificada com `node --check`.
 
-O banco isolado criado para cada execução foi removido pelo runner. Não foram
-criadas contas ou registros de demonstração no banco compartilhado.
+As validações históricas que exigiam persistência foram executadas em banco
+separado. A configuração atual usa PostgreSQL local por meio das variáveis
+`DB_*`; não depende de serviços remotos.
 
-## Neon compartilhado
-
-Destino conferido: banco `studyagent`, branch `development`, endpoint
-`ep-young-moon-b6r22mqq`, ID de branch `br-divine-shape-b64x06eb`. A associação do
-nome humano ao endpoint foi confirmada pelo responsável anteriormente e os IDs
-foram conferidos novamente por leitura. TLS ativo; servidor informa PostgreSQL 18.7.
-
-Migrações aplicadas após inspeção de SQL e efeitos:
-
-- `academics/0001_initial`: Semester e Subject; constraint de datas.
-- `calendar_app/0001_initial`: Event; índice usuário/início e constraints.
-- `study_plans/0001_initial`: StudyPlan e StudyTask; constraints de datas/status.
-
-Somente CREATE TABLE, índices e ADD CONSTRAINT previstos. Contagens de usuários
-e perfis anteriores foram preservadas. Nenhuma migração destrutiva ou reversão.
+Na verificação desta alteração, `manage.py check` passou. Já
+`makemigrations --check --dry-run` apontou divergências de schema em
+`academics`, `accounts` e `calendar_app`; nenhuma migração foi criada ou alterada.
 
 ## Limite da revisão visual
 
@@ -72,8 +61,7 @@ Os testes DOM controlados não são apresentados como substitutos de navegador.
 3. Iniciar `manage.py runserver` e revisar visualmente as quatro páginas, perfil,
    configurações, formulários e confirmações, em desktop, tablet e celular.
 4. Conferir claro, escuro, automático, ausência de overflow horizontal e foco.
-5. Para testar escrita, usar exclusivamente o runner isolado documentado; não
-   cadastrar dados de teste na branch compartilhada.
+5. Para testar escrita, usar o banco de teste temporário criado pelo Django.
 6. Corrigir somente problemas observados e repetir checks proporcionais.
 
 Não há autorização para integração de LLM, agentes, RAG, PDFs inteligentes,

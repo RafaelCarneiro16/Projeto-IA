@@ -1,0 +1,25 @@
+{% extends "layouts/base.html" %}
+{% block title %}Meu ritmo de estudo — ELEVA{% endblock %}
+{% block content %}
+{% include "components/page_heading.html" with eyebrow="Opcional, leva 2 minutos" title="Qual é o seu ritmo de estudo?" description="Não é um teste com resposta certa. Suas respostas ajudam o planejador a adaptar blocos, pausas e prazos ao seu jeito." %}
+<div class="stack max-w-3xl">
+{% if summary %}<section class="card">
+<h2 class="section-title mb-2">Seu ritmo de estudo</h2>
+<p class="small muted mb-6">Resultado do seu autorrelato. São tendências, não rótulos: você pode refazer as respostas quando quiser.</p>
+{% for item in summary %}<div class="record-row"><div><p class="small"><strong>{{ item.label }}</strong> <span class="muted">({{ item.score }} de 5)</span></p><p class="record-meta">{{ item.text }}</p></div></div>{% endfor %}
+</section>{% endif %}
+<form method="post" class="stack" data-submit-once>{% csrf_token %}
+<section class="card">
+<h2 class="section-title mb-2">{% if summary %}Refazer as respostas{% else %}Responda de 1 a 5{% endif %}</h2>
+<p class="small muted mb-6">1 = discordo totalmente &middot; 3 = neutro &middot; 5 = concordo totalmente</p>
+{% if form.non_field_errors %}<div class="alert alert-error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+{% for field in form %}<fieldset class="field mb-6">
+<legend class="small">{{ forloop.counter }}. {{ field.label }}</legend>
+<div class="actions">{% for radio in field %}<label class="small">{{ radio.tag }} {{ radio.choice_label }}</label>{% endfor %}</div>
+{{ field.errors }}
+</fieldset>{% endfor %}
+</section>
+<div class="actions"><button type="submit" class="btn btn-primary">Salvar minhas respostas</button><a class="btn btn-secondary" href="{% url 'planner:routine' %}">Voltar para a rotina</a><a class="btn btn-ghost" href="{% url 'assistant:index' %}">Pular por enquanto</a></div>
+</form>
+</div>
+{% endblock %}

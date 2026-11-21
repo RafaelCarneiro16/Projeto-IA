@@ -1,5 +1,6 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
+from django.utils import timezone
 
 from .models import User, StudentProfile
 
@@ -36,3 +37,25 @@ class PreferencesForm(forms.ModelForm):
         model = StudentProfile
         fields = ("education_level", "study_goal", "preferred_study_minutes", "theme")
         widgets = {"study_goal": forms.Textarea(attrs={"rows": 3})}
+
+
+class StudyRoutineForm(forms.ModelForm):
+    """Preferências de estudo usadas pelo planejador e consentimento opcional."""
+
+    class Meta:
+        model = StudentProfile
+        fields = (
+            "preferred_study_minutes", "max_daily_study_minutes", "weekly_goal_hours",
+            "peak_shift", "data_consent",
+        )
+
+    def save(self, commit=True):
+        profile = super().save(commit=False)
+        profile.onboarding_completed = True
+        if profile.data_consent and profile.data_consent_at is None:
+            profile.data_consent_at = timezone.now()
+        elif not profile.data_consent:
+            profile.data_consent_at = None
+        if commit:
+            profile.save()
+        return profile

@@ -13,14 +13,18 @@ class EnvironmentSettingsTests(SimpleTestCase):
         environment = {
             key: value
             for key, value in os.environ.items()
-            if not key.startswith(("DJANGO_", "DB_", "NEON_"))
+            if not key.startswith(("DJANGO_", "DB_", "DATABASE_URL"))
         }
         environment.update({
             "DJANGO_READ_DOT_ENV": "False",
             "DJANGO_SETTINGS_MODULE": f"config.settings.{module}",
             "DJANGO_SECRET_KEY": "tests-only-ABCDEFGHIJKLMNOPQRSTUVWXYZ-0123456789-abcdef",
             "DJANGO_ALLOWED_HOSTS": "studyagent.example.com",
-            "NEON_DATABASE_URL": "postgresql://test_role:dummy@ep-unit-test.sa-east-1.aws.neon.tech/studyagent?sslmode=require&channel_binding=require",
+            "DB_NAME": "studyagent_test_settings",
+            "DB_USER": "test_role",
+            "DB_PASSWORD": "test-password",
+            "DB_HOST": "127.0.0.1",
+            "DB_PORT": "5433",
         })
         for key, value in (overrides or {}).items():
             if value is None:
@@ -33,7 +37,10 @@ class EnvironmentSettingsTests(SimpleTestCase):
                 "from django.conf import settings; "
                 "print(settings.DEBUG, settings.SESSION_COOKIE_SECURE, "
                 "settings.CSRF_COOKIE_SECURE, settings.SECURE_SSL_REDIRECT, "
-                "settings.DATABASES['default']['OPTIONS']['sslmode'])"
+                "settings.DATABASES['default']['NAME'], "
+                "settings.DATABASES['default']['USER'], "
+                "settings.DATABASES['default']['HOST'], "
+                "settings.DATABASES['default']['PORT'])"
             )],
             cwd=settings.BASE_DIR,
             env=environment,
@@ -42,10 +49,13 @@ class EnvironmentSettingsTests(SimpleTestCase):
             timeout=30,
         )
 
-    def test_production_starts_with_https_and_database_tls(self):
+    def test_production_starts_with_https_and_local_database_settings(self):
         result = self.run_settings({"DJANGO_DEBUG": "True"})
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(result.stdout.strip(), "False True True True require")
+        self.assertEqual(
+            result.stdout.strip(),
+            "False True True True studyagent_test_settings test_role 127.0.0.1 5433",
+        )
 
     def test_missing_secret_fails_startup(self):
         result = self.run_settings({"DJANGO_SECRET_KEY": None})
@@ -57,8 +67,6 @@ class EnvironmentSettingsTests(SimpleTestCase):
             ({"DJANGO_SECRET_KEY": "short"}, "DJANGO_SECRET_KEY"),
             ({"DJANGO_ALLOWED_HOSTS": "*"}, "DJANGO_ALLOWED_HOSTS"),
             ({"DJANGO_ALLOWED_HOSTS": ""}, "DJANGO_ALLOWED_HOSTS"),
-            ({"NEON_DATABASE_URL": ""}, "NEON_DATABASE_URL"),
-            ({"NEON_DATABASE_URL": "postgresql://test_role:dummy@ep-unit-test.sa-east-1.aws.neon.tech/studyagent?sslmode=disable"}, "SSL"),
         ]
         for overrides, expected in cases:
             with self.subTest(overrides=list(overrides)):
@@ -71,10 +79,14 @@ class EnvironmentSettingsTests(SimpleTestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(result.stdout.startswith("False "))
 
-    def test_production_preserves_url_tls_and_ignores_legacy_database_variables(self):
+    def test_database_settings_use_db_variables_without_a_remote_url(self):
         result = self.run_settings({
-            "NEON_DATABASE_URL": "postgresql://test_role:dummy@ep-unit-test.sa-east-1.aws.neon.tech/studyagent?sslmode=verify-full&channel_binding=require",
-            "DB_SSLMODE": "disable", "DB_NAME": "legacy", "DB_PASSWORD": "",
+            "DB_NAME": "local_studyagent",
+            "DB_HOST": "localhost",
+            "DB_PORT": "5432",
+            "DATABASE_URL": "postgresql://ignored",
         })
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertTrue(result.stdout.strip().endswith("verify-full"))
+        self.assertTrue(
+            result.stdout.strip().endswith("local_studyagent test_role localhost 5432")
+        )

@@ -11,4 +11,8 @@ class SemesterForm(OwnedModelForm):
 class SubjectForm(OwnedModelForm):
     class Meta:
         model = Subject
-        fields = ("semester", "name", "teacher", "schedule", "location", "notes")
+        fields = ("semester", "name", "teacher", "schedule", "location", "difficulty", "notes")
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["difficulty"].required = False

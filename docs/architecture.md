@@ -80,11 +80,10 @@ atualiza explicitamente conta, sessão e navegador.
 
 ## Persistência e testes
 
-Somente Neon PostgreSQL é utilizado. A URL é analisada pelo Psycopg/libpq com
-TLS obrigatório e parâmetros de segurança preservados. O runner padrão não
-cria banco de teste. O runner isolado exige nome único e novo, recusa o banco
-compartilhado e bancos preexistentes, e valida o destino antes da limpeza.
-Testes não devem usar outras conexões externas ou serviços fora desse ambiente.
+O banco é PostgreSQL, configurado pelos valores `DB_NAME`, `DB_USER`,
+`DB_PASSWORD`, `DB_HOST` e `DB_PORT` do ambiente ou do `.env`. O desenvolvimento
+usa a instalação local; os testes usam o banco temporário criado pelo runner
+padrão do Django.
 
 As três novas migrações são iniciais/aditivas e criam cinco tabelas. Nenhum
 modelo de usuário ou migração anterior foi substituído. O SQL foi revisado antes
@@ -98,3 +97,12 @@ modelos. Cada ferramenta do agente deverá validar propriedade no backend;
 um ID sugerido pelo modelo não autoriza acesso. Histórico, resultados de testes
 e uso de preferências precisam de modelos e consentimento próprios quando esse
 escopo for autorizado. Não expor credenciais de provedores ao navegador.
+
+## Planejador e ritmo de estudo
+
+`apps/planner` mantém as janelas semanais de disponibilidade e a tela de rotina,
+que salva preferências e horários em uma única transação. As respostas opcionais
+do questionário de estilo são armazenadas em `StudyStyleAnswer`, uma linha por
+usuário e pergunta; a pontuação de adiamento atualiza o perfil. As questões são
+autorrelatos originais, não uma adaptação validada de escalas psicológicas, e
+geram tendências para ajustar o plano, não rótulos sobre a pessoa.

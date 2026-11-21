@@ -13,6 +13,8 @@ def navigation(request):
     title = next((label for namespace, label, icon in items if namespace == section), "ELEVA")
     if section == "accounts":
         title = {"profile": "Meu perfil", "settings": "Configurações", "password_change": "Alterar senha", "login": "Entrar", "signup": "Criar conta"}.get(match.url_name, "Minha conta")
+    if section == "planner":
+        title = {"style": "Meu ritmo de estudo"}.get(match.url_name, "Minha rotina")
     return {
         "navigation_items": [
             {"label": label, "icon": icon, "url": reverse(f"{namespace}:index"), "active": namespace == section}

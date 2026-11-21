@@ -23,7 +23,7 @@ class AccountTests(TestCase):
 
     def test_signup_persists_hashed_user_and_profile_then_logs_in(self):
         response = self.registration()
-        self.assertRedirects(response, reverse("assistant:index"))
+        self.assertRedirects(response, reverse("planner:routine"))
         user = User.objects.get(username="ana")
         user.refresh_from_db()
         self.assertEqual(user.first_name, "Ana")
