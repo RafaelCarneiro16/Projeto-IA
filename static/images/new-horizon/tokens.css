@@ -1,0 +1,9 @@
+:root {
+  --eleva-black: #101114;
+  --eleva-orange: #F97316;
+  --eleva-white: #FFFFFF;
+  --eleva-gray: #F4F5F7;
+  --eleva-gradient: linear-gradient(135deg, #FBBF24, #F97316, #F43F5E);
+  --eleva-font-heading: Sora, sans-serif;
+  --eleva-font-body: Inter, sans-serif;
+}

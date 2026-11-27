@@ -1,3 +1,7 @@
+> Este arquivo preserva o checkpoint histórico de 14/11/2026. Para a inteligência
+> implementada em 26/11/2026, consulte [AGENT_PROGRESS.md](AGENT_PROGRESS.md) e
+> [AGENT.md](AGENT.md). O estado histórico de chat indisponível foi substituído.
+
 # Checkpoint — Etapas 4.3 a 9
 
 Atualizado em 14/11/2026. Trabalho local, sem commits, pushes ou deploys.

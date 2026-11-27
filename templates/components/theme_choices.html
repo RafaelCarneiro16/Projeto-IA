@@ -1,5 +1,3 @@
 <fieldset><legend class="section-title">Aparência</legend><p class="small muted mt-2">Escolha como você prefere ver seu espaço de estudo.</p><div class="theme-options">
-  <label class="theme-option"><input type="radio" name="browser_theme" value="light" data-theme-choice>{% include "components/icon.html" with name="sun" %}Claro</label>
-  <label class="theme-option"><input type="radio" name="browser_theme" value="dark" data-theme-choice>{% include "components/icon.html" with name="moon" %}Escuro</label>
-  <label class="theme-option"><input type="radio" name="browser_theme" value="system" data-theme-choice>{% include "components/icon.html" with name="monitor" %}Automático</label>
+  {% for theme in appearance_themes %}<label class="theme-option"><input type="radio" name="browser_theme" value="{{ theme.id }}" data-theme-choice>{% include "components/icon.html" with name=theme.icon %}{{ theme.label }}</label>{% endfor %}
 </div><p class="small muted">A escolha é mantida neste navegador. No modo automático, acompanha o sistema operacional.</p></fieldset>

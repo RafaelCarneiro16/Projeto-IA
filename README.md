@@ -2,7 +2,10 @@
 
 Aplicação Django Full Stack para organizar agenda, vida acadêmica e planos de estudo.
 Interface em português, Tailwind CSS 4, Alpine.js e FullCalendar; persistência no
-PostgreSQL local. Não há integração real de inteligência artificial nesta versão.
+PostgreSQL local. Inclui agente híbrido com planejamento local, processamento de PDFs,
+histórico privado, OCR, busca semântica local e integração OpenAI opcional. Veja
+[o relatório técnico](docs/AGENT_COMPLETION_REPORT.md),
+[o guia do agente](docs/AGENT.md) e [a ingestão científica](docs/SCIENTIFIC_BASE_GUIDE.md).
 
 A identidade ELEVA utiliza o símbolo reforçado e os arquivos do kit fornecido.
 Títulos usam Sora e textos usam Inter, com fontes locais. Veja a aplicação,
@@ -13,7 +16,7 @@ técnicos StudyAgent foram preservados para manter compatibilidade com dados e f
 
 - Design system centralizado; temas claro, escuro e automático.
 - Sidebar com quatro áreas, menu mobile e navbar com perfil/configurações.
-- Assistente com interface de chat e indicação explícita de indisponibilidade da IA.
+- Assistente com histórico, PDFs privados, prévias de estudo, confirmação na agenda e controle de consumo.
 - Agenda mensal, semanal e diária; eventos e avaliações com categorias.
 - Períodos letivos, disciplinas, professores, horários e avaliações.
 - Planos com objetivos, prazos, atividades e progresso calculado.
@@ -22,9 +25,8 @@ técnicos StudyAgent foram preservados para manter compatibilidade com dados e f
 - CRUDs autenticados, CSRF e consultas restritas ao proprietário.
 - Rascunhos de visitantes no navegador, sem importação automática para a conta.
 
-A revisão automatizada passou. A inspeção visual em navegador ficou pendente
-porque a ferramenta de Computer Use bloqueou o Chrome ao não conseguir
-identificar com segurança sua URL no Windows. Não foi feito deploy.
+O fluxo do agente foi validado em testes de integração e Chrome headless, com
+banco temporário e inspeção das capturas de desktop e celular. Não foi feito deploy.
 Veja o relatório e checkpoint em [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATION_STATUS.md).
 
 ## Requisitos
@@ -101,7 +103,7 @@ uma conta de demonstração. Se necessário, crie sua própria conta pelo cadast
 
 | Área | Visitante | Conta autenticada |
 | --- | --- | --- |
-| Assistente | Interface pública; tentativa de conversa direciona ao login | Interface; backend informa indisponibilidade (501), sem salvar mensagens |
+| Assistente | Interface pública; conversa exige login | Histórico privado, PDFs, planejamento local e geração externa opcional |
 | Agenda | Eventos em rascunho no navegador | Eventos salvos na conta |
 | Meu Semestre | Rascunhos locais de períodos e disciplinas | CRUD de períodos, disciplinas e avaliações |
 | Planos | Rascunhos locais com progresso manual | Planos, atividades e progresso real calculado |
@@ -189,19 +191,21 @@ npm run build
 
 O manifesto gera nomes com hash, usados pelos templates. A hospedagem deverá
 servir `STATIC_ROOT`; o servidor de produção não foi provisionado nesta tarefa.
-Uploads de documentos e sua entrega autenticada não foram implementados.
+PDFs do assistente usam entrega autenticada. Não exponha MEDIA_ROOT como diretório
+público. Para documentos em segundo plano, mantenha `manage.py agent_worker` ativo.
 
-## Colaboração e IA futura
+## Colaboração e inteligência artificial
 
 O segundo desenvolvedor poderá configurar seu ambiente virtual, executar
 `npm ci` e criar um PostgreSQL local conforme o exemplo de ambiente. Coordenem
 migrações e mantenham branches de código separadas. Não publiquem `.env`, dados
 pessoais ou ambientes locais.
 
-A futura IA deve entrar por `apps/assistant`, chamar serviços de domínio e
-aplicar as mesmas regras de usuário dos CRUDs. Conversas, testes de perfil,
-resultados e recomendações exigirão autenticação e autorização explícita para
-uso de dados. Não há chamadas a LLM, RAG, predição ou extração inteligente de PDF.
+A inteligência está em `apps/assistant`, com serviços separados para escopo,
+contexto, PDFs, recuperação lexical, planejamento, ferramentas, consumo e provedores.
+O modo padrão é local; chamadas OpenAI precisam de configuração explícita.
+Consulte [execução, configuração e limitações](docs/AGENT.md) e o
+[acompanhamento da implementação](docs/AGENT_PROGRESS.md).
 
 Documentação: [arquitetura](docs/architecture.md), [estado e validação](docs/IMPLEMENTATION_STATUS.md),
 [estilos](docs/tailwind.md), [política de acesso](docs/access-policy.md).

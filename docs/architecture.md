@@ -5,8 +5,8 @@
 `core` mantém infraestrutura, componentes e helpers compartilhados. `accounts`
 mantém identidade e preferências. `academics` mantém períodos/disciplinas;
 `calendar_app` centraliza datas e avaliações; `study_plans` mantém objetivos e
-atividades; `assistant` contém exclusivamente a interface e o limite autenticado
-da futura conversa. Não há dependências cíclicas de modelos.
+atividades; `assistant` integra conversas, processamento documental, planejamento
+e provedores de IA. Veja [a arquitetura do agente](AGENT.md).
 
 Todos os modelos acadêmicos derivam de `OwnedModel`: usuário, criação e última
 alteração. O `save()` valida o modelo e a propriedade das relações. Os formulários
@@ -40,7 +40,7 @@ uma disciplina, eventos são preservados com `subject=NULL`. A remoção de um
 período remove disciplinas; a de um plano remove suas atividades. Confirmações
 explícitas precedem essas ações via POST e CSRF.
 
-Progresso é calculado a partir de atividades concluídas. Não há IA, estimação de
+Progresso é calculado a partir de atividades concluídas. O agente não inventa
 desempenho ou progresso simulado. Datas de atividade devem pertencer ao intervalo
 do plano; mudar datas de um plano com atividades incompatíveis é recusado.
 
@@ -57,9 +57,10 @@ mensagens. A sidebar lista exatamente quatro destinos. Perfil/configurações
 ficam na navbar. O navegador usa Alpine para o shell e FullCalendar para a agenda;
 CRUD persistente usa formulários Django e redirecionamentos, sem frontend separado.
 
-`assistant:start_conversation` exige autenticação e CSRF, mas retorna 501 até
-existir integração real. A interface não envia o conteúdo digitado nem produz
-respostas falsas. Estados de carregamento/erro e área de histórico estão preparados.
+`assistant:start_conversation` exige autenticação, CSRF e UUID de idempotência.
+Mensagens e documentos pertencem à conversa da conta atual. As propostas não
+escrevem no calendário; ações confirmadas passam pelo serviço transacional
+`assistant/actions.py`. O modo local não simula respostas de uma LLM.
 
 ## Visitantes e aparência
 
@@ -89,20 +90,9 @@ As três novas migrações são iniciais/aditivas e criam cinco tabelas. Nenhum
 modelo de usuário ou migração anterior foi substituído. O SQL foi revisado antes
 de aplicar no destino conferido por hostname, ID de branch e current_database.
 
-## Integração futura da IA
+## Inteligência integrada
 
-Criar uma camada de serviços em `assistant` que receba o usuário autenticado e
-dependa dos serviços de domínio. Manter chamadas externas fora de templates e
-modelos. Cada ferramenta do agente deverá validar propriedade no backend;
-um ID sugerido pelo modelo não autoriza acesso. Histórico, resultados de testes
-e uso de preferências precisam de modelos e consentimento próprios quando esse
-escopo for autorizado. Não expor credenciais de provedores ao navegador.
-
-## Planejador e ritmo de estudo
-
-`apps/planner` mantém as janelas semanais de disponibilidade e a tela de rotina,
-que salva preferências e horários em uma única transação. As respostas opcionais
-do questionário de estilo são armazenadas em `StudyStyleAnswer`, uma linha por
-usuário e pergunta; a pontuação de adiamento atualiza o perfil. As questões são
-autorrelatos originais, não uma adaptação validada de escalas psicológicas, e
-geram tendências para ajustar o plano, não rótulos sobre a pessoa.
+Consulte [AGENT.md](AGENT.md) para serviços, contratos, regras de planejamento,
+provedores, cotas e avaliação. A LLM dispõe apenas de uma ferramenta de leitura
+com identidade da interação. Escritas no calendário exigem confirmação explícita
+e revalidação de proprietário, disponibilidade e conflitos.

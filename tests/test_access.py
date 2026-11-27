@@ -71,12 +71,12 @@ class PrivateDataTests(TestCase):
                     self.assertNotContains(response, self.second.email)
                     self.assertNotContains(response, self.first.email)
 
-    def test_ai_boundary_is_disabled_after_authentication(self):
+    def test_ai_boundary_validates_authenticated_requests(self):
         self.client.force_login(self.first)
         self.assertEqual(self.client.get(reverse("assistant:start_conversation")).status_code, 405)
         response = self.client.post(reverse("assistant:start_conversation"), {"message": "test"})
-        self.assertEqual(response.status_code, 501)
-        self.assertIn("ainda não", response.json()["detail"])
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("inválido", response.json()["detail"])
 
     def test_non_staff_cannot_access_admin(self):
         self.client.force_login(self.first)

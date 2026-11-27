@@ -17,7 +17,11 @@ sem sincronização ou envio automático ao servidor.
 - Cadastro de avaliações e eventos; o feed `/agenda/eventos/` também exige login.
 - Planos e atividades, incluindo conclusão/reabertura por POST.
 - Perfil, preferências acadêmicas, alteração de senha e persistência na conta.
-- `/assistente/conversas/`: exige login e CSRF; continua indisponível (501).
+- `/assistente/conversas/`: mensagens autenticadas, CSRF, limites e chave de idempotência.
+- Histórico, PDFs e propostas: sempre filtrados pela conta autenticada; objetos alheios retornam 404.
+- Calendário pelo agente: somente confirmação explícita por POST; revalidação e transação.
+- `/assistente/gestao/`: exige staff e permissões de leitura de interações/chamadas.
+- PDFs privados não devem ser servidos diretamente por MEDIA_URL.
 - Admin exige conta administrativa e permissões do Django.
 
 Logout só aceita POST com CSRF. Tentativas anônimas de operações privadas são
@@ -52,9 +56,9 @@ validar versão, campos, limites e propriedade de relações, usar POST autentic
 com CSRF e transação, evitar duplicações e só remover dados locais após sucesso
 e escolha explícita. A fonte local nunca é confiável por si só.
 
-Testes de personalidade/conhecimento, perfil de aprendizagem, histórico e
-recomendações continuam fora desta versão. Armazenar resultados ou utilizá-los
-com IA exigirá autenticação, autorização de acesso e consentimento aplicável.
+Histórico e recomendações do agente exigem conta autenticada. Resultados de
+avaliação acadêmica humana e treinamento comportamental continuam pendentes.
+O uso de dados em pesquisa requer consentimento aplicável e processo próprio.
 
 ## Testes
 

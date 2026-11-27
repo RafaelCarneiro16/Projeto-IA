@@ -2,3 +2,7 @@
 Django>=5.2,<5.3
 psycopg[binary]>=3.2,<4
 django-environ>=0.12,<1
+pypdf>=6.21.4,<7
+pypdfium2>=5.15,<6
+Pillow>=12.3,<13
+fastembed>=0.9.1,<1

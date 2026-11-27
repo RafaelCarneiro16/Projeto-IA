@@ -1,4 +1,5 @@
 from django.urls import reverse
+from .themes import theme_registry
 
 
 def navigation(request):
@@ -21,4 +22,5 @@ def navigation(request):
             for namespace, label, icon in items
         ],
         "current_page_title": title,
+        "appearance_themes": theme_registry(),
     }

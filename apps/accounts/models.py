@@ -1,5 +1,6 @@
 from django.contrib.auth.models import AbstractUser
 from django.db import models
+from apps.core.themes import theme_choices
 from django.db.models.functions import Lower
 from django.core.validators import MaxValueValidator, MinValueValidator
 
@@ -26,11 +27,6 @@ class StudentProfile(models.Model):
         POSTGRADUATE = "postgraduate", "Pós-graduação"
         INDEPENDENT = "independent", "Estudo independente"
 
-    class Theme(models.TextChoices):
-        SYSTEM = "system", "Automático"
-        LIGHT = "light", "Claro"
-        DARK = "dark", "Escuro"
-
     class PeakShift(models.TextChoices):
         NO_PREFERENCE = "no_preference", "Sem preferência"
         MORNING = "morning", "Manhã"
@@ -49,7 +45,7 @@ class StudentProfile(models.Model):
         "nível de ensino", max_length=20, choices=EducationLevel.choices,
         default=EducationLevel.UNSPECIFIED,
     )
-    theme = models.CharField("tema", max_length=10, choices=Theme.choices, default=Theme.SYSTEM)
+    theme = models.CharField("tema", max_length=32, choices=theme_choices, default="system")
     study_goal = models.CharField("objetivo de aprendizagem", max_length=500, blank=True)
     preferred_study_minutes = models.PositiveSmallIntegerField(
         "duração preferida de estudo", default=25,
@@ -110,10 +106,6 @@ class StudentProfile(models.Model):
             models.CheckConstraint(
                 condition=models.Q(peak_shift__in=["no_preference", "morning", "afternoon", "evening"]),
                 name="accounts_profile_valid_peak_shift",
-            ),
-            models.CheckConstraint(
-                condition=models.Q(theme__in=["system", "light", "dark"]),
-                name="accounts_profile_valid_theme",
             ),
             models.CheckConstraint(
                 condition=models.Q(education_level__in=[

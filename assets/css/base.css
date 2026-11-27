@@ -23,6 +23,7 @@
   button, select { cursor: pointer; }
   button:disabled { cursor: not-allowed; opacity: .55; }
   input, select, textarea { font: inherit; max-width: 100%; }
+  input[type="checkbox"], input[type="radio"] { accent-color: var(--control-accent, auto); }
   textarea { resize: vertical; }
   h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.25; letter-spacing: -.025em; }
   p { overflow-wrap: anywhere; }

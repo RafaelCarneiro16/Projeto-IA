@@ -106,6 +106,24 @@ SECURE_CONTENT_TYPE_NOSNIFF = True
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
-    "handlers": {"console": {"class": "logging.StreamHandler"}},
+    "filters": {"secrets": {"()": "config.security.SecretRedactionFilter"}},
+    "handlers": {"console": {"class": "logging.StreamHandler", "filters": ["secrets"]}},
     "root": {"handlers": ["console"], "level": "WARNING"},
+    "loggers": {
+        "django": {"handlers": ["console"], "level": "WARNING", "propagate": False},
+        "django.server": {"handlers": ["console"], "level": "INFO", "propagate": False},
+    },
 }
+
+# External AI is opt-in. Local planning/documents work without an API key.
+AGENT_PROVIDER = env.str("AGENT_PROVIDER", default="local")
+AGENT_EXTERNAL_CALLS_ENABLED = env.bool("AGENT_EXTERNAL_CALLS_ENABLED", default=False)
+OPENAI_API_KEY = env.str("OPENAI_API_KEY", default="")
+AGENT_MODEL = env.str("AGENT_MODEL", default="gpt-6-luna")
+AGENT_API_TIMEOUT = env.int("AGENT_API_TIMEOUT", default=30)
+AGENT_PDF_TIMEOUT = env.int("AGENT_PDF_TIMEOUT", default=180)
+AGENT_SEMANTIC_ENABLED = env.bool('AGENT_SEMANTIC_ENABLED', default=True)
+AGENT_SEMANTIC_PATH = env.str('AGENT_SEMANTIC_PATH', default=str(BASE_DIR / '.cache' / 'semantic' / 'minilm-v1'))
+AGENT_OCR_ENABLED = env.bool('AGENT_OCR_ENABLED', default=True)
+DATA_UPLOAD_MAX_MEMORY_SIZE = 160 * 1024 * 1024
+FILE_UPLOAD_MAX_MEMORY_SIZE = 1024 * 1024

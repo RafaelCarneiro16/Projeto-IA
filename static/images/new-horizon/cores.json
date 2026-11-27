@@ -1,0 +1,12 @@
+{
+  "preto_profundo": "#101114",
+  "laranja_eleva": "#F97316",
+  "branco": "#FFFFFF",
+  "cinza_neutro": "#F4F5F7",
+  "gradiente": [
+    "#FBBF24",
+    "#F97316",
+    "#F43F5E"
+  ],
+  "texto_sobre_laranja": "#101114"
+}

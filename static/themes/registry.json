@@ -1,0 +1,40 @@
+[
+  {
+    "id": "system",
+    "label": "Automático",
+    "icon": "monitor"
+  },
+  {
+    "id": "light",
+    "label": "Claro",
+    "icon": "sun",
+    "css": "themes/light.css",
+    "browserColor": "#FFFFFF",
+    "favicon": "images/eleva-v2/favicon.svg",
+    "faviconPng": "images/eleva-v2/favicon.png",
+    "appIcon": "images/eleva-v2/icone_app.png",
+    "manifest": "eleva-v2.webmanifest"
+  },
+  {
+    "id": "dark",
+    "label": "Escuro",
+    "icon": "moon",
+    "css": "themes/dark.css",
+    "browserColor": "#081F40",
+    "favicon": "images/eleva-v2/favicon.svg",
+    "faviconPng": "images/eleva-v2/favicon.png",
+    "appIcon": "images/eleva-v2/icone_app.png",
+    "manifest": "eleva-v2.webmanifest"
+  },
+  {
+    "id": "new-horizon",
+    "label": "New Horizon",
+    "icon": "sun",
+    "css": "themes/new-horizon.css",
+    "browserColor": "#101114",
+    "favicon": "images/new-horizon/favicon.svg",
+    "faviconPng": "images/new-horizon/favicon.png",
+    "appIcon": "images/new-horizon/icone_app.png",
+    "manifest": "new-horizon.webmanifest"
+  }
+]
