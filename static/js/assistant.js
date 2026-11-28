@@ -7,8 +7,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const form = $("assistant-form");
   const status = $("assistant-status");
   const storageKey = `eleva-conversation-${app.dataset.user}`;
+  const reminderOptInsKey = `eleva-reminder-opt-ins-${app.dataset.user}`;
+  const remindersSentKey = `eleva-reminders-sent-${app.dataset.user}`;
   const authenticated = app.dataset.authenticated === "yes";
   let current = null, timer = null, sending = false, lastRequest = null;
+  const scheduledReminders = new Map();
+  let reminderTimer = null;
   let limits = { files: 10, file_mb: 15 };
   let topicFacts = {};
   const documentState = value => ({queued:"Na fila",processing:"Processando",ready:"Concluído",partial:"Parcial",failed:"Falhou"})[value] || value;
@@ -17,6 +21,93 @@ document.addEventListener("DOMContentLoaded", () => {
   const remember = id => { try { if (id) localStorage.setItem(storageKey, id); else localStorage.removeItem(storageKey); } catch { /* storage optional */ } };
   const node = (tag, text, className) => { const el = document.createElement(tag); if (text !== undefined) el.textContent = text; if (className) el.className = className; return el; };
   const button = (label, handler) => { const el = node("button", label, "btn btn-secondary"); el.type = "button"; el.addEventListener("click", handler); return el; };
+  function readStoredKeys(key) {
+    try {
+      const value = JSON.parse(localStorage.getItem(key) || "[]");
+      return Array.isArray(value) ? value.filter(item => typeof item === "string") : [];
+    } catch {
+      status.textContent = "Não foi possível ler as preferências de lembrete deste navegador.";
+      return [];
+    }
+  }
+  function storeKey(key, value) {
+    try {
+      const values = readStoredKeys(key);
+      if (!values.includes(value)) values.push(value);
+      localStorage.setItem(key, JSON.stringify(values.slice(-500)));
+      return true;
+    } catch {
+      status.textContent = "O navegador bloqueou o salvamento da preferência de lembrete.";
+      return false;
+    }
+  }
+  function scheduleProposalReminders(proposalId, proposal) {
+    if (!("Notification" in window) || Notification.permission !== "granted") return;
+    if (!readStoredKeys(reminderOptInsKey).includes(proposalId)) return;
+    const sent = new Set(readStoredKeys(remindersSentKey));
+    for (const session of proposal.sessions || []) {
+      if (!["study", "review"].includes(session.kind)) continue;
+      const startsAt = Date.parse(session.start);
+      if (!Number.isFinite(startsAt) || startsAt <= Date.now()) continue;
+      const key = `${proposalId}:${session.start}:${session.topic}:${session.kind}`;
+      if (sent.has(key) || scheduledReminders.has(key)) continue;
+      scheduledReminders.set(key, {
+        at: Math.max(Date.now(), startsAt - 5 * 60 * 1000),
+        startsAt,
+        kind: session.kind,
+        body: session.implementation_intention || `Comece a sessão de ${session.topic}.`,
+      });
+    }
+    if (scheduledReminders.size && reminderTimer === null) {
+      reminderTimer = window.setInterval(() => {
+        const now = Date.now();
+        for (const [key, reminder] of scheduledReminders) {
+          if (reminder.at > now) continue;
+          scheduledReminders.delete(key);
+          if (Notification.permission !== "granted" || reminder.startsAt <= now) continue;
+          try {
+            const minutes = Math.max(1, Math.ceil((reminder.startsAt - now) / 60000));
+            const kind = reminder.kind === "review" ? "revisão" : "estudo";
+            new Notification(`Sessão de ${kind} em ${minutes} min`, { body: reminder.body });
+            storeKey(remindersSentKey, key);
+          } catch {
+            status.textContent = "O navegador não conseguiu exibir um lembrete.";
+          }
+        }
+        if (!scheduledReminders.size) {
+          window.clearInterval(reminderTimer);
+          reminderTimer = null;
+        }
+      }, 15000);
+    }
+  }
+  function clearProposalReminders(proposalId) {
+    for (const key of scheduledReminders.keys()) {
+      if (key.startsWith(`${proposalId}:`)) scheduledReminders.delete(key);
+    }
+    if (!scheduledReminders.size && reminderTimer !== null) {
+      window.clearInterval(reminderTimer);
+      reminderTimer = null;
+    }
+  }
+  async function enableProposalReminders(proposalId, proposal, state) {
+    if (!window.isSecureContext || !("Notification" in window)) {
+      status.textContent = "Este navegador não oferece notificações nesta conexão.";
+      return;
+    }
+    const permission = Notification.permission === "default"
+      ? await Notification.requestPermission()
+      : Notification.permission;
+    if (permission !== "granted") {
+      status.textContent = "Permissão para notificações não concedida; o plano continua disponível sem lembretes.";
+      return;
+    }
+    if (!storeKey(reminderOptInsKey, proposalId)) return;
+    if (state === "confirmed") scheduleProposalReminders(proposalId, proposal);
+    status.textContent = state === "confirmed"
+      ? "Lembretes ativados. Eles funcionam enquanto esta página estiver aberta."
+      : "Preferência salva; os lembretes começam após confirmar o plano.";
+  }
   async function api(url, options = {}) {
     const response = await fetch(url, { credentials: "same-origin", ...options });
     if (response.redirected) { location.assign(response.url); throw new Error("Entre para continuar."); }
@@ -119,14 +210,31 @@ document.addEventListener("DOMContentLoaded", () => {
       const proposal = payload.proposal;
       const state = proposalStatuses[payload.proposal_id] || payload.status;
       card.dataset.proposalStatus = state;
-      card.append(node("h3", payload.objective), node("p", `${proposal.facts.start_date || "Hoje"} até ${proposal.facts.deadline} · ${proposal.sessions.length} sessões · ${proposal.scheduled_minutes} min agendados / ${proposal.estimated_minutes} min estimados · ${proposal.available_minutes} min disponíveis`));
+      card.append(node("h3", payload.objective), node("p", `${proposal.facts.start_date || "Hoje"} até ${proposal.facts.deadline} · ${proposal.sessions.length} itens na agenda · ${proposal.scheduled_minutes} min de estudo/revisão / ${proposal.estimated_minutes} min estimados · ${proposal.available_minutes} min disponíveis`));
       proposal.warnings.forEach(warning => card.append(node("p", warning, "small muted")));
+      for (const adaptation of proposal.scientific_adaptations || []) {
+        card.append(node("p", `${adaptation.name} · ${adaptation.support_label}: ${adaptation.message}`, "small"));
+        for (const reference of adaptation.references || []) card.append(node("p", `${adaptation.id} · ${reference.citation}`, "small muted"));
+      }
       for (const topic of proposal.topics) if (topic.material_signals) {
         const signal = topic.material_signals;
         card.append(node("p", `${topic.name}: ${signal.matched_chunks} trechos relacionados, ${signal.words} palavras e ${signal.exercise_signals} sinais de exercícios. Estimativa local experimental baseada no material.`, "small muted"));
       }
       const details = node("details"); details.append(node("summary", "Ver conteúdos, datas e prioridades"));
-      const list = node("ol"); proposal.sessions.forEach(session => list.append(node("li", `${session.kind === "review" ? "Revisão" : "Estudo"}: ${session.topic} · ${new Date(session.start).toLocaleString("pt-BR")} – ${new Date(session.end).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })} · ${session.minutes} min · prioridade ${session.priority}`))); details.append(list); card.append(details);
+      const labels = { study: "Estudo", review: "Revisão", break: "Pausa" };
+      const list = node("ol");
+      proposal.sessions.forEach(session => {
+        const item = node("li", `${labels[session.kind] || "Estudo"}${session.kind === "break" ? "" : `: ${session.topic}`} · ${new Date(session.start).toLocaleString("pt-BR")} – ${new Date(session.end).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })} · ${session.minutes} min${session.priority === undefined ? "" : ` · prioridade ${session.priority}`}`);
+        if (session.self_test) item.append(node("p", session.self_test.instruction, "small muted"));
+        if (session.implementation_intention) item.append(node("p", session.implementation_intention, "small muted"));
+        if (session.material_steps?.length) {
+          const steps = node("ul");
+          session.material_steps.forEach(step => steps.append(node("li", `${step.title} — ${step.source}, p. ${step.page}`)));
+          item.append(steps);
+        }
+        list.append(item);
+      });
+      details.append(list); card.append(details);
       for (const reference of proposal.references || []) card.append(node("p", `${reference.rule} v${reference.version}: ${reference.citation}${reference.page ? `, p. ${reference.page}` : ""}`, "small muted"));
       if (state === "pending") {
         const actions = node("div", undefined, "actions mt-3");
@@ -140,6 +248,16 @@ document.addEventListener("DOMContentLoaded", () => {
         const cancel = button("Cancelar proposta", () => act(payload.proposal_id, "cancel", cancel));
         actions.append(confirm, button("Editar plano ou horários", () => { populate(proposal.facts); $("planning-details").open = true; $("plan-objective").focus(); }), cancel); card.append(actions);
       } else card.append(node("p", ({ confirmed: "Plano adicionado à agenda", cancelled: "Proposta cancelada", replaced: "Proposta substituída" })[state] || "Proposta encerrada", "badge"));
+      const hasIfThenRule = (proposal.scientific_adaptations || []).some(adaptation => adaptation.id === "R04");
+      if (state === "confirmed" && hasIfThenRule) scheduleProposalReminders(payload.proposal_id, proposal);
+      else clearProposalReminders(payload.proposal_id);
+      if (hasIfThenRule && ["pending", "confirmed"].includes(state)) {
+        card.append(button("Ativar lembretes do navegador", () => {
+          enableProposalReminders(payload.proposal_id, proposal, state).catch(error => {
+            status.textContent = `Não foi possível ativar os lembretes: ${error.message}`;
+          });
+        }), node("p", "Os lembretes aparecem 5 minutos antes e exigem que esta página permaneça aberta.", "small muted"));
+      }
     }
     return card;
   }

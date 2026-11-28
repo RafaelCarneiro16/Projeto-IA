@@ -1,0 +1,45 @@
+{
+  "versao_do_esquema": "2.0",
+  "id": "ART-002",
+  "categoria": "MEM",
+  "categorias_secundarias": [
+    "MET"
+  ],
+  "tema": "Prática distribuída e intervalo entre revisões",
+  "referencia": {
+    "titulo": "Distributed Practice in Verbal Recall Tasks: A Review and Quantitative Synthesis",
+    "autores": [
+      "Cepeda",
+      "Pashler",
+      "Vul",
+      "Wixted",
+      "Rohrer"
+    ],
+    "ano": 2006,
+    "veiculo": "Psychological Bulletin, 132(3), 354-380",
+    "doi": "10.1037/0033-2909.132.3.354"
+  },
+  "tipo_de_estudo": "meta-análise (839 avaliações, 317 experimentos, 184 artigos)",
+  "evidencias": [
+    {
+      "id_evidencia": "ART-002-E1",
+      "descricao": "Em tarefas de recordação verbal, o intervalo entre sessões e o intervalo entre o último estudo e o teste atuam conjuntamente na retenção final.",
+      "tipo_de_relacao": "efeito_experimental",
+      "populacao_ou_contexto": "tarefas de memorização verbal em experimentos de laboratório",
+      "limitacoes": "A transferência para disciplinas universitárias é parcial.",
+      "origem_da_informacao": "resumo_do_artigo",
+      "referencia_pagina": 366,
+      "status_validacao": "validada"
+    },
+    {
+      "id_evidencia": "ART-002-E2",
+      "descricao": "Na síntese, o intervalo entre sessões que maximiza a retenção tende a aumentar quando o intervalo entre o último estudo e o teste é maior.",
+      "tipo_de_relacao": "efeito_experimental",
+      "populacao_ou_contexto": "tarefas de memorização verbal em experimentos de laboratório",
+      "limitacoes": "A relação não fornece um intervalo universal para o planejamento: os autores dizem não ser possível especificar com certeza o intervalo ideal, sobretudo para períodos longos relevantes à educação.",
+      "origem_da_informacao": "resumo_do_artigo",
+      "referencia_pagina": 366,
+      "status_validacao": "validada"
+    }
+  ]
+}

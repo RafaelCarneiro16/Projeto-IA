@@ -9,9 +9,10 @@ from django.views.decorators.http import require_http_methods
 from apps.accounts.forms import StudyRoutineForm
 from apps.accounts.models import StudentProfile
 from .availability import Slot, weekly_minutes
-from . import style as study_style
 from .forms import AvailabilityFormSet, StudyStyleForm
 from .models import AvailabilityWindow, StudyStyleAnswer
+from .style import QUESTION_KEYS
+from apps.assistant.scientific_base import validated_rules_for
 
 
 @never_cache
@@ -51,7 +52,9 @@ def routine(request):
                 )
             else:
                 messages.success(request, "Rotina salva com sucesso.")
-            answered = StudyStyleAnswer.objects.filter(user=request.user).exists()
+            answered = StudyStyleAnswer.objects.filter(
+                user=request.user, question_key__in=QUESTION_KEYS
+            ).count() == len(QUESTION_KEYS)
             return redirect("planner:routine" if answered else "planner:style")
     return render(request, "planner/routine.html", {"form": form, "formset": formset})
 
@@ -74,16 +77,16 @@ def style(request):
                         question_key=key,
                         defaults={"value": value},
                     )
-                profile = StudentProfile.objects.filter(user=request.user).first() or StudentProfile(user=request.user)
-                profile.procrastination_level = study_style.procrastination_level(
-                    study_style.compute_scores(values)
-                )
-                profile.save()
         except (IntegrityError, ValidationError):
             form.add_error(None, "Não foi possível salvar. Tente novamente.")
         else:
-            messages.success(request, "Respostas salvas. Veja abaixo como o plano vai se adaptar ao seu ritmo.")
+            messages.success(request, "Respostas salvas para personalizar o planejamento.")
             return redirect("planner:style")
-    complete = len(saved) == len(study_style.QUESTIONS)
-    summary = study_style.describe(study_style.compute_scores(saved)) if complete else []
-    return render(request, "planner/style.html", {"form": form, "summary": summary})
+    complete = QUESTION_KEYS.issubset(saved)
+    adaptations = validated_rules_for(saved) if complete else []
+    return render(request, "planner/style.html", {
+        "form": form,
+        "complete": complete,
+        "adaptations": adaptations,
+        "questions": len(QUESTION_KEYS),
+    })

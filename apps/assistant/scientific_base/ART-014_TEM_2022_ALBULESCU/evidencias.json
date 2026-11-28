@@ -1,0 +1,56 @@
+{
+  "versao_do_esquema": "2.0",
+  "id": "ART-014",
+  "categoria": "TEM",
+  "categorias_secundarias": [
+    "COM"
+  ],
+  "tema": "Microintervalos, bem-estar e desempenho",
+  "referencia": {
+    "titulo": "\"Give me a break!\" A systematic review and meta-analysis on the efficacy of micro-breaks for increasing well-being and performance",
+    "autores": [
+      "Albulescu",
+      "Macsinga",
+      "Rusu",
+      "Sulea",
+      "Bodnaru",
+      "Tulbure"
+    ],
+    "ano": 2022,
+    "veiculo": "PLOS ONE, 17(8), e0272460",
+    "doi": "10.1371/journal.pone.0272460"
+  },
+  "tipo_de_estudo": "meta-análise (22 amostras, N = 2.335)",
+  "evidencias": [
+    {
+      "id_evidencia": "ART-014-E1",
+      "descricao": "Pausas de até 10 minutos tiveram efeitos pequenos, mas significativos, em aumentar o vigor (d = 0,36) e reduzir a fadiga (d = 0,35).",
+      "tipo_de_relacao": "efeito_experimental",
+      "populacao_ou_contexto": "adultos em tarefas de trabalho e testes cognitivos",
+      "limitacoes": "Efeitos pequenos em amostras e tarefas heterogêneas; não são evidências específicas de pausas durante estudo acadêmico.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 1,
+      "status_validacao": "validada"
+    },
+    {
+      "id_evidencia": "ART-014-E2",
+      "descricao": "O efeito geral das pausas curtas no desempenho não foi significativo (d = 0,16).",
+      "tipo_de_relacao": "efeito_experimental",
+      "populacao_ou_contexto": "adultos em tarefas de trabalho e testes cognitivos",
+      "limitacoes": "O efeito agregado não foi estatisticamente significativo; os resultados variaram por tipo de tarefa e não são específicos ao estudo acadêmico.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 1,
+      "status_validacao": "validada"
+    },
+    {
+      "id_evidencia": "ART-014-E3",
+      "descricao": "A metarregressão associou pausas mais longas a maior ganho de desempenho; análises por tipo de tarefa encontraram efeitos significativos em tarefas clericais e criativas, mas não em tarefas cognitivas.",
+      "tipo_de_relacao": "associacao",
+      "populacao_ou_contexto": "participantes de estudos com tarefas clericais, criativas e cognitivas",
+      "limitacoes": "Metarregressão entre estudos heterogêneos, não uma manipulação experimental da duração; o resultado clerical baseia-se em apenas dois estudos. Não estabelece duração ideal para estudar.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 15,
+      "status_validacao": "validada"
+    }
+  ]
+}

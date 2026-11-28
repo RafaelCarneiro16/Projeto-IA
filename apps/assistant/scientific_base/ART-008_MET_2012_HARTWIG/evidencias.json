@@ -1,0 +1,63 @@
+{
+  "versao_do_esquema": "2.0",
+  "id": "ART-008",
+  "categoria": "MET",
+  "categorias_secundarias": [
+    "COM",
+    "MEM"
+  ],
+  "tema": "Estratégias e agenda de estudo de universitários e notas",
+  "referencia": {
+    "titulo": "Study strategies of college students: Are self-testing and scheduling related to achievement?",
+    "autores": [
+      "Hartwig",
+      "Dunlosky"
+    ],
+    "ano": 2012,
+    "veiculo": "Psychonomic Bulletin & Review, 19(1), 126-134",
+    "doi": "10.3758/s13423-011-0181-y"
+  },
+  "tipo_de_estudo": "pesquisa por questionário (324 universitários) com nota média (GPA)",
+  "evidencias": [
+    {
+      "id_evidencia": "ART-008-E1",
+      "descricao": "O uso de autoteste e o de releitura se associaram positivamente à nota média.",
+      "tipo_de_relacao": "associacao",
+      "populacao_ou_contexto": "324 universitários, autorrelato",
+      "limitacoes": "Correlação com autorrelato; não mostra que mudar o método eleva a nota.",
+      "origem_da_informacao": "resumo_do_artigo",
+      "referencia_pagina": 131,
+      "status_validacao": "validada"
+    },
+    {
+      "id_evidencia": "ART-008-E2",
+      "descricao": "Estudar de madrugada foi mais comum entre estudantes de notas baixas do que entre os de notas altas.",
+      "tipo_de_relacao": "associacao",
+      "populacao_ou_contexto": "324 universitários, autorrelato",
+      "limitacoes": "Associação; pode haver fatores de confusão.",
+      "origem_da_informacao": "resumo_do_artigo",
+      "referencia_pagina": 130,
+      "status_validacao": "validada"
+    },
+    {
+      "id_evidencia": "ART-008-E3",
+      "descricao": "Concentrar o estudo (em vez de espaçá-lo) esteve associado ao uso de menos estratégias de estudo no total.",
+      "tipo_de_relacao": "associacao",
+      "populacao_ou_contexto": "324 universitários, autorrelato",
+      "limitacoes": "Associação observacional/autorrelatada; espaçamento não se associou significativamente à GPA neste estudo e a análise pós-hoc não demonstra causalidade.",
+      "origem_da_informacao": "resumo_do_artigo",
+      "referencia_pagina": 133,
+      "status_validacao": "validada"
+    },
+    {
+      "id_evidencia": "ART-008-E4",
+      "descricao": "Os estudantes relataram ser influenciados por prazos iminentes ao decidir o que estudar; essa escolha foi mais frequente entre os de desempenho mais baixo.",
+      "tipo_de_relacao": "associacao",
+      "populacao_ou_contexto": "324 universitários, autorrelato",
+      "limitacoes": "Associação.",
+      "origem_da_informacao": "resumo_do_artigo",
+      "referencia_pagina": 130,
+      "status_validacao": "validada"
+    }
+  ]
+}

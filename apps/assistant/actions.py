@@ -8,7 +8,10 @@ from django.utils import timezone
 
 from apps.calendar_app.models import Event
 from .models import AgentAudit, PlanProposal
-from .planning import build_schedule, busy_times, profile_facts, completed_progress, enrich_from_materials, parameters
+from .planning import (
+    EXPLICIT_BREAK_MINUTES, apply_scientific_adaptations, build_schedule, busy_times, profile_facts, profile_scientific_rules,
+    scientific_session_minutes, completed_progress, enrich_from_materials, parameters,
+)
 
 
 @transaction.atomic
@@ -35,14 +38,36 @@ def confirm_proposal(user, proposal_id):
     current_parameters,current_references=parameters()
     if proposal.data['parameters']!=current_parameters or proposal.data.get('references',[])!=current_references:
         raise ValidationError('As regras ou evidências usadas nesta proposta mudaram. Gere uma nova prévia.')
+    study_answers, scientific_rules = profile_scientific_rules(user)
+    if proposal.data.get('scientific_rule_ids', []) != [rule['id'] for rule in scientific_rules]:
+        raise ValidationError('Suas respostas ou regras científicas mudaram. Gere uma nova prévia.')
     # Recheck saved profile availability unless explicitly provided in conversation.
     current_facts, profile = profile_facts(user, proposal.conversation)
     if facts.get('deadline_source') and current_facts.get('deadline_at')!=facts.get('deadline_at'):
         raise ValidationError('A avaliação usada como prazo mudou. Gere uma nova prévia.')
+    def assessment_metadata(topics):
+        return [
+            (topic.get('name'), topic.get('assessment_deadline'), topic.get('assessment_weight'))
+            for topic in topics if isinstance(topic, dict)
+        ]
+    if assessment_metadata(facts.get('topics', [])) != assessment_metadata(current_facts.get('topics', [])):
+        raise ValidationError('Os prazos ou pesos das avaliações mudaram. Gere uma nova prévia.')
     for key in ('availability','preferred_shift'):
         facts = {**facts, key: current_facts.get(key, [] if key=='availability' else 'no_preference')}
-    fresh = build_schedule(facts, busy_times(user, exclude_ids=old_events), session_minutes=profile.preferred_study_minutes if profile else 25,
-                           daily_limit=profile.max_daily_study_minutes if profile else 180, params=proposal.data['parameters'], progress=progress)
+    prefer_earlier = any(rule['action']['tipo'] == 'evitar_faixa_horaria' for rule in scientific_rules)
+    spread_reviews = any(rule['action']['tipo'] == 'distribuir_revisoes' for rule in scientific_rules)
+    prioritize_assessments = any(rule['action']['tipo'] == 'ordenar_prioridade' for rule in scientific_rules)
+    prioritize_missed = any(rule['action']['tipo'] == 'replanejar_falha' for rule in scientific_rules)
+    break_duration = EXPLICIT_BREAK_MINUTES if any(rule['action']['tipo'] == 'inserir_pausa' for rule in scientific_rules) else None
+    fresh = build_schedule(
+        facts, busy_times(user, exclude_ids=old_events),
+        session_minutes=scientific_session_minutes(profile.preferred_study_minutes if profile else 25, study_answers, scientific_rules),
+        daily_limit=profile.max_daily_study_minutes if profile else 180, params=proposal.data['parameters'],
+        progress=progress, prefer_earlier=prefer_earlier, spread_reviews=spread_reviews,
+        prioritize_assessments=prioritize_assessments, prioritize_missed=prioritize_missed,
+        break_duration=break_duration,
+    )
+    apply_scientific_adaptations(fresh, scientific_rules)
     # Compare only calendar-significant fields; never silently shift a preview.
     identity = lambda items: [(s['topic'], s['kind'], s['start'], s['end']) for s in items]
     if identity(fresh['sessions']) != identity(sessions):
@@ -54,8 +79,28 @@ def confirm_proposal(user, proposal_id):
     if old_events:
         Event.objects.filter(pk__in=old_events, user=user).delete()
     for s in sessions:
-        event = Event.objects.create(user=user, title=f"{'Revisão' if s['kind']=='review' else 'Estudo'}: {s['topic']}"[:180],
-            description=f'Planejamento ELEVA confirmado. Proposta {proposal.pk}.', start=datetime.fromisoformat(s['start']), end=datetime.fromisoformat(s['end']), source='planner', category='study')
+        description = f'Planejamento ELEVA confirmado. Proposta {proposal.pk}.'
+        category = Event.Category.BREAK if s['kind'] == 'break' else Event.Category.STUDY
+        if s['kind'] == 'break':
+            title = 'Pausa entre blocos'
+            description += ' Pausa curta planejada; a duração é uma configuração do planejador, não um intervalo ideal comprovado.'
+        else:
+            title = f"{'Revisão' if s['kind']=='review' else 'Estudo'}: {s['topic']}"
+            if s.get('self_test'):
+                description += f" {s['self_test']['instruction']}"
+            if s.get('implementation_intention'):
+                description += f" {s['implementation_intention']}"
+            if s.get('material_steps'):
+                source_steps = '; '.join(
+                    f"{step['title']} ({step['source']}, p. {step['page']})"
+                    for step in s['material_steps']
+                )
+                description += f' Etapas extraídas do material: {source_steps}.'
+        event = Event.objects.create(
+            user=user, title=title[:180], description=description,
+            start=datetime.fromisoformat(s['start']), end=datetime.fromisoformat(s['end']),
+            source='planner', category=category,
+        )
         proposal.events.add(event)
     if proposal.replaces_id:
         PlanProposal.objects.filter(pk=proposal.replaces_id).update(status='replaced')

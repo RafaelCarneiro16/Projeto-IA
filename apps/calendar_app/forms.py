@@ -11,6 +11,10 @@ class EventForm(OwnedModelForm):
         super().__init__(*args, **kwargs)
         if "status" in self.fields:
             self.fields["status"].required = False
+            category = self.data.get(self.add_prefix("category"), self.instance.category)
+            if category == Event.Category.BREAK:
+                self.fields["status"].choices = [(Event.Status.PLANNED, Event.Status.PLANNED.label)]
+                self.fields["status"].initial = Event.Status.PLANNED
 
 
 class AssessmentForm(EventForm):

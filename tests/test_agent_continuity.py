@@ -1,4 +1,5 @@
 import io
+import copy
 import json
 import os
 from pathlib import Path
@@ -27,8 +28,9 @@ from apps.assistant.facts import suggest_facts
 from apps.assistant.knowledge import analyze_chunks
 from apps.assistant.models import (AgentPolicy,ArticleRevision,ComponentRun,Conversation,Document,DocumentChunk,
     Interaction,LLMCall,Message,ScientificArticle,ScientificEvidence)
-from apps.assistant.orchestrator import run_interaction,text_facts
+from apps.assistant.orchestrator import plan_response,run_interaction,text_facts
 from apps.assistant.planning import build_schedule,profile_facts,busy_times
+from apps.planner.models import StudyStyleAnswer
 from tests.agent_fixtures import text_pdf
 from tests.test_agent import planning_facts
 
@@ -172,6 +174,80 @@ class ContinuityIntegrationTests(TestCase):
         rule.parameters={'break_minutes':10}; rule.save()
         self.assertEqual(rule.version,2)
         self.assertEqual(RuleRevision.objects.get(rule=rule).data['parameters'],{'break_minutes':5})
+
+    def test_assessment_deadline_and_weight_are_attached_to_matching_topic(self):
+        facts=planning_facts()
+        self.conversation.context=facts; self.conversation.save()
+        due=timezone.localdate()+timedelta(days=3)
+        Event.objects.create(
+            user=self.user, title='Limites', category=Event.Category.EXAM, weight=80,
+            start=timezone.make_aware(datetime.combine(due,clock(9))),
+            end=timezone.make_aware(datetime.combine(due,clock(10))),
+        )
+
+        updated,_=profile_facts(self.user,self.conversation)
+        topic=next(item for item in updated['topics'] if item['name']=='Limites')
+        self.assertEqual(topic['assessment_deadline'],due.isoformat())
+        self.assertEqual(topic['assessment_weight'],80)
+        self.assertNotIn('assessment_deadline',next(item for item in updated['topics'] if item['name']=='Derivadas'))
+
+    def test_validated_base_rule_adapts_proposal_and_is_rechecked_before_confirmation(self):
+        from apps.assistant import scientific_base
+        from apps.assistant.models import PlanProposal
+
+        base=copy.deepcopy(scientific_base.SCIENTIFIC_BASE)
+        rule=next(item for item in base['rules'] if item['id']=='R01')
+        rule['status_validacao']='validada'
+        for evidence_id in rule['evidencias']:
+            base['evidence'][evidence_id]['status_validacao']='validada'
+        StudyStyleAnswer.objects.create(user=self.user,question_key='Q01',value=['rel'])
+        StudyStyleAnswer.objects.create(user=self.user,question_key='Q02',value='nunca')
+        self.conversation.context=planning_facts(); self.conversation.save()
+        interaction=Interaction.objects.create(message=Message.objects.create(conversation=self.conversation,role='user',text='Quero um cronograma'))
+
+        with patch.object(scientific_base,'SCIENTIFIC_BASE',base):
+            result=plan_response(interaction,self.conversation)
+            proposal=PlanProposal.objects.get(pk=result['proposal_id'])
+            self.assertEqual(proposal.data['scientific_rule_ids'],['R01','R11','R12'])
+            study_sessions=[session for session in proposal.data['sessions'] if session['kind']=='study']
+            self.assertTrue(study_sessions)
+            self.assertEqual(
+                {session['topic'] for session in study_sessions if session.get('self_test')},
+                {topic['name'] for topic in proposal.data['facts']['topics']},
+            )
+            self.assertTrue(all(session['self_test']['minutes'] == 5 for session in study_sessions if session.get('self_test')))
+            self.assertEqual(proposal.data['scientific_adaptations'][0]['evidence_ids'],rule['evidencias'])
+            StudyStyleAnswer.objects.filter(user=self.user,question_key='Q01').update(value=['rel','exe'])
+            StudyStyleAnswer.objects.filter(user=self.user,question_key='Q02').update(value='quase_sempre')
+            with self.assertRaises(ValidationError):
+                confirm_proposal(self.user,proposal.pk)
+            StudyStyleAnswer.objects.filter(user=self.user,question_key='Q01').update(value=['rel'])
+            StudyStyleAnswer.objects.filter(user=self.user,question_key='Q02').update(value='nunca')
+            confirmed,_=confirm_proposal(self.user,proposal.pk)
+
+        self.assertEqual(confirmed.status,'confirmed')
+        descriptions=list(confirmed.events.values_list('description',flat=True))
+        self.assertTrue(descriptions)
+        self.assertTrue(any('sem consultar o material' in description for description in descriptions), descriptions)
+
+    def test_validated_break_rule_creates_explicit_pause_calendar_events(self):
+        from apps.assistant import scientific_base
+        from apps.assistant.models import PlanProposal
+
+        StudyStyleAnswer.objects.create(user=self.user, question_key='Q10', value='ate_20')
+        self.conversation.context=planning_facts(); self.conversation.save()
+        interaction=Interaction.objects.create(message=Message.objects.create(conversation=self.conversation,role='user',text='Quero um cronograma'))
+
+        result=plan_response(interaction,self.conversation)
+        proposal=PlanProposal.objects.get(pk=result['proposal_id'])
+        pauses=[session for session in proposal.data['sessions'] if session['kind']=='break']
+        self.assertTrue(pauses)
+        self.assertTrue(all(session['minutes']==5 for session in pauses))
+
+        confirmed,_=confirm_proposal(self.user,proposal.pk)
+        pause_events=list(confirmed.events.filter(category=Event.Category.BREAK))
+        self.assertEqual(len(pause_events),len(pauses))
+        self.assertTrue(all(event.status==Event.Status.PLANNED for event in pause_events))
 
     def test_admin_review_reject_action_keeps_sources_out_of_rag(self):
         from apps.assistant.admin import EvidenceAdmin

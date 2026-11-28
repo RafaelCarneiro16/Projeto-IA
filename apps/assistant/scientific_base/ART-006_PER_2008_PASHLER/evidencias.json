@@ -1,0 +1,44 @@
+{
+  "versao_do_esquema": "2.0",
+  "id": "ART-006",
+  "categoria": "PER",
+  "categorias_secundarias": [
+    "MET"
+  ],
+  "tema": "Estilos de aprendizagem: conceitos e evidências",
+  "referencia": {
+    "titulo": "Learning Styles: Concepts and Evidence",
+    "autores": [
+      "Pashler",
+      "McDaniel",
+      "Rohrer",
+      "Bjork"
+    ],
+    "ano": 2008,
+    "veiculo": "Psychological Science in the Public Interest, 9(3), 105-119",
+    "doi": "10.1111/j.1539-6053.2009.01038.x"
+  },
+  "tipo_de_estudo": "revisão crítica da literatura",
+  "evidencias": [
+    {
+      "id_evidencia": "ART-006-E1",
+      "descricao": "Não há base de evidência adequada para incluir avaliações de estilos de aprendizagem na prática educacional geral.",
+      "tipo_de_relacao": "ausencia_de_evidencia",
+      "populacao_ou_contexto": "educação em geral",
+      "limitacoes": "Os autores ressaltam que nem todas as versões do conceito foram testadas; a conclusão não demonstra que uma mesma técnica seja igualmente eficaz para todas as pessoas.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 105,
+      "status_validacao": "validada"
+    },
+    {
+      "id_evidencia": "ART-006-E2",
+      "descricao": "Poucos estudos usaram metodologia capaz de testar se combinar o ensino ao estilo melhora o resultado; alguns achados contradizem essa hipótese.",
+      "tipo_de_relacao": "ausencia_de_evidencia",
+      "populacao_ou_contexto": "educação em geral",
+      "limitacoes": "A conclusão trata de combinar instrução ao estilo, não de preferências de estudo em geral.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 105,
+      "status_validacao": "validada"
+    }
+  ]
+}

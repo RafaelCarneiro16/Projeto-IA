@@ -26,7 +26,10 @@ from apps.assistant.limits import LimitReached, reserve, settle
 from apps.assistant.models import (AgentPolicy, Conversation, Document, DocumentChunk, Interaction,
     LLMCall, Message, ModelPrice, PlanProposal, ScientificArticle, ScientificEvidence, CreditPurchase)
 from apps.assistant.orchestrator import run_interaction
-from apps.assistant.planning import build_schedule, validate_facts
+from apps.assistant.planning import (
+    apply_scientific_adaptations, build_schedule, parameters, profile_scientific_rules,
+    scientific_session_minutes, validate_facts,
+)
 from apps.assistant.providers import complete, ProviderUnavailable
 from apps.calendar_app.models import Event
 from apps.planner.models import AvailabilityWindow
@@ -327,10 +330,23 @@ class BudgetTests(TestCase):
 class ConcurrentBudgetTests(TransactionTestCase):
     def test_parallel_proposals_cannot_create_conflicting_events(self):
         user=get_user_model().objects.create_user('parallel-plan','parallel-plan@example.com','test-password-123')
-        StudentProfile.objects.create(user=user)
+        profile=StudentProfile.objects.create(user=user)
         facts=planning_facts()
+        facts['preferred_shift']=profile.peak_shift
         conversation=Conversation.objects.create(user=user,context=facts)
-        data=build_schedule(facts,[])
+        answers,rules=profile_scientific_rules(user)
+        params,references=parameters()
+        data=build_schedule(
+            facts, [], session_minutes=scientific_session_minutes(profile.preferred_study_minutes,answers,rules),
+            daily_limit=profile.max_daily_study_minutes, params=params,
+            prefer_earlier=any(rule['action']['tipo']=='evitar_faixa_horaria' for rule in rules),
+            spread_reviews=any(rule['action']['tipo']=='distribuir_revisoes' for rule in rules),
+            prioritize_assessments=any(rule['action']['tipo']=='ordenar_prioridade' for rule in rules),
+            prioritize_missed=any(rule['action']['tipo']=='replanejar_falha' for rule in rules),
+        )
+        data['scientific_rule_ids']=[rule['id'] for rule in rules]
+        data['scientific_adaptations']=apply_scientific_adaptations(data,rules)
+        data['references']=references
         ids=[PlanProposal.objects.create(conversation=conversation,objective='Prova',data=data).pk for _ in range(2)]
         def attempt(pk):
             close_old_connections()

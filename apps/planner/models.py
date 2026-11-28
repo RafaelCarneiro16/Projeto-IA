@@ -4,7 +4,7 @@ from django.core.exceptions import ValidationError
 from django.db import models
 
 from apps.core.models import OwnedModel
-from .style import QUESTION_KEYS
+from .style import QUESTION_BY_ID, QUESTION_KEYS, validate_answer
 
 MIN_WINDOW_MINUTES = 15
 
@@ -54,17 +54,10 @@ class AvailabilityWindow(OwnedModel):
 
 
 class StudyStyleAnswer(OwnedModel):
-    """Uma resposta (1-5) do questionário de estilo, por usuário e pergunta."""
-
-    class Likert(models.IntegerChoices):
-        STRONGLY_DISAGREE = 1, "Discordo totalmente"
-        DISAGREE = 2, "Discordo"
-        NEUTRAL = 3, "Neutro"
-        AGREE = 4, "Concordo"
-        STRONGLY_AGREE = 5, "Concordo totalmente"
+    """A stable option code or list of codes from the scientific-base questionnaire."""
 
     question_key = models.CharField("pergunta", max_length=30)
-    value = models.PositiveSmallIntegerField("resposta", choices=Likert.choices)
+    value = models.JSONField("resposta")
 
     class Meta:
         ordering = ("question_key",)
@@ -72,16 +65,17 @@ class StudyStyleAnswer(OwnedModel):
         verbose_name_plural = "respostas do questionário de estilo"
         constraints = [
             models.UniqueConstraint(fields=("user", "question_key"), name="planner_style_answer_unique"),
-            models.CheckConstraint(
-                condition=models.Q(value__gte=1, value__lte=5),
-                name="planner_style_answer_valid_value",
-            ),
         ]
 
     def clean(self):
         super().clean()
-        if self.question_key not in QUESTION_KEYS:
-            raise ValidationError({"question_key": "Pergunta desconhecida."})
+        if self.question_key.startswith("legacy_"):
+            if type(self.value) is not int or not 1 <= self.value <= 5:
+                raise ValidationError({"value": "Resposta histórica inválida."})
+        elif self.question_key not in QUESTION_KEYS or not validate_answer(
+            QUESTION_BY_ID[self.question_key], self.value
+        ):
+            raise ValidationError({"question_key": "Pergunta ou resposta desconhecida."})
 
     def __str__(self):
         return f"{self.question_key}: {self.value}"

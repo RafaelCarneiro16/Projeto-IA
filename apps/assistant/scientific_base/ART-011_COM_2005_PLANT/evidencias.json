@@ -1,0 +1,44 @@
+{
+  "versao_do_esquema": "2.0",
+  "id": "ART-011",
+  "categoria": "COM",
+  "categorias_secundarias": [
+    "AUT"
+  ],
+  "tema": "Quantidade e qualidade do estudo e nota acumulada",
+  "referencia": {
+    "titulo": "Why study time does not predict grade point average across college students: Implications of deliberate practice for academic performance",
+    "autores": [
+      "Plant",
+      "Ericsson",
+      "Hill",
+      "Asberg"
+    ],
+    "ano": 2005,
+    "veiculo": "Contemporary Educational Psychology, 30(1), 96-116",
+    "doi": null
+  },
+  "tipo_de_estudo": "estudo correlacional com 88 universitários voluntários de uma universidade",
+  "evidencias": [
+    {
+      "id_evidencia": "ART-011-E1",
+      "descricao": "Na amostra, o tempo de estudo só foi preditor significativo do GPA acumulado quando a qualidade do estudo e o desempenho acadêmico anterior foram considerados.",
+      "tipo_de_relacao": "associacao",
+      "populacao_ou_contexto": "universitários",
+      "limitacoes": "Associação em 88 voluntários de uma única universidade; o tempo de estudo foi autorrelatado e os resultados não demonstram causalidade nem generalização para todos os universitários.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 96,
+      "status_validacao": "validada"
+    },
+    {
+      "id_evidencia": "ART-011-E2",
+      "descricao": "Após considerar o desempenho acadêmico anterior, estudar sozinho/em ambiente silencioso se associou ao GPA do semestre, independentemente do GPA acumulado.",
+      "tipo_de_relacao": "associacao",
+      "populacao_ou_contexto": "88 universitários voluntários de uma universidade",
+      "limitacoes": "Associação observacional; o ambiente foi caracterizado por estudar sozinho e em local silencioso, não por uso de celular. O estudo não testou uma intervenção para afastar o celular.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 113,
+      "status_validacao": "validada"
+    }
+  ]
+}

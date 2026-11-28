@@ -1,0 +1,53 @@
+{
+  "versao_do_esquema": "2.0",
+  "id": "ART-012",
+  "categoria": "PRO",
+  "categorias_secundarias": [
+    "AUT",
+    "COM"
+  ],
+  "tema": "Planos do tipo se-então e conclusão de metas",
+  "referencia": {
+    "titulo": "Implementation intentions and goal achievement: A meta-analysis of effects and processes",
+    "autores": [
+      "Gollwitzer",
+      "Sheeran"
+    ],
+    "ano": 2006,
+    "veiculo": "Advances in Experimental Social Psychology, 38, 69-119",
+    "doi": "10.1016/S0065-2601(06)38002-1"
+  },
+  "tipo_de_estudo": "meta-análise (94 testes independentes)",
+  "evidencias": [
+    {
+      "id_evidencia": "ART-012-E1",
+      "descricao": "Planos do tipo se-então tiveram efeito de médio a grande (d = 0,65) na conclusão de metas.",
+      "tipo_de_relacao": "efeito_experimental",
+      "populacao_ou_contexto": "metas em domínios diversos; o efeito agregado não é específico ao estudo acadêmico",
+      "limitacoes": "Meta-análise de testes independentes em contextos variados; o efeito agregado não garante igual resultado em cada domínio ou indivíduo.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 69,
+      "status_validacao": "validada"
+    },
+    {
+      "id_evidencia": "ART-012-E2",
+      "descricao": "Esses planos foram eficazes para iniciar a busca da meta, proteger a execução contra influências indesejadas, abandonar cursos de ação que falham e conservar capacidade para metas futuras.",
+      "tipo_de_relacao": "efeito_experimental",
+      "populacao_ou_contexto": "metas em domínios diversos",
+      "limitacoes": "A revisão relata mais estudos sobre iniciação (52) e proteção da busca da meta (21), e menos sobre abandonar cursos de ação malsucedidos e preservar capacidade futura; não é específica ao estudo acadêmico.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 109,
+      "status_validacao": "validada"
+    },
+    {
+      "id_evidencia": "ART-012-E3",
+      "descricao": "Ter uma forte intenção de alcançar a meta não garante alcançá-la.",
+      "tipo_de_relacao": "contexto",
+      "populacao_ou_contexto": "metas diversas",
+      "limitacoes": "Formulação conceitual dos autores sobre metas em geral; não é uma estimativa de efeito nem um resultado específico de desempenho acadêmico.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 69,
+      "status_validacao": "validada"
+    }
+  ]
+}

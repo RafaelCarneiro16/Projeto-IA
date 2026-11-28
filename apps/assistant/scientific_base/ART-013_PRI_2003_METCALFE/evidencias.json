@@ -1,0 +1,42 @@
+{
+  "versao_do_esquema": "2.0",
+  "id": "ART-013",
+  "categoria": "PRI",
+  "categorias_secundarias": [
+    "AUT"
+  ],
+  "tema": "Alocação do tempo de estudo",
+  "referencia": {
+    "titulo": "The dynamics of learning and allocation of study time to a region of proximal learning",
+    "autores": [
+      "Metcalfe",
+      "Kornell"
+    ],
+    "ano": 2003,
+    "veiculo": "Journal of Experimental Psychology: General, 132(4), 530-542",
+    "doi": "10.1037/0096-3445.132.4.530"
+  },
+  "tipo_de_estudo": "experimentos de laboratório",
+  "evidencias": [
+    {
+      "id_evidencia": "ART-013-E1",
+      "descricao": "Quando o tempo de estudo foi manipulado experimentalmente, o melhor desempenho ocorreu ao dar mais tempo aos itens de dificuldade média.",
+      "tipo_de_relacao": "efeito_experimental",
+      "populacao_ou_contexto": "participantes de experimentos laboratoriais com itens de dificuldade fácil, média e difícil",
+      "limitacoes": "O resultado é de tarefas controladas com itens isolados e tempo limitado; não demonstra que priorizar matérias de dificuldade média seja melhor em um currículo completo ou para todo estudante.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 530,
+      "status_validacao": "validada"
+    },
+    {
+      "id_evidencia": "ART-013-E2",
+      "descricao": "Os resultados foram mais compatíveis com o modelo da região de aprendizagem proximal do que com a estratégia de priorizar os itens mais difíceis.",
+      "tipo_de_relacao": "contexto",
+      "populacao_ou_contexto": "participantes de experimentos de laboratório",
+      "limitacoes": "Interpretação dos autores dos resultados de tarefas laboratoriais; o modelo não foi validado como regra para ordenar disciplinas ou agendas de estudo reais.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 540,
+      "status_validacao": "validada"
+    }
+  ]
+}

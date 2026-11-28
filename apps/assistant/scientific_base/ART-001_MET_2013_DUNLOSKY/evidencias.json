@@ -1,0 +1,55 @@
+{
+  "versao_do_esquema": "2.0",
+  "id": "ART-001",
+  "categoria": "MET",
+  "categorias_secundarias": [
+    "MEM"
+  ],
+  "tema": "Técnicas de estudo mais eficazes",
+  "referencia": {
+    "titulo": "Improving Students' Learning With Effective Learning Techniques: Promising Directions From Cognitive and Educational Psychology",
+    "autores": [
+      "Dunlosky",
+      "Rawson",
+      "Marsh",
+      "Nathan",
+      "Willingham"
+    ],
+    "ano": 2013,
+    "veiculo": "Psychological Science in the Public Interest, 14(1), 4-58",
+    "doi": "10.1177/1529100612453266"
+  },
+  "tipo_de_estudo": "revisão de 10 técnicas de estudo",
+  "evidencias": [
+    {
+      "id_evidencia": "ART-001-E1",
+      "descricao": "Das 10 técnicas revisadas, a prática com testes e a prática distribuída foram classificadas como de alta utilidade.",
+      "tipo_de_relacao": "efeito_experimental",
+      "populacao_ou_contexto": "estudantes de várias idades e contextos (revisão de estudos)",
+      "limitacoes": "A nota é do conjunto de estudos revisados; não garante o mesmo efeito em toda disciplina.",
+      "origem_da_informacao": "resumo_do_artigo",
+      "referencia_pagina": 5,
+      "status_validacao": "validada"
+    },
+    {
+      "id_evidencia": "ART-001-E2",
+      "descricao": "Resumir, grifar, mnemônico de palavra-chave, uso de imagens para texto e reler receberam utilidade baixa.",
+      "tipo_de_relacao": "efeito_experimental",
+      "populacao_ou_contexto": "estudantes de várias idades e contextos (revisão de estudos)",
+      "limitacoes": "Algumas dessas técnicas ajudam certos alunos em certas tarefas; a nota baixa se refere à generalidade dos benefícios.",
+      "origem_da_informacao": "resumo_do_artigo",
+      "referencia_pagina": 5,
+      "status_validacao": "validada"
+    },
+    {
+      "id_evidencia": "ART-001-E3",
+      "descricao": "Os autores afirmam que as técnicas só beneficiam estudantes motivados e capazes de usá-las.",
+      "tipo_de_relacao": "contexto",
+      "populacao_ou_contexto": "estudantes em geral",
+      "limitacoes": "Ressalva geral dos autores; não define como identificar motivação ou capacidade nem valida a adaptação de técnicas ao perfil individual.",
+      "origem_da_informacao": "resumo_do_artigo",
+      "referencia_pagina": 47,
+      "status_validacao": "validada"
+    }
+  ]
+}

@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (!window.FullCalendar) { status.textContent = "Não foi possível carregar o calendário. Atualize a página."; return; }
   const authenticated = Boolean(element.dataset.eventsUrl);
   const key = "studyagent:events:v1";
-  const categories = ["study", "exam", "assignment", "class", "personal"];
+  const categories = ["study", "break", "exam", "assignment", "class", "personal"];
   let records = [];
   if (!authenticated) {
     try {

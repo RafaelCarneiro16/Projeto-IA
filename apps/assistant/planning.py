@@ -1,6 +1,7 @@
 """Deterministic, experimental scheduling heuristics. No LLM dependency."""
 from datetime import date, datetime, timedelta, time
 import math
+import re
 
 from django.core.exceptions import ValidationError
 from django.utils import timezone
@@ -11,8 +12,10 @@ from apps.calendar_app.models import Event
 from apps.planner.availability import Slot, merge_slots
 from apps.planner.models import AvailabilityWindow
 from .models import PlanningRule
+from .scientific_base import validated_rules_for
 
 DEFAULTS = {'difficulty_weight': 1, 'relevance_weight': 2, 'review_fraction': .2, 'break_minutes': 5}
+EXPLICIT_BREAK_MINUTES = 5
 
 
 def validate_facts(data):
@@ -84,7 +87,7 @@ def enrich_from_materials(conversation, topics):
     """Local material signals, explicitly experimental and bounded to 600 chunks."""
     from .documents import tokenize
     from .models import DocumentChunk
-    chunks = list(DocumentChunk.objects.filter(document__conversation=conversation, document__status__in=['ready','partial']).select_related('document').order_by('pk')[:10000])
+    chunks = list(DocumentChunk.objects.filter(document__conversation=conversation, document__status__in=['ready','partial']).select_related('document').order_by('pk')[:600])
     chunk_terms={c.pk:tokenize(c.text) for c in chunks}
     enriched = []
     for topic in topics:
@@ -93,7 +96,6 @@ def enrich_from_materials(conversation, topics):
         relevant = [c for c in chunks if terms & chunk_terms[c.pk]]
         if relevant:
             text = ' '.join(c.text for c in relevant)
-            import re
             words = re.findall(r'\w+', text)
             exercises = len(re.findall(r'\b(exerc[ií]cio|quest[aã]o|calcule|demonstre)\b', text, re.I))
             provided = topic.get('provided_fields', [])
@@ -105,8 +107,27 @@ def enrich_from_materials(conversation, topics):
                 scores=[c.document.analysis.get('complexity_estimate',3) for c in relevant]
                 candidate['difficulty']=max(topic.get('difficulty',3),round(sum(scores)/len(scores)))
             candidate['material_signals'] = {'matched_chunks': len(relevant), 'words': len(words), 'exercise_signals': exercises,
-                'sources': list(dict.fromkeys(c.document.name for c in relevant)), 'limited_sample': len(chunks)==10000,
+                'sources': list(dict.fromkeys(c.document.name for c in relevant)), 'limited_sample': len(chunks)==600,
                 'method': 'Sinais locais experimentais; conceitos e exercícios precisam de revisão.'}
+            steps = []
+            seen = set()
+            for chunk in relevant:
+                for line in chunk.text.splitlines():
+                    match = re.match(r'^\s*(?:#{1,6}\s+|\d+(?:\.\d+)*[.)]?\s+|[-•]\s+)(.{5,120})\s*$', line)
+                    if not match:
+                        continue
+                    title = match.group(1).strip(' .:-')
+                    key = re.sub(r'\W+', ' ', title.casefold()).strip()
+                    if len(title) < 5 or not key or key in seen:
+                        continue
+                    seen.add(key)
+                    steps.append({'title': title, 'source': chunk.document.name, 'page': chunk.page})
+                    if len(steps) == 6:
+                        break
+                if len(steps) == 6:
+                    break
+            if len(steps) >= 2:
+                candidate['material_steps'] = steps
         enriched.append(candidate)
     return enriched
 
@@ -127,8 +148,28 @@ def profile_facts(user, conversation):
     if facts.get('objective'):
         from .intents import normalize
         objective=normalize(facts['objective'])
+        assessments=list(Event.objects.filter(
+            user=user,
+            category__in=(Event.Category.EXAM, Event.Category.ASSIGNMENT),
+            start__gt=timezone.now(),
+        ).select_related('subject').order_by('start')[:200])
+        for topic in facts.get('topics', []):
+            if not isinstance(topic, dict):
+                continue
+            topic_name=normalize(str(topic.get('name') or ''))
+            if not topic_name:
+                continue
+            for event in assessments:
+                labels=[event.title]
+                if event.subject_id:
+                    labels.append(event.subject.name)
+                if any(normalize(label)==topic_name for label in labels):
+                    topic['assessment_deadline']=timezone.localdate(event.start).isoformat()
+                    if event.weight is not None:
+                        topic['assessment_weight']=event.weight
+                    break
         exams=[]
-        for event in Event.objects.filter(user=user,category='exam',start__gt=timezone.now()).select_related('subject')[:100]:
+        for event in assessments:
             topic=normalize(event.subject.name) if event.subject_id else normalize(event.title)
             if topic and topic in objective:
                 exams.append(event)
@@ -137,6 +178,191 @@ def profile_facts(user, conversation):
             facts['deadline_at']=exams[0].start.isoformat()
             facts['deadline_source']={'event_id':exams[0].pk,'title':exams[0].title}
     return facts, profile
+
+
+def profile_scientific_rules(user):
+    from apps.planner.models import StudyStyleAnswer
+    from apps.planner.style import QUESTION_KEYS
+
+    answers = {
+        answer.question_key: answer.value
+        for answer in StudyStyleAnswer.objects.filter(user=user, question_key__in=QUESTION_KEYS)
+    }
+    return answers, validated_rules_for(answers)
+
+
+def scientific_session_minutes(session_minutes, answers, rules):
+    """Apply only the user's declared focus limit when its rule has been validated."""
+    focus_rule = next(
+        (rule for rule in rules if rule["action"]["tipo"] == "limitar_bloco"),
+        None,
+    )
+    if not focus_rule:
+        return session_minutes
+    limits = {"ate_20": 20, "20_40": 40, "40_60": 60, "1_2h": 120}
+    declared_limit = limits.get(answers.get("Q10"))
+    return min(session_minutes, declared_limit) if declared_limit else session_minutes
+
+
+def _tag_rule(session, rule_id):
+    rule_ids = session.setdefault('scientific_rule_ids', [])
+    if rule_id not in rule_ids:
+        rule_ids.append(rule_id)
+
+
+def _insert_break_events(schedule, rule_id):
+    minutes = schedule.get('pause_duration_minutes', schedule['parameters'].get('break_minutes', 0))
+    if minutes <= 0:
+        return []
+    sessions = sorted(schedule['sessions'], key=lambda item: item['start'])
+    breaks = []
+    for previous, following in zip(sessions, sessions[1:]):
+        if previous['kind'] not in ('study', 'review') or following['kind'] not in ('study', 'review'):
+            continue
+        end = datetime.fromisoformat(previous['end'])
+        start = datetime.fromisoformat(following['start'])
+        gap = int((start - end).total_seconds() // 60)
+        if gap != minutes or end.date() != start.date():
+            continue
+        pause = {
+            'topic': previous['topic'],
+            'kind': 'break',
+            'priority': previous.get('priority', 0),
+            'start': end.isoformat(),
+            'end': start.isoformat(),
+            'minutes': gap,
+            'scientific_rule_ids': [rule_id],
+        }
+        breaks.append(pause)
+    schedule['sessions'] = sorted(sessions + breaks, key=lambda item: item['start'])
+    schedule['pause_minutes'] = sum(item['minutes'] for item in breaks)
+    return breaks
+
+
+def apply_scientific_adaptations(schedule, rules):
+    """Apply validated rules to the proposal and report only effects the plan contains."""
+    adaptations = []
+    for rule in rules:
+        action = rule['action']
+        action_type = action['tipo']
+        applied = False
+        study_sessions = [session for session in schedule['sessions'] if session['kind'] == 'study']
+
+        if action_type == 'inserir_sessao' and action['parametros'].get('sessao') == 'autoteste':
+            by_topic = {}
+            for session in study_sessions:
+                if session['minutes'] >= 10:
+                    by_topic.setdefault(session['topic'], []).append(session)
+            for sessions in by_topic.values():
+                session = max(sessions, key=lambda item: item['start'])
+                session['self_test'] = {
+                    'minutes': 5,
+                    'instruction': 'Reserve os últimos 5 minutos para responder perguntas sem consultar o material.',
+                }
+                _tag_rule(session, rule['id'])
+                applied = True
+            if applied:
+                schedule['warnings'].append(
+                    'O autoteste ocupa os últimos 5 minutos de um bloco; essa duração é uma escolha experimental, não um valor ideal comprovado.'
+                )
+        elif action_type == 'distribuir_revisoes':
+            review_sessions = [session for session in schedule['sessions'] if session['kind'] == 'review']
+            for session in review_sessions:
+                _tag_rule(session, rule['id'])
+            applied = bool(review_sessions and schedule.get('spread_reviews'))
+        elif action_type == 'limitar_bloco':
+            applied = bool(study_sessions)
+        elif action_type == 'antecipar_inicio':
+            if study_sessions:
+                first_date = min(session['start'] for session in study_sessions)[:10]
+                for session in study_sessions:
+                    if session['start'][:10] == first_date:
+                        _tag_rule(session, rule['id'])
+                applied = True
+        elif action_type == 'sinalizar_ambiente':
+            applied = bool(schedule['sessions'])
+        elif action_type == 'ordenar_prioridade':
+            if schedule.get('prioritize_assessments'):
+                for session in study_sessions:
+                    _tag_rule(session, rule['id'])
+                applied = bool(study_sessions)
+        elif action_type == 'fixar_horario':
+            for session in schedule['sessions']:
+                if session['kind'] in ('study', 'review'):
+                    start = timezone.localtime(datetime.fromisoformat(session['start']))
+                    session['implementation_intention'] = (
+                        f'Se chegar o horário planejado ({start.strftime("%H:%M")}), '
+                        f'então comece a sessão de {session["topic"]}.'
+                    )
+                    _tag_rule(session, rule['id'])
+                    applied = True
+        elif action_type == 'replanejar_falha':
+            missed_topics = {item['topic'] for item in schedule.get('progress', {}).get('missed_sessions', [])}
+            for session in schedule['sessions']:
+                if session['kind'] in ('study', 'review') and session['topic'] in missed_topics:
+                    _tag_rule(session, rule['id'])
+                    applied = True
+            if applied:
+                schedule['warnings'].append(
+                    'Conteúdos de blocos marcados como não cumpridos foram considerados novamente nos horários disponíveis.'
+                )
+        elif action_type == 'inserir_pausa':
+            applied = bool(_insert_break_events(schedule, rule['id']))
+            if not applied:
+                schedule['warnings'].append(
+                    'Não houve dois blocos consecutivos que permitissem inserir um evento de pausa nesta proposta.'
+                )
+        elif action_type == 'evitar_faixa_horaria':
+            applied = bool(schedule.get('prefer_earlier') and schedule['sessions'])
+        elif action_type == 'restricao_metodo':
+            schedule.setdefault('restrictions', []).append('nao_inferir_metodo_por_estilo_de_aprendizagem')
+            applied = bool(schedule['sessions'])
+        elif action_type == 'restricao_mensagem':
+            applied = bool(schedule['sessions'])
+        elif action_type == 'dividir_em_passos':
+            for session in study_sessions:
+                topic = next((item for item in schedule['topics'] if item['name'] == session['topic']), None)
+                steps = topic.get('material_steps', []) if topic else []
+                if steps:
+                    session['material_steps'] = steps
+                    _tag_rule(session, rule['id'])
+                    applied = True
+            if not applied:
+                schedule['warnings'].append(
+                    'Não foram encontrados títulos ou listas estruturadas nos materiais enviados; nenhuma etapa foi inventada.'
+                )
+
+        if applied:
+            adaptation = {key: value for key, value in rule.items() if key != 'action'}
+            if action_type == 'inserir_sessao':
+                adaptation['message'] = (
+                    'Reservei os últimos 5 minutos de um bloco por conteúdo para um autoteste sem consulta. '
+                    'A duração é uma heurística ajustável, não uma recomendação científica universal.'
+                )
+            elif action_type == 'antecipar_inicio':
+                adaptation['message'] = (
+                    'Usei o primeiro dia com disponibilidade dentro do período escolhido, para aproveitar melhor '
+                    'o tempo e permitir revisões posteriores.'
+                )
+            elif action_type == 'fixar_horario':
+                adaptation['message'] = (
+                    'Incluí uma intenção “se-então” em cada sessão. Ative os lembretes do navegador abaixo '
+                    'se quiser receber avisos enquanto esta página estiver aberta.'
+                )
+            elif action_type == 'replanejar_falha':
+                adaptation['message'] = (
+                    'Replanejei conteúdos de blocos marcados como não cumpridos, preservando o progresso registrado.'
+                )
+            elif action_type == 'restricao_metodo':
+                adaptation['message'] = (
+                    'Não escolhi métodos de estudo com base em rótulos de estilo de aprendizagem.'
+                )
+            elif action_type == 'dividir_em_passos':
+                adaptation['message'] = (
+                    'Mostrei apenas etapas estruturadas encontradas nos materiais enviados, com sua fonte e página.'
+                )
+            adaptations.append(adaptation)
+    return adaptations
 
 
 def parameters():
@@ -157,30 +383,54 @@ def estimate(topic):
 
 
 def completed_progress(proposal):
-    progress = {'study': {}, 'review': {}, 'last_study': {}}
+    progress = {'study': {}, 'review': {}, 'last_study': {}, 'last_review': {}, 'missed_sessions': []}
     done = {(e.start.isoformat(), e.end.isoformat()) for e in proposal.events.filter(status='done')}
-    # Compare datetimes across UTC/local offset representations.
     done_times = {(datetime.fromisoformat(a), datetime.fromisoformat(b)) for a,b in done}
+    missed = {(e.start.isoformat(), e.end.isoformat()) for e in proposal.events.filter(status='missed')}
+    missed_times = {(datetime.fromisoformat(a), datetime.fromisoformat(b)) for a,b in missed}
     for session in proposal.data.get('sessions', []):
-        if (datetime.fromisoformat(session['start']),datetime.fromisoformat(session['end'])) not in done_times:
-            continue
+        interval = (datetime.fromisoformat(session['start']), datetime.fromisoformat(session['end']))
         name, kind = session['topic'], session['kind']
+        if interval in missed_times and kind in ('study', 'review'):
+            progress['missed_sessions'].append({
+                'topic': name, 'kind': kind, 'start': session['start'], 'minutes': session['minutes'],
+            })
+        if interval not in done_times or kind not in ('study', 'review'):
+            continue
         progress[kind][name] = progress[kind].get(name,0)+session['minutes']
         if kind == 'study':
             progress['last_study'][name] = max(progress['last_study'].get(name,''),session['start'][:10])
+        else:
+            progress['last_review'][name] = max(progress['last_review'].get(name,''),session['start'][:10])
     # Preserve earlier completed progress when replanning a replacement again.
     previous = proposal.data.get('progress', {})
     for kind in ('study','review'):
         for name,value in previous.get(kind,{}).items():
             progress[kind][name] = progress[kind].get(name,0)+value
-    for name,value in previous.get('last_study',{}).items():
-        progress['last_study'][name] = max(progress['last_study'].get(name,''),value)
+    for kind in ('last_study', 'last_review'):
+        for name,value in previous.get(kind,{}).items():
+            progress[kind][name] = max(progress[kind].get(name,''),value)
+    seen_missed = {(item['topic'], item['kind'], item['start']) for item in progress['missed_sessions']}
+    for item in previous.get('missed_sessions', []):
+        key = (item.get('topic'), item.get('kind'), item.get('start'))
+        if key not in seen_missed and all(key):
+            progress['missed_sessions'].append(item)
+            seen_missed.add(key)
     return progress
 
 
-def build_schedule(facts, busy, *, session_minutes=25, daily_limit=180, now=None, params=None, progress=None):
+def _topic_priority(topic, deadline):
+    due = topic.get('assessment_deadline') or deadline.isoformat()
+    weight = topic.get('assessment_weight', topic.get('relevance', 3))
+    return (due, -weight, abs(topic.get('difficulty', 3) - 3), -topic.get('relevance', 3), topic['name'].casefold())
+
+
+def build_schedule(facts, busy, *, session_minutes=25, daily_limit=180, now=None, params=None, progress=None,
+                   prefer_earlier=False, spread_reviews=False, prioritize_assessments=False,
+                   prioritize_missed=False, break_duration=None):
     now = now or timezone.now()
     params = params or DEFAULTS
+    pause_duration = params['break_minutes'] if break_duration is None else break_duration
     start_day = max(date.fromisoformat(facts.get('start_date', timezone.localdate(now).isoformat())), timezone.localdate(now))
     deadline = date.fromisoformat(facts['deadline'])
     if deadline < start_day:
@@ -194,18 +444,37 @@ def build_schedule(facts, busy, *, session_minutes=25, daily_limit=180, now=None
     estimate_total = sum(remaining.values())
     review = {t['name']: max(0,int(math.ceil(estimate(t)*params['review_fraction']/5)*5)-progress.get('review',{}).get(t['name'],0)) for t in topics}
     estimated_remaining = sum(remaining.values())+sum(review.values())
-    ordered = sorted(topics, key=lambda t: -(t.get('difficulty', 3) * params['difficulty_weight'] + t.get('relevance', 3) * params['relevance_weight']))
+    base_priority = (
+        (lambda topic: _topic_priority(topic, deadline)) if prioritize_assessments else
+        (lambda topic: -(topic.get('difficulty', 3) * params['difficulty_weight'] + topic.get('relevance', 3) * params['relevance_weight']))
+    )
+    missed_topics = {item.get('topic') for item in progress.get('missed_sessions', [])} if prioritize_missed else set()
+    ordered = sorted(
+        topics,
+        key=(lambda topic: (topic['name'] not in missed_topics, base_priority(topic)))
+            if prioritize_missed else base_priority,
+    )
+    priority_rank = {topic['name']: len(ordered) - index for index, topic in enumerate(ordered)}
     completed = {name for name,value in remaining.items() if value == 0}
+    last_activity = {}
+    for kind in ('last_study', 'last_review'):
+        for name, last_day in progress.get(kind, {}).items():
+            last_activity[name] = max(last_activity.get(name, ''), last_day)
+    for name in completed - last_activity.keys():
+        last_activity[name] = (start_day - timedelta(days=1)).isoformat()
     sessions, warnings = [], ['Estimativas e prioridades usam heurísticas experimentais; ajuste conforme seu progresso.']
     if any(set(t.get('prerequisites', [])) - names for t in topics):
         warnings.append('Há pré-requisitos ausentes: os conteúdos dependentes não serão agendados.')
     windows = merge_slots([Slot(w['weekday'], time.fromisoformat(w['start']), time.fromisoformat(w['end'])) for w in facts['availability']])
+    if prefer_earlier:
+        windows.sort(key=lambda window: (window.start.hour >= 22, window.start, window.weekday))
     available_total = 0
     day = start_day
     tz = timezone.get_current_timezone()
     while day <= deadline:
         used = 0
         available_day = 0
+        studied_today, reviewed_today = set(), set()
         for window in windows:
             if window.weekday != day.weekday():
                 continue
@@ -243,12 +512,27 @@ def build_schedule(facts, busy, *, session_minutes=25, daily_limit=180, now=None
                 if cursor < left:
                     cursor += timedelta(minutes=1)
                 while used < window_limit and cursor < right and len(sessions) < 500:
-                    eligible = [t for t in ordered if remaining[t['name']] > 0 and set(t.get('prerequisites', [])) <= completed]
-                    kind = 'study'
-                    if not eligible:
-                        # Revisit on a later day, never immediately after first exposure.
-                        eligible = [t for t in ordered if review[t['name']] > 0 and t['name'] in completed and (any(s['topic'] == t['name'] and s['start'][:10] < day.isoformat() for s in sessions) or progress.get('last_study',{}).get(t['name'],'9999') < day.isoformat())]
-                        kind = 'review'
+                    urgent_deadline = (deadline - day).days <= 1
+                    study_candidates = [
+                        topic for topic in ordered
+                        if remaining[topic['name']] > 0
+                        and set(topic.get('prerequisites', [])) <= completed
+                        and (not spread_reviews or urgent_deadline or topic['name'] not in studied_today)
+                    ]
+                    review_candidates = [
+                        topic for topic in ordered
+                        if review[topic['name']] > 0
+                        and topic['name'] in completed
+                        and last_activity.get(topic['name'], '9999') < day.isoformat()
+                        and (not spread_reviews or topic['name'] not in reviewed_today)
+                    ]
+                    if spread_reviews:
+                        if urgent_deadline and study_candidates:
+                            eligible, kind = study_candidates, 'study'
+                        else:
+                            eligible, kind = (review_candidates, 'review') if review_candidates else (study_candidates, 'study')
+                    else:
+                        eligible, kind = (study_candidates, 'study') if study_candidates else (review_candidates, 'review')
                     if not eligible:
                         break
                     topic = eligible[0]
@@ -257,18 +541,48 @@ def build_schedule(facts, busy, *, session_minutes=25, daily_limit=180, now=None
                     if duration < 5:
                         break
                     finish = cursor + timedelta(minutes=duration)
-                    sessions.append({'topic': topic['name'], 'kind': kind, 'priority': round(topic.get('difficulty', 3)*params['difficulty_weight']+topic.get('relevance', 3)*params['relevance_weight'], 2), 'start': cursor.isoformat(), 'end': finish.isoformat(), 'minutes': duration})
+                    priority = priority_rank[topic['name']] if prioritize_assessments else round(
+                        topic.get('difficulty', 3) * params['difficulty_weight'] +
+                        topic.get('relevance', 3) * params['relevance_weight'], 2,
+                    )
+                    sessions.append({
+                        'topic': topic['name'], 'kind': kind, 'priority': priority,
+                        'start': cursor.isoformat(), 'end': finish.isoformat(), 'minutes': duration,
+                    })
                     pool[topic['name']] -= duration
                     used += duration
+                    last_activity[topic['name']] = day.isoformat()
+                    if kind == 'study':
+                        studied_today.add(topic['name'])
+                    else:
+                        reviewed_today.add(topic['name'])
                     if remaining[topic['name']] == 0:
                         completed.add(topic['name'])
-                    cursor = finish + timedelta(minutes=params['break_minutes'])
+                    cursor = finish + timedelta(minutes=pause_duration)
         available_total += min(daily_limit, available_day)
         day += timedelta(days=1)
     unscheduled = sum(remaining.values()) + sum(review.values())
     if unscheduled:
         warnings.append(f'Tempo insuficiente ou dependências pendentes: {unscheduled} minutos estimados não foram agendados. Priorize os conteúdos mais relevantes ou amplie a disponibilidade.')
-    return {'sessions': sessions, 'estimated_minutes': estimated_remaining, 'scheduled_minutes': sum(s['minutes'] for s in sessions), 'available_minutes': available_total, 'unscheduled_minutes': unscheduled, 'warnings': warnings, 'topics': topics, 'facts': facts, 'parameters': params, 'progress': progress, 'algorithm': 'eleva-heuristic-v1'}
+    return {
+        'sessions': sessions,
+        'estimated_minutes': estimated_remaining,
+        'scheduled_minutes': sum(s['minutes'] for s in sessions if s['kind'] in ('study', 'review')),
+        'available_minutes': available_total,
+        'unscheduled_minutes': unscheduled,
+        'warnings': warnings,
+        'topics': topics,
+        'facts': facts,
+        'parameters': params,
+        'progress': progress,
+        'start_date': start_day.isoformat(),
+        'prefer_earlier': prefer_earlier,
+        'spread_reviews': spread_reviews,
+        'prioritize_assessments': prioritize_assessments,
+        'prioritize_missed': prioritize_missed,
+        'pause_duration_minutes': pause_duration,
+        'algorithm': 'eleva-heuristic-v1',
+    }
 
 
 def busy_times(user, *, exclude_ids=()):

@@ -1,0 +1,62 @@
+{
+  "versao_do_esquema": "2.0",
+  "id": "ART-010",
+  "categoria": "COM",
+  "categorias_secundarias": [
+    "AUT"
+  ],
+  "tema": "Hábitos, habilidades e atitudes de estudo",
+  "referencia": {
+    "titulo": "Study Habits, Skills, and Attitudes: The Third Pillar Supporting Collegiate Academic Performance",
+    "autores": [
+      "Credé",
+      "Kuncel"
+    ],
+    "ano": 2008,
+    "veiculo": "Perspectives on Psychological Science, 3(6), 425-453",
+    "doi": "10.1111/j.1745-6924.2008.00089.x"
+  },
+  "tipo_de_estudo": "meta-análise (344 estudos; N = 72.431)",
+  "evidencias": [
+    {
+      "id_evidencia": "ART-010-E1",
+      "descricao": "Inventários de hábitos, habilidades e atitudes de estudo rivalizam com testes padronizados e notas anteriores como preditores de desempenho, com validade incremental substancial.",
+      "tipo_de_relacao": "associacao",
+      "populacao_ou_contexto": "universitários",
+      "limitacoes": "Correlação; avalia previsão, não efeito de intervenção.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 425,
+      "status_validacao": "validada"
+    },
+    {
+      "id_evidencia": "ART-010-E2",
+      "descricao": "Motivação e habilidades de estudo mostraram as relações mais fortes com a nota média e com notas de disciplinas.",
+      "tipo_de_relacao": "associacao",
+      "populacao_ou_contexto": "universitários",
+      "limitacoes": "Relações preditivas/correlacionais; não demonstram que treinamento nessas habilidades cause melhora nas notas.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 425,
+      "status_validacao": "validada"
+    },
+    {
+      "id_evidencia": "ART-010-E3",
+      "descricao": "Esses inventários se relacionam apenas moderadamente com construtos de personalidade.",
+      "tipo_de_relacao": "associacao",
+      "populacao_ou_contexto": "universitários",
+      "limitacoes": "Associação agregada entre construtos; não demonstra causalidade nem permite inferir a personalidade de um estudante individual.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 425,
+      "status_validacao": "validada"
+    },
+    {
+      "id_evidencia": "ART-010-E4",
+      "descricao": "A introdução do artigo cita como achado consistente que a quantidade de tempo de estudo é pouco relacionada ao desempenho.",
+      "tipo_de_relacao": "contexto",
+      "populacao_ou_contexto": "universitários",
+      "limitacoes": "Afirmação introdutória baseada em estudos anteriores citados; as fontes primárias não foram conferidas nesta revisão.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 429,
+      "status_validacao": "validada"
+    }
+  ]
+}

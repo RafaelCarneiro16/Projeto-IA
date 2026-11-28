@@ -1,0 +1,52 @@
+{
+  "versao_do_esquema": "2.0",
+  "id": "ART-003",
+  "categoria": "PRO",
+  "categorias_secundarias": [
+    "COM",
+    "AUT"
+  ],
+  "tema": "Natureza, causas e efeitos da procrastinação",
+  "referencia": {
+    "titulo": "The Nature of Procrastination: A Meta-Analytic and Theoretical Review of Quintessential Self-Regulatory Failure",
+    "autores": [
+      "Steel"
+    ],
+    "ano": 2007,
+    "veiculo": "Psychological Bulletin, 133(1), 65-94",
+    "doi": "10.1037/0033-2909.133.1.65"
+  },
+  "tipo_de_estudo": "meta-análise (691 correlações) e revisão teórica",
+  "evidencias": [
+    {
+      "id_evidencia": "ART-003-E1",
+      "descricao": "Procrastinar é adiar voluntariamente uma ação pretendida, mesmo esperando ficar pior com o adiamento.",
+      "tipo_de_relacao": "contexto",
+      "populacao_ou_contexto": "adultos e estudantes (literatura geral)",
+      "limitacoes": "Definição conceitual; não é critério de classificação individual.",
+      "origem_da_informacao": "resumo_do_artigo",
+      "referencia_pagina": 66,
+      "status_validacao": "validada"
+    },
+    {
+      "id_evidencia": "ART-003-E2",
+      "descricao": "Neuroticismo, rebeldia e busca de sensações mostraram apenas ligação fraca com a procrastinação na meta-análise.",
+      "tipo_de_relacao": "associacao",
+      "populacao_ou_contexto": "literatura geral revisada em meta-análise de 691 correlações",
+      "limitacoes": "São associações agregadas, não causas ou critérios para classificar indivíduos; os vínculos foram descritos como fracos.",
+      "origem_da_informacao": "resumo_do_artigo",
+      "referencia_pagina": 65,
+      "status_validacao": "validada"
+    },
+    {
+      "id_evidencia": "ART-003-E3",
+      "descricao": "A baixa autoeficácia mostrou forte associação com a procrastinação; os resultados foram considerados consistentes com a teoria da motivação temporal.",
+      "tipo_de_relacao": "associacao",
+      "populacao_ou_contexto": "literatura geral revisada em meta-análise",
+      "limitacoes": "Associação meta-analítica, não causal; não testa a intervenção de dividir tarefas em etapas nem permite classificar indivíduos.",
+      "origem_da_informacao": "resumo_do_artigo",
+      "referencia_pagina": 65,
+      "status_validacao": "validada"
+    }
+  ]
+}

@@ -1,0 +1,376 @@
+{
+  "versao_do_esquema": "2.0",
+  "perguntas": [
+    {
+      "id": "Q01",
+      "tema": "metodo",
+      "texto": "Quando estuda um conteúdo, o que você costuma fazer? (escolha até 3)",
+      "tipo": "multipla",
+      "max_respostas": 3,
+      "opcoes": [
+        {
+          "codigo": "rel",
+          "texto": "Reler anotações ou livro"
+        },
+        {
+          "codigo": "gri",
+          "texto": "Grifar"
+        },
+        {
+          "codigo": "res",
+          "texto": "Fazer resumos ou mapas"
+        },
+        {
+          "codigo": "exe",
+          "texto": "Resolver exercícios"
+        },
+        {
+          "codigo": "rec",
+          "texto": "Tentar lembrar sem olhar o material"
+        },
+        {
+          "codigo": "exp",
+          "texto": "Explicar em voz alta"
+        },
+        {
+          "codigo": "vid",
+          "texto": "Assistir videoaulas"
+        }
+      ],
+      "embaralhar_opcoes": true,
+      "base_cientifica": [
+        "ART-001",
+        "ART-008",
+        "ART-009"
+      ]
+    },
+    {
+      "id": "Q02",
+      "tema": "metodo",
+      "texto": "Com que frequência você tenta lembrar o conteúdo sem consultar o material?",
+      "tipo": "unica",
+      "max_respostas": 1,
+      "opcoes": [
+        {
+          "codigo": "nunca",
+          "texto": "Nunca"
+        },
+        {
+          "codigo": "raramente",
+          "texto": "Raramente"
+        },
+        {
+          "codigo": "as_vezes",
+          "texto": "Às vezes"
+        },
+        {
+          "codigo": "quase_sempre",
+          "texto": "Quase sempre"
+        }
+      ],
+      "embaralhar_opcoes": true,
+      "base_cientifica": [
+        "ART-001",
+        "ART-008",
+        "ART-009"
+      ]
+    },
+    {
+      "id": "Q03",
+      "tema": "revisao",
+      "texto": "Depois de estudar algo, você volta a revisar?",
+      "tipo": "unica",
+      "max_respostas": 1,
+      "opcoes": [
+        {
+          "codigo": "nao",
+          "texto": "Não"
+        },
+        {
+          "codigo": "so_prova",
+          "texto": "Só antes da prova"
+        },
+        {
+          "codigo": "uma_duas",
+          "texto": "Uma ou duas vezes"
+        },
+        {
+          "codigo": "regularmente",
+          "texto": "Regularmente, em dias diferentes"
+        }
+      ],
+      "embaralhar_opcoes": true,
+      "base_cientifica": [
+        "ART-001",
+        "ART-002"
+      ]
+    },
+    {
+      "id": "Q04",
+      "tema": "antecedencia",
+      "texto": "Quando você começa a estudar para uma prova?",
+      "tipo": "unica",
+      "max_respostas": 1,
+      "opcoes": [
+        {
+          "codigo": "vespera",
+          "texto": "Na véspera"
+        },
+        {
+          "codigo": "2_3_dias",
+          "texto": "2 a 3 dias antes"
+        },
+        {
+          "codigo": "1_semana",
+          "texto": "Cerca de 1 semana antes"
+        },
+        {
+          "codigo": "2_semanas_mais",
+          "texto": "2 semanas ou mais antes"
+        }
+      ],
+      "embaralhar_opcoes": true,
+      "base_cientifica": [
+        "ART-002",
+        "ART-008"
+      ]
+    },
+    {
+      "id": "Q05",
+      "tema": "distribuicao",
+      "texto": "Como você distribui o estudo de uma matéria na semana?",
+      "tipo": "unica",
+      "max_respostas": 1,
+      "opcoes": [
+        {
+          "codigo": "tudo_de_uma_vez",
+          "texto": "Tudo de uma vez"
+        },
+        {
+          "codigo": "poucas_longas",
+          "texto": "Poucas sessões longas"
+        },
+        {
+          "codigo": "varias_curtas",
+          "texto": "Várias sessões curtas em dias diferentes"
+        }
+      ],
+      "embaralhar_opcoes": true,
+      "base_cientifica": [
+        "ART-002",
+        "ART-008"
+      ]
+    },
+    {
+      "id": "Q06",
+      "tema": "horario",
+      "texto": "Com que frequência você estuda de madrugada ou muito tarde?",
+      "tipo": "unica",
+      "max_respostas": 1,
+      "opcoes": [
+        {
+          "codigo": "nunca",
+          "texto": "Nunca"
+        },
+        {
+          "codigo": "raramente",
+          "texto": "Raramente"
+        },
+        {
+          "codigo": "as_vezes",
+          "texto": "Às vezes"
+        },
+        {
+          "codigo": "frequentemente",
+          "texto": "Frequentemente"
+        }
+      ],
+      "embaralhar_opcoes": true,
+      "base_cientifica": [
+        "ART-008"
+      ]
+    },
+    {
+      "id": "Q07",
+      "tema": "planejamento",
+      "texto": "Você define dia e horário para estudar cada matéria antes de a semana começar?",
+      "tipo": "unica",
+      "max_respostas": 1,
+      "opcoes": [
+        {
+          "codigo": "nunca",
+          "texto": "Nunca"
+        },
+        {
+          "codigo": "as_vezes",
+          "texto": "Às vezes"
+        },
+        {
+          "codigo": "quase_sempre",
+          "texto": "Quase sempre"
+        }
+      ],
+      "embaralhar_opcoes": true,
+      "base_cientifica": [
+        "ART-012",
+        "ART-008"
+      ]
+    },
+    {
+      "id": "Q08",
+      "tema": "falha",
+      "texto": "Quando uma sessão planejada não acontece, o que você faz?",
+      "tipo": "unica",
+      "max_respostas": 1,
+      "opcoes": [
+        {
+          "codigo": "deixo_depois",
+          "texto": "Deixo para depois sem remarcar"
+        },
+        {
+          "codigo": "remarco",
+          "texto": "Remarco para outro dia"
+        },
+        {
+          "codigo": "compenso",
+          "texto": "Compenso estudando mais depois"
+        },
+        {
+          "codigo": "abandono",
+          "texto": "Abandono a meta"
+        }
+      ],
+      "embaralhar_opcoes": true,
+      "base_cientifica": [
+        "ART-003",
+        "ART-012"
+      ]
+    },
+    {
+      "id": "Q09",
+      "tema": "barreira",
+      "texto": "O que mais te faz adiar o estudo?",
+      "tipo": "unica",
+      "max_respostas": 1,
+      "opcoes": [
+        {
+          "codigo": "celular",
+          "texto": "Celular e redes"
+        },
+        {
+          "codigo": "cansaco",
+          "texto": "Cansaço"
+        },
+        {
+          "codigo": "dificuldade",
+          "texto": "Conteúdo difícil ou não sei por onde começar"
+        },
+        {
+          "codigo": "falta_tempo",
+          "texto": "Falta de tempo"
+        },
+        {
+          "codigo": "nada",
+          "texto": "Nada em especial"
+        }
+      ],
+      "embaralhar_opcoes": true,
+      "base_cientifica": [
+        "ART-003"
+      ]
+    },
+    {
+      "id": "Q10",
+      "tema": "foco",
+      "texto": "Quanto tempo você consegue estudar seguido antes de perder o foco?",
+      "tipo": "unica",
+      "max_respostas": 1,
+      "opcoes": [
+        {
+          "codigo": "ate_20",
+          "texto": "Até 20 min"
+        },
+        {
+          "codigo": "20_40",
+          "texto": "20 a 40 min"
+        },
+        {
+          "codigo": "40_60",
+          "texto": "40 a 60 min"
+        },
+        {
+          "codigo": "1_2h",
+          "texto": "1 a 2 h"
+        },
+        {
+          "codigo": "mais_2h",
+          "texto": "Mais de 2 h"
+        }
+      ],
+      "embaralhar_opcoes": true,
+      "base_cientifica": [
+        "ART-011",
+        "ART-014"
+      ],
+      "observacao": "Nenhum artigo da base indica duração ideal; a resposta vira restrição de aderência (hipótese do projeto)."
+    },
+    {
+      "id": "Q11",
+      "tema": "ambiente",
+      "texto": "Você estuda longe de distrações (celular, TV, conversas)?",
+      "tipo": "unica",
+      "max_respostas": 1,
+      "opcoes": [
+        {
+          "codigo": "nunca",
+          "texto": "Nunca"
+        },
+        {
+          "codigo": "as_vezes",
+          "texto": "Às vezes"
+        },
+        {
+          "codigo": "quase_sempre",
+          "texto": "Quase sempre"
+        }
+      ],
+      "embaralhar_opcoes": true,
+      "base_cientifica": [
+        "ART-011"
+      ]
+    },
+    {
+      "id": "Q12",
+      "tema": "prioridade",
+      "texto": "Com vários conteúdos para estudar, por onde você começa?",
+      "tipo": "unica",
+      "max_respostas": 1,
+      "opcoes": [
+        {
+          "codigo": "mais_dificil",
+          "texto": "Pelo mais difícil"
+        },
+        {
+          "codigo": "mais_facil",
+          "texto": "Pelo mais fácil"
+        },
+        {
+          "codigo": "prazo_peso",
+          "texto": "Pelo que cai primeiro ou vale mais"
+        },
+        {
+          "codigo": "quase_dominado",
+          "texto": "Pelo que já estou perto de dominar"
+        },
+        {
+          "codigo": "sem_criterio",
+          "texto": "Sem critério"
+        }
+      ],
+      "embaralhar_opcoes": true,
+      "base_cientifica": [
+        "ART-013"
+      ]
+    }
+  ]
+}

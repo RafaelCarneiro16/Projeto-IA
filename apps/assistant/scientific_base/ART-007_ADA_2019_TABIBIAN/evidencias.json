@@ -1,0 +1,46 @@
+{
+  "versao_do_esquema": "2.0",
+  "id": "ART-007",
+  "categoria": "ADA",
+  "categorias_secundarias": [
+    "MEM"
+  ],
+  "tema": "Algoritmos ótimos de repetição espaçada adaptativos",
+  "referencia": {
+    "titulo": "Enhancing human learning via spaced repetition optimization",
+    "autores": [
+      "Tabibian",
+      "Upadhyay",
+      "De",
+      "Zarezade",
+      "Schölkopf",
+      "Gomez-Rodriguez"
+    ],
+    "ano": 2019,
+    "veiculo": "PNAS, 116(10), 3988-3993",
+    "doi": "10.1073/pnas.1815156116"
+  },
+  "tipo_de_estudo": "modelo computacional e experimento natural com dados de plataforma de idiomas",
+  "evidencias": [
+    {
+      "id_evidencia": "ART-007-E1",
+      "descricao": "Os autores descrevem os algoritmos de repetição espaçada então existentes como heurísticas simples, baseadas em regras e com poucos parâmetros codificados.",
+      "tipo_de_relacao": "contexto",
+      "populacao_ou_contexto": "plataformas de aprendizagem online",
+      "limitacoes": "Caracterização do estado da arte pelos autores em 2019; não é um inventário atual nem demonstra que todo algoritmo existente ignore dados de desempenho.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 3988,
+      "status_validacao": "validada"
+    },
+    {
+      "id_evidencia": "ART-007-E2",
+      "descricao": "No experimento natural com dados do Duolingo, sequências de revisão mais compatíveis com o MEMORIZE tiveram menor taxa empírica de esquecimento que sequências compatíveis com horários uniformes ou baseados em limiar, com diferenças estatisticamente significativas nos agrupamentos analisados.",
+      "tipo_de_relacao": "associacao",
+      "populacao_ou_contexto": "aprendizes de idiomas em plataforma online",
+      "limitacoes": "Estudo natural sem intervenção real ou randomização; resultados associados à aderência às agendas, com dados do Duolingo coletados por duas semanas e comparações específicas ao MEMORIZE e aos baselines avaliados. Não demonstra o mesmo efeito em outras matérias, plataformas ou em cada indivíduo; exige dados de recordação por item.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 3992,
+      "status_validacao": "validada"
+    }
+  ]
+}

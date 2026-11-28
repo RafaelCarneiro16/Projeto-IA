@@ -8,6 +8,7 @@ from apps.core.models import OwnedModel
 class Event(OwnedModel):
     class Category(models.TextChoices):
         STUDY = "study", "Sessão de estudo"
+        BREAK = "break", "Pausa"
         EXAM = "exam", "Prova / avaliação"
         ASSIGNMENT = "assignment", "Trabalho / entrega"
         CLASS = "class", "Aula"
@@ -54,7 +55,7 @@ class Event(OwnedModel):
         indexes = [models.Index(fields=["user", "start"], name="calendar_user_start_idx")]
         constraints = [
             models.CheckConstraint(condition=models.Q(end__gt=models.F("start")), name="calendar_event_valid_times"),
-            models.CheckConstraint(condition=models.Q(category__in=["study", "exam", "assignment", "class", "personal"]), name="calendar_event_valid_category"),
+            models.CheckConstraint(condition=models.Q(category__in=["study", "break", "exam", "assignment", "class", "personal"]), name="calendar_event_valid_category"),
             models.CheckConstraint(condition=models.Q(weight__isnull=True) | models.Q(weight__gte=1, weight__lte=100), name="calendar_event_valid_weight"),
             models.CheckConstraint(condition=models.Q(weight__isnull=True) | models.Q(category__in=["exam", "assignment"]), name="calendar_event_weight_only_assessments"),
             models.CheckConstraint(condition=models.Q(status__in=["planned", "done", "missed"]), name="calendar_event_valid_status"),

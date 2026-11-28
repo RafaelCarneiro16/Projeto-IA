@@ -1,0 +1,43 @@
+{
+  "versao_do_esquema": "2.0",
+  "id": "ART-009",
+  "categoria": "MET",
+  "categorias_secundarias": [
+    "COM"
+  ],
+  "tema": "Estratégias que estudantes usam sozinhos",
+  "referencia": {
+    "titulo": "Metacognitive strategies in student learning: Do students practise retrieval when they study on their own?",
+    "autores": [
+      "Karpicke",
+      "Butler",
+      "Roediger"
+    ],
+    "ano": 2009,
+    "veiculo": "Memory, 17(4), 471-479",
+    "doi": "10.1080/09658210802647009"
+  },
+  "tipo_de_estudo": "pesquisa por questionário (177 universitários)",
+  "evidencias": [
+    {
+      "id_evidencia": "ART-009-E1",
+      "descricao": "A maioria dos estudantes relia repetidamente anotações ou livro, e relativamente poucos praticavam autoteste ou recordação ao estudar.",
+      "tipo_de_relacao": "contexto",
+      "populacao_ou_contexto": "177 universitários, autorrelato",
+      "limitacoes": "Descrição de hábitos de uma amostra; não mede o desempenho.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 471,
+      "status_validacao": "validada"
+    },
+    {
+      "id_evidencia": "ART-009-E2",
+      "descricao": "Os autores propõem que muitos estudantes têm ilusões de competência ao estudar, o que influencia as estratégias que escolhem.",
+      "tipo_de_relacao": "contexto",
+      "populacao_ou_contexto": "universitários",
+      "limitacoes": "Interpretação teórica baseada em um questionário; o estudo não mede diretamente ilusões de competência nem demonstra que elas causem a escolha dessas estratégias.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 478,
+      "status_validacao": "validada"
+    }
+  ]
+}

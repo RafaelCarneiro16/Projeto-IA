@@ -1,3 +1,5 @@
+import random
+
 from django import forms
 from django.core.exceptions import ValidationError
 from django.forms import BaseModelFormSet, modelformset_factory
@@ -5,7 +7,7 @@ from django.forms import BaseModelFormSet, modelformset_factory
 from apps.core.forms import OwnedModelForm
 from .availability import Slot, find_overlaps
 from .models import AvailabilityWindow
-from .style import QUESTIONS, SCALE_MAX, SCALE_MIN
+from .style import QUESTIONS
 
 
 class AvailabilityWindowForm(OwnedModelForm):
@@ -55,21 +57,38 @@ AvailabilityFormSet = modelformset_factory(
 
 
 class StudyStyleForm(forms.Form):
-    """Uma opção obrigatória de 1 a 5 para cada pergunta."""
+    """Answers the current scientific-base questionnaire using stable option codes."""
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        choices = [(str(number), str(number)) for number in range(SCALE_MIN, SCALE_MAX + 1)]
         for question in QUESTIONS:
-            self.fields[question.key] = forms.ChoiceField(
-                label=question.text,
-                choices=choices,
-                widget=forms.RadioSelect,
-                error_messages={
-                    "required": "Escolha uma opção.",
-                    "invalid_choice": "Escolha uma opção de 1 a 5.",
-                },
-            )
+            choices = [(option["codigo"], option["texto"]) for option in question["opcoes"]]
+            if question.get("embaralhar_opcoes"):
+                random.SystemRandom().shuffle(choices)
+            if question["tipo"] == "multipla":
+                self.fields[question["id"]] = forms.MultipleChoiceField(
+                    label=question["texto"],
+                    choices=choices,
+                    widget=forms.CheckboxSelectMultiple,
+                    help_text=f"Selecione até {question['max_respostas']} opções.",
+                    error_messages={"required": "Selecione ao menos uma opção.", "invalid_choice": "Selecione opções válidas."},
+                )
+            else:
+                self.fields[question["id"]] = forms.ChoiceField(
+                    label=question["texto"],
+                    choices=choices,
+                    widget=forms.RadioSelect,
+                    error_messages={"required": "Escolha uma opção.", "invalid_choice": "Escolha uma opção válida."},
+                )
+
+    def clean(self):
+        cleaned_data = super().clean()
+        for question in QUESTIONS:
+            key = question["id"]
+            value = cleaned_data.get(key)
+            if question["tipo"] == "multipla" and value and len(value) > question["max_respostas"]:
+                self.add_error(key, f"Selecione no máximo {question['max_respostas']} opções.")
+        return cleaned_data
 
     def cleaned_values(self):
-        return {question.key: int(self.cleaned_data[question.key]) for question in QUESTIONS}
+        return {question["id"]: self.cleaned_data[question["id"]] for question in QUESTIONS}

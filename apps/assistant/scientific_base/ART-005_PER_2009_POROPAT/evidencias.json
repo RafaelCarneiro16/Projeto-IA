@@ -1,0 +1,51 @@
+{
+  "versao_do_esquema": "2.0",
+  "id": "ART-005",
+  "categoria": "PER",
+  "categorias_secundarias": [
+    "COM"
+  ],
+  "tema": "Personalidade (cinco grandes fatores) e desempenho acadêmico",
+  "referencia": {
+    "titulo": "A Meta-Analysis of the Five-Factor Model of Personality and Academic Performance",
+    "autores": [
+      "Poropat"
+    ],
+    "ano": 2009,
+    "veiculo": "Psychological Bulletin, 135(2)",
+    "doi": null
+  },
+  "tipo_de_estudo": "meta-análise (amostras acumuladas acima de 70 mil)",
+  "evidencias": [
+    {
+      "id_evidencia": "ART-005-E1",
+      "descricao": "Amabilidade, conscienciosidade e abertura se correlacionam significativamente com desempenho acadêmico.",
+      "tipo_de_relacao": "associacao",
+      "populacao_ou_contexto": "estudantes dos níveis primário, secundário e superior",
+      "limitacoes": "Correlação em grupo; não permite prever o comportamento de um aluno específico.",
+      "origem_da_informacao": "resumo_do_artigo",
+      "referencia_pagina": 65,
+      "status_validacao": "validada"
+    },
+    {
+      "id_evidencia": "ART-005-E2",
+      "descricao": "A relação da conscienciosidade com o desempenho foi, em grande parte, independente da inteligência.",
+      "tipo_de_relacao": "associacao",
+      "populacao_ou_contexto": "estudantes dos níveis primário, secundário e superior",
+      "limitacoes": "Testado apenas nos estudos que mediram inteligência; independência estatística não demonstra causalidade.",
+      "origem_da_informacao": "resumo_do_artigo",
+      "referencia_pagina": 65,
+      "status_validacao": "validada"
+    },
+    {
+      "id_evidencia": "ART-005-E3",
+      "descricao": "Nível acadêmico e idade média da amostra moderaram correlações entre personalidade e desempenho, com efeitos que variaram por traço e nível.",
+      "tipo_de_relacao": "associacao",
+      "populacao_ou_contexto": "estudantes dos níveis primário, secundário e superior",
+      "limitacoes": "Os efeitos variam por fator e nível; idade e nível acadêmico são fortemente correlacionados, dificultando separar seus efeitos.",
+      "origem_da_informacao": "resumo_do_artigo",
+      "referencia_pagina": 2,
+      "status_validacao": "validada"
+    }
+  ]
+}

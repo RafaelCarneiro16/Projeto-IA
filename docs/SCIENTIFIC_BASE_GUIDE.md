@@ -4,6 +4,43 @@ A equipe pode cadastrar, processar, revisar e atualizar artigos sem alterar cód
 A base institucional está separada dos PDFs privados. Não há artigos reais
 cadastrados no estado entregue; as fixtures são apenas testes em banco temporário.
 
+O questionário e as regras iniciais fornecidos para a ELEVA estão versionados em
+`apps/assistant/scientific_base/`. O diretório contém resumos estruturados e referências,
+mas não armazena PDFs. A maioria das evidências e das regras está pendente.
+Atualmente, R01, R02, R03, R04, R05, R07, R08, R09, R10, R11, R12 e R13 foram sincronizadas como validadas
+porque todas as evidências vinculadas estão validadas; isso não significa que a ação
+tenha sido comprovada como eficaz.
+R06 foi aprovada manualmente como preferência baseada no foco declarado pelo usuário.
+Ela continua no nível `hipotese`: não afirma uma duração ideal cientificamente comprovada.
+As evidências ART-008-E1 a E4, ART-001-E1 a E3, ART-002-E1 a E2, ART-003-E1 a E3, ART-004-E1 e E4,
+ART-005-E1 a E3, ART-006-E1 a E2, ART-007-E1 a E2, ART-009-E1 a E2, ART-010-E1 a E4,
+ART-011-E1 a E2, ART-012-E1 a E3, ART-013-E1 a E2 e ART-014-E1 a E3 foram conferidas nos PDFs Hartwig e Dunlosky (2012),
+Dunlosky et al. (2013), Cepeda et al. (2006), Steel (2007), Aeon et al. (2021), Poropat (2009), Pashler et
+al. (2008), Tabibian et al. (2019), Karpicke et al. (2009), Credé e Kuncel (2008),
+Plant et al. (2005), Gollwitzer e Sheeran (2006), Metcalfe e Kornell (2003) e Albulescu et al. (2022), com páginas registradas;
+os PDFs originais não foram incluídos no repositório. O PDF de Poropat é uma versão
+de repositório que avisa não ser a cópia final de registro. O agente só aplica uma
+adaptação quando a regra e todas as evidências associadas estiverem marcadas
+`validada`. Para conferir a integridade da base:
+
+```powershell
+.\.venv\Scripts\python.exe apps\assistant\scientific_base\validar_base.py
+```
+
+Além de verificar a consistência, esse comando sincroniza os status em
+`regras.json`: uma regra passa a `validada` quando todas as evidências vinculadas
+estão `validada`; se alguma ficar pendente ou rejeitada, a regra volta a `pendente`.
+Regras explicitamente `rejeitada` e regras sem evidências não são aprovadas
+automaticamente. Revise as alterações de `regras.json` no diff antes de enviar o PR.
+
+O questionário em **Meu ritmo de estudo** é carregado de `perguntas.json`.
+Respostas usam os códigos estáveis de cada opção; perguntas múltiplas preservam
+listas de códigos. Respostas do questionário são privadas por conta e não são
+enviadas ao provedor de LLM. Quando aplicável, o planejador recebe somente regras
+validadas, aplica ações determinísticas suportadas e registra seus IDs e fontes
+na proposta. Respostas do questionário anterior são preservadas como histórico,
+sem serem convertidas para a nova escala.
+
 ## 1. Organizar e cadastrar
 
 Guarde PDFs com texto selecionável, quando possível. Digitalizações podem passar
@@ -123,7 +160,44 @@ Para refazer OCR/extração de documentos privados de uma conta, sem chamar a LL
 .\.venv\Scripts\python.exe manage.py reindex_documents --user ID --force
 ```
 
-## 6. Validar academicamente
+## 6. Efeitos atuais no planejador
+
+As regras validadas só são aplicadas quando o gatilho corresponde às respostas.
+Os efeitos operacionais abaixo não devem ser confundidos com parâmetros ou
+durações demonstrados como ideais pelos artigos:
+
+- **R01:** reserva os últimos cinco minutos de um bloco final por conteúdo para
+  autoteste. Cinco minutos é uma heurística ajustável do produto.
+- **R02:** quando acionada, distribui estudo e revisão do mesmo conteúdo em dias
+  diferentes sempre que o prazo permite; perto do prazo, pode priorizar concluir
+  o conteúdo em vez de manter o espaçamento.
+- **R03:** usa a primeira data com disponibilidade dentro do período escolhido;
+  não sobrescreve uma data de início definida pelo usuário.
+- **R04:** anexa uma intenção “se-então” às sessões. Lembretes são opcionais,
+  solicitam permissão do navegador e só funcionam enquanto a página do assistente
+  permanece aberta; não há notificação em segundo plano.
+- **R05:** ao gerar um novo plano, conteúdos de sessões explicitamente marcadas
+  como não cumpridas são priorizados. O progresso cumprido é preservado; a regra
+  não marca faltas nem replaneja sozinha.
+- **R06:** limita a duração conforme a preferência declarada, sem alegar que esse
+  limite seja ideal para todos.
+- **R07:** cria eventos visíveis de pausa de cinco minutos apenas entre blocos
+  consecutivos quando existe esse intervalo. A duração é uma escolha do produto,
+  não um intervalo ideal comprovado.
+- **R08:** apresenta uma sugestão opcional de ambiente; a evidência não demonstra
+  um efeito específico de afastar o celular.
+- **R09:** prioriza janelas mais cedo que já estejam disponíveis, sem garantir
+  que horários noturnos serão excluídos.
+- **R10:** usa datas e pesos de avaliações vinculadas ao mesmo nome de conteúdo
+  quando cadastradas; sem correspondência, recorre à relevância e dificuldade
+  informadas.
+- **R11–R12:** não escolhe método por rótulo de estilo de aprendizagem nem promete
+  notas ou resultados.
+- **R13:** mostra etapas somente quando títulos numerados ou listas estruturadas
+  são encontrados nos materiais enviados, mantendo fonte e página. Se não há
+  estrutura explícita, não inventa etapas.
+
+## 7. Validar academicamente
 
 Depois da importação e aprovação:
 

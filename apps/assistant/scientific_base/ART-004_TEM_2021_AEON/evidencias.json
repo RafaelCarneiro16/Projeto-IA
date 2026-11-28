@@ -1,0 +1,63 @@
+{
+  "versao_do_esquema": "2.0",
+  "id": "ART-004",
+  "categoria": "TEM",
+  "categorias_secundarias": [
+    "COM"
+  ],
+  "tema": "Efeito da gestão do tempo em desempenho e bem-estar",
+  "referencia": {
+    "titulo": "Does time management work? A meta-analysis",
+    "autores": [
+      "Aeon",
+      "Faber",
+      "Panaccio"
+    ],
+    "ano": 2021,
+    "veiculo": "PLOS ONE, 16(1), e0245066",
+    "doi": "10.1371/journal.pone.0245066"
+  },
+  "tipo_de_estudo": "meta-análise (158 estudos, mais de 53 mil participantes)",
+  "evidencias": [
+    {
+      "id_evidencia": "ART-004-E1",
+      "descricao": "A gestão do tempo tem relação moderada com desempenho no trabalho, desempenho acadêmico e bem-estar, e relação negativa moderada com sofrimento psicológico.",
+      "tipo_de_relacao": "associacao",
+      "populacao_ou_contexto": "trabalhadores e estudantes",
+      "limitacoes": "Meta-análise de estudos heterogêneos; associação não prova causalidade nem que uma agenda isolada melhore resultados.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 1,
+      "status_validacao": "validada"
+    },
+    {
+      "id_evidencia": "ART-004-E2",
+      "descricao": "Entre diferenças individuais e fatores contextuais, a conscienciosidade foi a que mais se destacou na associação com gestão do tempo.",
+      "tipo_de_relacao": "associacao",
+      "populacao_ou_contexto": "trabalhadores e estudantes",
+      "limitacoes": "Associação em grupo.",
+      "origem_da_informacao": "resumo_do_artigo",
+      "referencia_pagina": null,
+      "status_validacao": "pendente"
+    },
+    {
+      "id_evidencia": "ART-004-E3",
+      "descricao": "A relação da gestão do tempo foi mais forte com bem-estar (satisfação com a vida) do que com desempenho.",
+      "tipo_de_relacao": "associacao",
+      "populacao_ou_contexto": "trabalhadores e estudantes",
+      "limitacoes": "Interpretação dos autores sobre resultados agregados.",
+      "origem_da_informacao": "resumo_do_artigo",
+      "referencia_pagina": null,
+      "status_validacao": "pendente"
+    },
+    {
+      "id_evidencia": "ART-004-E4",
+      "descricao": "A meta-análise não encontrou associação estatisticamente significativa entre gestão do tempo e desempenho em testes padronizados (7 estudos; N = 6.270).",
+      "tipo_de_relacao": "associacao",
+      "populacao_ou_contexto": "estudantes em testes padronizados",
+      "limitacoes": "Resultado específico a testes padronizados; não contradiz as associações com outros resultados acadêmicos. Associação não demonstra causalidade.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 10,
+      "status_validacao": "validada"
+    }
+  ]
+}

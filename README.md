@@ -20,7 +20,7 @@ técnicos StudyAgent foram preservados para manter compatibilidade com dados e f
 - Agenda mensal, semanal e diária; eventos e avaliações com categorias.
 - Períodos letivos, disciplinas, professores, horários e avaliações.
 - Planos com objetivos, prazos, atividades e progresso calculado.
-- Rotina semanal, disponibilidade e questionário opcional para adaptar os planos ao ritmo de estudo.
+- Rotina semanal, disponibilidade e questionário científico opcional para adaptar os planos.
 - Cadastro, login, logout, edição de perfil, preferências e alteração de senha.
 - CRUDs autenticados, CSRF e consultas restritas ao proprietário.
 - Rascunhos de visitantes no navegador, sem importação automática para a conta.

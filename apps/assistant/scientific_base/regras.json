@@ -1,0 +1,435 @@
+{
+  "versao_do_esquema": "2.0",
+  "regras": [
+    {
+      "id": "R01",
+      "tipo": "ajuste",
+      "nome": "Incluir autoteste",
+      "gatilho": {
+        "modo": "qualquer",
+        "condicoes": [
+          {
+            "pergunta": "Q02",
+            "operador": "em",
+            "respostas": [
+              "nunca",
+              "raramente"
+            ]
+          },
+          {
+            "pergunta": "Q01",
+            "operador": "nao_contem",
+            "respostas": [
+              "rec",
+              "exe",
+              "exp"
+            ]
+          }
+        ]
+      },
+      "acao": {
+        "tipo": "inserir_sessao",
+        "parametros": {
+          "sessao": "autoteste",
+          "por_conteudo": "um_bloco_final",
+          "manter_metodo_atual": true
+        }
+      },
+      "evidencias": [
+        "ART-001-E1",
+        "ART-001-E2",
+        "ART-008-E1",
+        "ART-009-E1"
+      ],
+      "nivel_de_suporte": "evidencia",
+      "justificativa": "Autoteste tem a maior nota de utilidade em revisão de estudos; o hábito de reler predomina entre estudantes. O método atual do aluno é mantido.",
+      "mensagem_ao_aluno": "Incluí momentos de autoteste no seu plano: tentar lembrar sem olhar o material costuma render mais do que reler.",
+      "status_validacao": "validada"
+    },
+    {
+      "id": "R02",
+      "tipo": "ajuste",
+      "nome": "Distribuir revisões em dias diferentes",
+      "gatilho": {
+        "modo": "qualquer",
+        "condicoes": [
+          {
+            "pergunta": "Q03",
+            "operador": "em",
+            "respostas": [
+              "nao",
+              "so_prova"
+            ]
+          },
+          {
+            "pergunta": "Q05",
+            "operador": "em",
+            "respostas": [
+              "tudo_de_uma_vez",
+              "poucas_longas"
+            ]
+          }
+        ]
+      },
+      "acao": {
+        "tipo": "distribuir_revisoes",
+        "parametros": {
+          "sessoes_por_conteudo": "a_calibrar",
+          "intervalo": "a_calibrar"
+        }
+      },
+      "evidencias": [
+        "ART-001-E1",
+        "ART-002-E1",
+        "ART-002-E2",
+        "ART-008-E3"
+      ],
+      "nivel_de_suporte": "evidencia",
+      "justificativa": "Estudo distribuído tem alta utilidade; o intervalo ideal cresce com o tempo até a prova. Os valores exatos não vêm dos artigos e devem ser calibrados.",
+      "mensagem_ao_aluno": "Espalhei as revisões em dias diferentes: estudar em vários momentos ajuda a lembrar por mais tempo do que concentrar tudo.",
+      "status_validacao": "validada"
+    },
+    {
+      "id": "R03",
+      "tipo": "ajuste",
+      "nome": "Antecipar o início do estudo",
+      "gatilho": {
+        "modo": "qualquer",
+        "condicoes": [
+          {
+            "pergunta": "Q04",
+            "operador": "em",
+            "respostas": [
+              "vespera",
+              "2_3_dias"
+            ]
+          }
+        ]
+      },
+      "acao": {
+        "tipo": "antecipar_inicio",
+        "parametros": {
+          "antecedencia_minima_dias": "primeiro_dia_disponivel"
+        }
+      },
+      "evidencias": [
+        "ART-002-E2",
+        "ART-008-E3",
+        "ART-008-E4"
+      ],
+      "nivel_de_suporte": "parcial",
+      "justificativa": "Para espaçar revisões é preciso ter tempo antes da prova. A antecedência mínima é decisão da equipe.",
+      "mensagem_ao_aluno": "Usei o primeiro dia com disponibilidade dentro do período escolhido, para aproveitar melhor o tempo e permitir revisões posteriores.",
+      "status_validacao": "validada"
+    },
+    {
+      "id": "R04",
+      "tipo": "ajuste",
+      "nome": "Fixar dia e horário de cada bloco (se-então)",
+      "gatilho": {
+        "modo": "qualquer",
+        "condicoes": [
+          {
+            "pergunta": "Q07",
+            "operador": "em",
+            "respostas": [
+              "nunca",
+              "as_vezes"
+            ]
+          }
+        ]
+      },
+      "acao": {
+        "tipo": "fixar_horario",
+        "parametros": {
+          "formato": "se_entao",
+          "incluir_lembrete": true
+        }
+      },
+      "evidencias": [
+        "ART-012-E1",
+        "ART-012-E2",
+        "ART-012-E3"
+      ],
+      "nivel_de_suporte": "parcial",
+      "justificativa": "Planos se-então ajudam a iniciar metas, mas a evidência não é específica de estudo.",
+      "mensagem_ao_aluno": "Incluí uma intenção “se-então” em cada sessão. Você pode ativar lembretes do navegador; eles funcionam somente enquanto esta página estiver aberta.",
+      "status_validacao": "validada"
+    },
+    {
+      "id": "R05",
+      "tipo": "ajuste",
+      "nome": "Replanejar em vez de acumular",
+      "gatilho": {
+        "modo": "qualquer",
+        "condicoes": [
+          {
+            "pergunta": "Q08",
+            "operador": "em",
+            "respostas": [
+              "deixo_depois",
+              "abandono"
+            ]
+          }
+        ]
+      },
+      "acao": {
+        "tipo": "replanejar_falha",
+        "parametros": {
+          "destino": "proxima_janela_livre_antes_da_prova"
+        }
+      },
+      "evidencias": [
+        "ART-003-E1"
+      ],
+      "nivel_de_suporte": "hipotese",
+      "justificativa": "Decisão de projeto: reagendar automaticamente evita que a falha vire abandono. Não há artigo na base que teste essa regra.",
+      "mensagem_ao_aluno": "Ao replanejar, considero novamente os conteúdos de blocos marcados como não cumpridos, preservando o progresso registrado.",
+      "status_validacao": "validada"
+    },
+    {
+      "id": "R06",
+      "tipo": "ajuste",
+      "nome": "Respeitar o foco declarado",
+      "gatilho": {
+        "modo": "qualquer",
+        "condicoes": [
+          {
+            "pergunta": "Q10",
+            "operador": "em",
+            "respostas": [
+              "ate_20",
+              "20_40"
+            ]
+          }
+        ]
+      },
+      "acao": {
+        "tipo": "limitar_bloco",
+        "parametros": {
+          "duracao_maxima": "a_calibrar",
+          "base": "foco_declarado"
+        }
+      },
+      "evidencias": [],
+      "nivel_de_suporte": "hipotese",
+      "justificativa": "Aprovada como preferência de personalização baseada no foco declarado; não é uma duração ideal cientificamente comprovada e nenhum artigo da base estabelece um limite ideal.",
+      "mensagem_ao_aluno": "Montei blocos mais curtos, de acordo com quanto tempo você diz conseguir se concentrar.",
+      "status_validacao": "validada"
+    },
+    {
+      "id": "R07",
+      "tipo": "ajuste",
+      "nome": "Incluir pausas curtas",
+      "gatilho": {
+        "modo": "qualquer",
+        "condicoes": [
+          {
+            "pergunta": "Q10",
+            "operador": "em",
+            "respostas": [
+              "ate_20",
+              "20_40",
+              "40_60"
+            ]
+          }
+        ]
+      },
+      "acao": {
+        "tipo": "inserir_pausa",
+        "parametros": {
+          "duracao": "cinco_minutos",
+          "tipo": "curta"
+        }
+      },
+      "evidencias": [
+        "ART-014-E1",
+        "ART-014-E2"
+      ],
+      "nivel_de_suporte": "parcial",
+      "justificativa": "Pausas curtas reduzem fadiga e aumentam o vigor, mas não mostraram efeito geral no desempenho, e os dados são de tarefas de trabalho.",
+      "mensagem_ao_aluno": "Incluí eventos de pausa de 5 minutos entre blocos quando a proposta permite. Essa duração é uma configuração do projeto, não um intervalo ideal comprovado.",
+      "status_validacao": "validada"
+    },
+    {
+      "id": "R08",
+      "tipo": "ajuste",
+      "nome": "Sugerir ambiente sem distração",
+      "gatilho": {
+        "modo": "qualquer",
+        "condicoes": [
+          {
+            "pergunta": "Q11",
+            "operador": "em",
+            "respostas": [
+              "nunca",
+              "as_vezes"
+            ]
+          },
+          {
+            "pergunta": "Q09",
+            "operador": "em",
+            "respostas": [
+              "celular"
+            ]
+          }
+        ]
+      },
+      "acao": {
+        "tipo": "sinalizar_ambiente",
+        "parametros": {
+          "sugestao": "modo_foco"
+        }
+      },
+      "evidencias": [
+        "ART-011-E2"
+      ],
+      "nivel_de_suporte": "parcial",
+      "justificativa": "O estudo associou estudar sozinho/em local silencioso ao GPA do semestre, mas não testou afastar o celular nem demonstra causalidade.",
+      "mensagem_ao_aluno": "Se o celular costuma te distrair, experimente deixá-lo fora de alcance durante o bloco. Um estudo com universitários encontrou associação entre estudar em ambiente silencioso/sozinho e notas, mas não testou especificamente o efeito de afastar o celular.",
+      "status_validacao": "validada"
+    },
+    {
+      "id": "R09",
+      "tipo": "ajuste",
+      "nome": "Evitar horários de madrugada",
+      "gatilho": {
+        "modo": "qualquer",
+        "condicoes": [
+          {
+            "pergunta": "Q06",
+            "operador": "em",
+            "respostas": [
+              "as_vezes",
+              "frequentemente"
+            ]
+          }
+        ]
+      },
+      "acao": {
+        "tipo": "evitar_faixa_horaria",
+        "parametros": {
+          "faixa": "madrugada",
+          "preferir": "janelas_anteriores_dentro_da_disponibilidade"
+        }
+      },
+      "evidencias": [
+        "ART-008-E2"
+      ],
+      "nivel_de_suporte": "hipotese",
+      "justificativa": "As evidências são associações com fatores de confusão. Usar só como preferência de janela, sem julgamento.",
+      "mensagem_ao_aluno": "Priorizei horários mais cedo dentro da sua disponibilidade, mas você pode mudar.",
+      "status_validacao": "validada"
+    },
+    {
+      "id": "R10",
+      "tipo": "ajuste",
+      "nome": "Ordenar conteúdos por prazo, peso e dificuldade",
+      "gatilho": {
+        "modo": "qualquer",
+        "condicoes": [
+          {
+            "pergunta": "Q12",
+            "operador": "em",
+            "respostas": [
+              "mais_dificil",
+              "sem_criterio"
+            ]
+          }
+        ]
+      },
+      "acao": {
+        "tipo": "ordenar_prioridade",
+        "parametros": {
+          "criterio": "prazo_peso_e_dificuldade_media"
+        }
+      },
+      "evidencias": [
+        "ART-013-E1",
+        "ART-013-E2"
+      ],
+      "nivel_de_suporte": "parcial",
+      "justificativa": "O melhor desempenho veio de dar mais tempo a itens de dificuldade média, mas em itens isolados de laboratório.",
+      "mensagem_ao_aluno": "Quando prazos e pesos de avaliações estão cadastrados, priorizei esses dados; nos demais casos, usei dificuldade e relevância informadas.",
+      "status_validacao": "validada"
+    },
+    {
+      "id": "R11",
+      "tipo": "restricao",
+      "nome": "Não adaptar o método ao tipo do aluno",
+      "gatilho": {
+        "modo": "sempre",
+        "condicoes": []
+      },
+      "acao": {
+        "tipo": "restricao_metodo",
+        "parametros": {
+          "regra": "nao_adaptar_metodo_ao_tipo_do_aluno"
+        }
+      },
+      "evidencias": [
+        "ART-006-E1",
+        "ART-006-E2"
+      ],
+      "nivel_de_suporte": "evidencia",
+      "justificativa": "O artigo conclui que a evidência disponível não justifica incorporar avaliações de estilos de aprendizagem à prática educacional geral; os autores ressalvam que nem todas as versões foram testadas. A regra impede escolher a instrução por rótulo de estilo, sem presumir que uma técnica seja igualmente eficaz para todos.",
+      "mensagem_ao_aluno": "A evidência atual não justifica escolher técnicas por um estilo de aprendizagem. Personalizo horários, duração dos blocos e prazos com base nas suas preferências e rotina.",
+      "status_validacao": "validada"
+    },
+    {
+      "id": "R12",
+      "tipo": "restricao",
+      "nome": "Não prometer nota por organização ou horas",
+      "gatilho": {
+        "modo": "sempre",
+        "condicoes": []
+      },
+      "acao": {
+        "tipo": "restricao_mensagem",
+        "parametros": {
+          "regra": "nao_prometer_nota_por_organizacao_ou_horas"
+        }
+      },
+      "evidencias": [
+        "ART-004-E1",
+        "ART-004-E4",
+        "ART-010-E4",
+        "ART-011-E1"
+      ],
+      "nivel_de_suporte": "parcial",
+      "justificativa": "Os achados são associativos: ART-004 encontrou associação geral com desempenho acadêmico, mas não com testes padronizados; na amostra de ART-011, o tempo de estudo só foi preditor significativo do GPA após considerar qualidade do estudo e desempenho anterior. Não permitem prometer nota.",
+      "mensagem_ao_aluno": "Um plano pode organizar sua rotina, mas não garante uma nota; o desempenho depende de vários fatores.",
+      "status_validacao": "validada"
+    },
+    {
+      "id": "R13",
+      "tipo": "ajuste",
+      "nome": "Dividir conteúdo difícil em passos menores",
+      "gatilho": {
+        "modo": "qualquer",
+        "condicoes": [
+          {
+            "pergunta": "Q09",
+            "operador": "em",
+            "respostas": [
+              "dificuldade"
+            ]
+          }
+        ]
+      },
+      "acao": {
+        "tipo": "dividir_em_passos",
+        "parametros": {
+          "tamanho_do_passo": "a_calibrar"
+        }
+      },
+      "evidencias": [
+        "ART-003-E3"
+      ],
+      "nivel_de_suporte": "hipotese",
+      "justificativa": "A baixa autoeficácia está associada à procrastinação, mas o artigo não testa a divisão de tarefas em passos menores; manter como hipótese de projeto.",
+      "mensagem_ao_aluno": "Incluí etapas estruturadas encontradas nos materiais enviados; sem estrutura clara, não invento passos.",
+      "status_validacao": "validada"
+    }
+  ]
+}

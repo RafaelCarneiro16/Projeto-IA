@@ -12,7 +12,10 @@ from .documents import process_document, retrieve
 from .intents import classify, normalize, OUTSIDE
 from .limits import LimitReached
 from .models import AgentPolicy, Interaction, Message, PlanProposal
-from .planning import profile_facts, validate_facts, parameters, build_schedule, busy_times, completed_progress, enrich_from_materials
+from .planning import (
+    EXPLICIT_BREAK_MINUTES, profile_facts, profile_scientific_rules, scientific_session_minutes, apply_scientific_adaptations,
+    validate_facts, parameters, build_schedule, busy_times, completed_progress, enrich_from_materials,
+)
 from .providers import complete, ProviderUnavailable, input_bound
 from .monitoring import track
 
@@ -89,13 +92,30 @@ def plan_response(interaction, conversation, *, replan=False):
     facts['topics'] = enrich_from_materials(conversation, facts['topics'])
     if any(t.get('material_signals') for t in facts['topics']):
         interaction.components.append('material_analysis')
+    study_answers, scientific_rules = profile_scientific_rules(user)
+    prefer_earlier = any(rule['action']['tipo'] == 'evitar_faixa_horaria' for rule in scientific_rules)
+    spread_reviews = any(rule['action']['tipo'] == 'distribuir_revisoes' for rule in scientific_rules)
+    prioritize_assessments = any(rule['action']['tipo'] == 'ordenar_prioridade' for rule in scientific_rules)
+    prioritize_missed = any(rule['action']['tipo'] == 'replanejar_falha' for rule in scientific_rules)
+    break_duration = EXPLICIT_BREAK_MINUTES if any(rule['action']['tipo'] == 'inserir_pausa' for rule in scientific_rules) else None
     previous = conversation.proposals.filter(status='confirmed').order_by('-created_at').first() if replan else None
     exclude = list(previous.events.filter(status='planned', start__gt=timezone.now()).values_list('pk', flat=True)) if previous else []
-    data = build_schedule(facts, busy_times(user, exclude_ids=exclude), session_minutes=profile.preferred_study_minutes if profile else 25,
-                          daily_limit=profile.max_daily_study_minutes if profile else 180, params=params, progress=completed_progress(previous) if previous else None)
+    data = build_schedule(
+        facts, busy_times(user, exclude_ids=exclude),
+        session_minutes=scientific_session_minutes(profile.preferred_study_minutes if profile else 25, study_answers, scientific_rules),
+        daily_limit=profile.max_daily_study_minutes if profile else 180, params=params,
+        progress=completed_progress(previous) if previous else None, prefer_earlier=prefer_earlier,
+        spread_reviews=spread_reviews, prioritize_assessments=prioritize_assessments,
+        prioritize_missed=prioritize_missed, break_duration=break_duration,
+    )
+    data['scientific_rule_ids'] = [rule['id'] for rule in scientific_rules]
+    data['scientific_adaptations'] = apply_scientific_adaptations(data, scientific_rules)
     data['references'] = references
     if not any(reference.get('page') for reference in references):
-        data['warnings'].append('Esta proposta usa heurísticas provisórias, ainda não validadas pelos artigos científicos institucionais da equipe.')
+        if data['scientific_adaptations']:
+            data['warnings'].append('O plano combina adaptações científicas citadas com estimativas e parâmetros ainda experimentais.')
+        else:
+            data['warnings'].append('Esta proposta usa heurísticas provisórias; nenhuma regra científica validada correspondeu às respostas disponíveis.')
     if any(t.get('material_signals',{}).get('limited_sample') for t in facts['topics']):
         data['warnings'].append('A análise de esforço usou uma amostra limitada dos materiais. Revise a cobertura antes de confirmar.')
     data['replaces'] = str(previous.pk) if previous else None
