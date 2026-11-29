@@ -1,0 +1,57 @@
+{
+  "date": "2026-11-28",
+  "authorized_cap_usd": "0.05",
+  "total_experiment_cost_usd": "0.01510240",
+  "includes_failed_diagnostics": true,
+  "quality_status": "pending_independent_human_review",
+  "results": [
+    {
+      "name": "Cálculo diferencial",
+      "source": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/887263248c3f66128de1205f06993524_MIT18_01SCF10_exam1.pdf",
+      "sha256": "ac04ce60dde0fca934baa137567f47958cb4a81a6655889a2ef8aef43219f2d8",
+      "pages": 7,
+      "hybrid_status": "succeeded",
+      "concepts": 24,
+      "questions_or_subquestions": 10,
+      "selected_chunks": 7,
+      "total_chunks": 7,
+      "llm_only_status": "succeeded",
+      "reference_review": "pending",
+      "concept_recall_proxy": 0.6666666666666666,
+      "concept_precision_proxy": 0.16666666666666666,
+      "note": "Métricas por correspondência de nomes/aliases. Não representam precisão semântica validada. O grafo híbrido usa cache aquecido; seus tempos não são comparáveis diretamente à chamada nova da LLM."
+    },
+    {
+      "name": "Cinemática",
+      "source": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/96231b21bccffc0c17c7d98629a52eb2_MIT8_01F16_pset1_new.pdf",
+      "sha256": "d5db64e4446c81124706dba87758f267916b629a4c27162349ef4be6a0c6d651",
+      "pages": 6,
+      "hybrid_status": "succeeded",
+      "concepts": 18,
+      "questions_or_subquestions": 8,
+      "selected_chunks": 6,
+      "total_chunks": 6,
+      "llm_only_status": "succeeded",
+      "reference_review": "pending",
+      "concept_recall_proxy": 0.2,
+      "concept_precision_proxy": 0.05555555555555555,
+      "note": "Métricas por correspondência de nomes/aliases. Não representam precisão semântica validada. O grafo híbrido usa cache aquecido; seus tempos não são comparáveis diretamente à chamada nova da LLM."
+    },
+    {
+      "name": "Estatística aplicada à economia",
+      "source": "https://ocw.mit.edu/courses/14-30-introduction-to-statistical-methods-in-economics-spring-2009/456138af4f3daa310d641ccf82123714_MIT14_30s09_pset01.pdf",
+      "sha256": "0cad35070bf62eda59d5b56b1abd81d9873b557abc65b37bfc327fd78339a684",
+      "pages": 4,
+      "hybrid_status": "succeeded",
+      "concepts": 24,
+      "questions_or_subquestions": 13,
+      "selected_chunks": 7,
+      "total_chunks": 7,
+      "llm_only_status": "succeeded",
+      "reference_review": "pending",
+      "concept_recall_proxy": 0.5,
+      "concept_precision_proxy": 0.125,
+      "note": "Métricas por correspondência de nomes/aliases. Não representam precisão semântica validada. O grafo híbrido usa cache aquecido; seus tempos não são comparáveis diretamente à chamada nova da LLM."
+    }
+  ]
+}

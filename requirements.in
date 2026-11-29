@@ -6,3 +6,4 @@ pypdf>=6.21.4,<7
 pypdfium2>=5.15,<6
 Pillow>=12.3,<13
 fastembed>=0.9.1,<1
+fonttools>=4.69,<5

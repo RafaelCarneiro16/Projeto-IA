@@ -4,11 +4,14 @@ from apps.core.crud import edit_record, delete_record
 from apps.calendar_app.forms import AssessmentForm
 from apps.calendar_app.models import Event
 from . import views
+from . import education
 from .forms import SemesterForm, SubjectForm
 from .models import Semester, Subject
 
 app_name = "academics"
 urlpatterns = [
+    path('formacoes/nova/',education.edit,name='education_create'),
+    path('formacoes/<int:pk>/editar/',education.edit,name='education_edit'),
     path("", views.index, name="index"),
     path("periodos/novo/", edit_record, {"model": Semester, "form_class": SemesterForm, "title": "Novo período letivo", "return_name": "academics:index"}, name="semester_create"),
     path("periodos/<int:pk>/editar/", edit_record, {"model": Semester, "form_class": SemesterForm, "title": "Editar período", "return_name": "academics:index"}, name="semester_edit"),

@@ -25,7 +25,16 @@
       "limitacoes": "Correlação em grupo; não permite prever o comportamento de um aluno específico.",
       "origem_da_informacao": "resumo_do_artigo",
       "referencia_pagina": 65,
-      "status_validacao": "validada"
+      "status_validacao": "validada",
+      "rastreabilidade": {
+        "paginas_pdf": [
+          3
+        ],
+        "trecho_fonte": "Academic performance was found to significantly correlate with Agreeableness, Conscientiousness and Openness to Experience. Where tested, correlations between Conscientiousness and academic performance were largely independent of intelligence. When secondary academic performance was controlled for, Conscientiousness added as much to the prediction of tertiary academic performance as did intelligence. Strong evidence was found for moderators of correlations. Academic level (primary, secondary or tertiary), average age of participant, and the interaction between academic level and age significantly moderated correlations with academic performance. Possible explanations for these moderator effects are discussed and recommendations for future research are provided. Key-words: Personality; Intelligence; Academic Performance; Meta-Analysis; Moderation",
+        "sha256_trecho": "320430d00cc93d71fa8063b4d9360dee8163a270ce64587c4086e8c03b40534e",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
     },
     {
       "id_evidencia": "ART-005-E2",
@@ -35,7 +44,16 @@
       "limitacoes": "Testado apenas nos estudos que mediram inteligência; independência estatística não demonstra causalidade.",
       "origem_da_informacao": "resumo_do_artigo",
       "referencia_pagina": 65,
-      "status_validacao": "validada"
+      "status_validacao": "validada",
+      "rastreabilidade": {
+        "paginas_pdf": [
+          3
+        ],
+        "trecho_fonte": "Where tested, correlations between Conscientiousness and academic performance were largely independent of intelligence. When secondary academic performance was controlled for, Conscientiousness added as much to the prediction of tertiary academic performance as did intelligence. Strong evidence was found for moderators of correlations. Academic level (primary, secondary or tertiary), average age of participant, and the interaction between academic level and age significantly moderated correlations with academic performance. Possible explanations for these moderator effects are discussed and recommendations for future research are provided. Key-words: Personality; Intelligence; Academic Performance; Meta-Analysis; Moderation",
+        "sha256_trecho": "a45a32387a9aff608fc1d64ef701c36362cd2600310fd0d3c4783aef0d66af2a",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
     },
     {
       "id_evidencia": "ART-005-E3",
@@ -45,7 +63,118 @@
       "limitacoes": "Os efeitos variam por fator e nível; idade e nível acadêmico são fortemente correlacionados, dificultando separar seus efeitos.",
       "origem_da_informacao": "resumo_do_artigo",
       "referencia_pagina": 2,
-      "status_validacao": "validada"
+      "status_validacao": "validada",
+      "rastreabilidade": {
+        "paginas_pdf": [
+          3
+        ],
+        "trecho_fonte": "Academic level (primary, secondary or tertiary), average age of participant, and the interaction between academic level and age significantly moderated correlations with academic performance. Possible explanations for these moderator effects are discussed and recommendations for future research are provided. Key-words: Personality; Intelligence; Academic Performance; Meta-Analysis; Moderation",
+        "sha256_trecho": "2db40b6ffd9fdacd8dad6d92a2ba47ebc6f111bdc39d1880dcbc983ba2187d8a",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-005-E4",
+      "descricao": "Após controlar desempenho acadêmico anterior, a conscienciosidade acrescentou predição do desempenho no ensino superior, em magnitude comparável à inteligência nas análises descritas.",
+      "tipo_de_relacao": "associacao",
+      "populacao_ou_contexto": "Amostras com medidas de desempenho secundário e terciário.",
+      "limitacoes": "Predição estatística agregada não demonstra que uma intervenção para mudar conscienciosidade melhore notas nem valida o questionário da ELEVA.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 3,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "personalidade",
+        "historico_academico"
+      ],
+      "desfecho": "Validade incremental em predição de desempenho.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          3
+        ],
+        "trecho_fonte": "When secondary academic performance was controlled for, Conscientiousness added as much to the prediction of tertiary academic performance as did intelligence. Strong evidence was found for moderators of correlations. Academic level (primary, secondary or tertiary), average age of participant, and the interaction between academic level and age significantly moderated correlations with academic performance. Possible explanations for these moderator effects are discussed and recommendations for future research are provided. Key-words: Personality; Intelligence; Academic Performance; Meta-Analysis; Moderation",
+        "sha256_trecho": "6ce5cc193cc2a4572ada65d6989c1a4c5ae4988642aeb1598f043e2e98a8cca2",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-005-E5",
+      "descricao": "Os autores apontam que medidas amplas de personalidade e desempenho favorecem comparações, mas escondem relações mais específicas.",
+      "tipo_de_relacao": "contexto",
+      "populacao_ou_contexto": "Medidas de cinco fatores e desempenho acadêmico analisadas na meta-análise.",
+      "limitacoes": "Não converter uma dimensão ampla em necessidade individual específica sem verificar o contexto da tarefa.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 39,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "personalidade",
+        "medicao_de_perfil"
+      ],
+      "desfecho": "Limitações de medidas amplas.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          39
+        ],
+        "trecho_fonte": "the use of these broad measures was also a significant limitation. These broad factors facilitate comparability but hide details of relationships that may become apparent with finer-grained analysis. For example, the complexities of relationships between intelligence and personality, especially Extraversion (Wolf & Ackerman, 2005), have not been addressed in this research. Other methodological limitations that have been mentioned, such as the lack of correction for range, may have led to substantial underestimates of the strength of correlations. Future research on the extent of range restriction at different academic levels would be helpful, as would be the reporting of levels of range restriction by future researchers. This would not only make meta-analyses easier — it would also make interpretation of results more accurate (Schmidt & Hunter, 1996). A further limitation was that it was not possible to test for the presence of non-linear relationships between personality and academic performance. Eysenck & Cookson (1969) found that the association of academic performance with Neuroticism was non-linear, while Cucina and Vasilopoulos (2005) reported the presence of curvilinear relationships with Openness and Conscientiousness. Even strong",
+        "sha256_trecho": "7c140bb76a3513fc25cf337d61f6024305760015326c60264ba4f5d558903b1f",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-005-E6",
+      "descricao": "A meta-análise não pôde testar relações não lineares entre personalidade e desempenho acadêmico.",
+      "tipo_de_relacao": "ausencia_de_evidencia",
+      "populacao_ou_contexto": "Dados disponíveis para as análises de personalidade e desempenho.",
+      "limitacoes": "Não há base para uma fórmula linear universal que transforme resposta de perfil em nota ou método ideal.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 39,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "personalidade",
+        "limites_de_predicao"
+      ],
+      "desfecho": "Incerteza sobre a forma das relações.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          39
+        ],
+        "trecho_fonte": "A further limitation was that it was not possible to test for the presence of non-linear relationships between personality and academic performance. Eysenck & Cookson (1969) found that the association of academic performance with Neuroticism was non-linear, while Cucina and Vasilopoulos (2005) reported the presence of curvilinear relationships with Openness and Conscientiousness. Even strong non-linear relationships may not produce significant linear correlations and non-linearity can mask co–existing linear relationships. The existence of either of these situations would mean the results reported here may underestimate the overall correlations between personality and academic performance. Future researchers are encouraged to examine their research for the presence of non-linearity in associations between academic performance and personality.",
+        "sha256_trecho": "20cfac1eafa6dd9215bdf522547c24f9f7ffd8fa3360b11a563769cd21387d67",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
     }
-  ]
+  ],
+  "fonte_documental": {
+    "arquivo_zip": "ARTIGOS.zip",
+    "entrada_zip": "ARTIGOS/005.pdf",
+    "sha256_zip": "6dd8efbfa0abb2447dea3823a0a359b6f148683cebb707a18427ab7189c4bde8",
+    "sha256_pdf": "eec8202622e07597bfe3bdeb50f4f90dd552476a8b620e2cd1b14a35f6421106",
+    "total_paginas_pdf": 69,
+    "paginas_sem_texto": [],
+    "data_extracao": "2026-11-29",
+    "versao_rastreabilidade": "1.0",
+    "paginacao": "rastreabilidade.paginas_pdf usa índice físico iniciado em 1; referencia_pagina legada pode usar paginação editorial ou de manuscrito.",
+    "cobertura": "Texto extraído de todas as páginas; curadoria de achados nas seções selecionadas. Não declara extração exaustiva de todos os resultados ou conferência de referências e suplementos não enviados."
+  }
 }

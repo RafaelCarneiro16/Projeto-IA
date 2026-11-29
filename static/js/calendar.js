@@ -18,24 +18,38 @@ document.addEventListener("DOMContentLoaded", () => {
     } catch { status.textContent = "Não foi possível recuperar os eventos locais. Salvar poderá substituir um arquivo local inválido."; }
   }
   const calendar = new FullCalendar.Calendar(element, {
-    locale: "pt-br", initialView: "dayGridMonth", height: "auto", firstDay: 1,
-    headerToolbar: { left: "prev,next today", center: "title", right: "dayGridMonth,timeGridWeek,timeGridDay" },
+    locale: "pt-br", initialView: element.dataset.agendaView==='week'?'timeGridWeek':"dayGridMonth", initialDate:element.dataset.date||undefined, height:element.dataset.agendaView==='week'?Math.max(520,innerHeight-320):"auto", firstDay: 1,scrollTime:'06:00:00',
+    headerToolbar: { left: "prev,next today", center: "title", right:element.dataset.agendaView?'':"dayGridMonth,timeGridWeek,timeGridDay" },
+    windowResize:()=>{if(element.dataset.agendaView==='week')calendar.setOption('height',Math.max(520,innerHeight-320));},
     buttonText: { today: "Hoje", month: "Mês", week: "Semana", day: "Dia" },
     nowIndicator: true, navLinks: true, dayMaxEvents: 3, selectable: false,
+    eventDidMount:info=>{info.el.title=info.event.title;},
+    editable:false,
+    navLinkDayClick:element.dataset.dayUrl?(date)=>{const day=new Date(date.getTime()-date.getTimezoneOffset()*60000).toISOString().slice(0,10);location.assign(element.dataset.dayUrl+'?date='+day);}:undefined,
     events: authenticated ? (info, success, failure) => {
+      let limited=false;
       const url = new URL(element.dataset.eventsUrl, location.origin);
       url.searchParams.set("start", info.startStr); url.searchParams.set("end", info.endStr);
+      if(element.dataset.agendaView==='month')url.searchParams.set('compact_month','1');
+      if(element.dataset.agendaView==='week')url.searchParams.set('availability','1');
       fetch(url, { credentials: "same-origin", headers: { Accept: "application/json" } }).then(response => {
         if (!response.ok || !response.headers.get("content-type")?.includes("application/json")) throw Error();
+        limited=response.headers.get('X-Results-Truncated')==='1';
         return response.json();
-      }).then(data => { status.textContent = ""; success(data); }).catch(() => { status.textContent = "Não foi possível carregar os compromissos. Verifique a conexão ou entre novamente."; failure(new Error("Eventos indisponíveis")); });
+      }).then(data => { status.textContent = limited?'Mostrando os primeiros 1000 registros. Consulte um período menor para ver todos.':""; success(data); }).catch(() => { status.textContent = "Não foi possível carregar os compromissos. Verifique a conexão ou entre novamente."; failure(new Error("Eventos indisponíveis")); });
     } : records.map(item => ({ ...item, classNames: [`event-${item.category}`] })),
     loading: busy => { element.setAttribute("aria-busy", String(busy)); },
     dateClick: info => {
+      if(element.dataset.agendaView==='month'){location.assign(element.dataset.dayUrl+'?date='+info.dateStr.slice(0,10));return;}
       if (authenticated) { const url = new URL(element.dataset.createUrl, location.origin); url.searchParams.set("start", info.date.toISOString()); location.assign(url); }
       else openDialog(null, info.date);
     },
     eventClick: info => { if (!authenticated) { info.jsEvent.preventDefault(); openDialog(records.find(item => item.id === info.event.id)); } },
+    eventDrop: async info=>{
+      if(!confirm('Confirmar o novo horário desta atividade?')){info.revert();return;}
+      const csrf=document.cookie.split('; ').find(x=>x.startsWith('csrftoken='))?.slice(10);
+      try{const response=await fetch(info.event.extendedProps.moveUrl,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-CSRFToken':decodeURIComponent(csrf||'')},body:JSON.stringify({start:info.event.start.toISOString(),end:info.event.end?.toISOString(),version:info.event.extendedProps.version,confirmed:true})});const result=await response.json();if(!response.ok)throw Error(result.detail||'Não foi possível reagendar.');info.event.setExtendedProp('version',result.version);status.textContent='Atividade reagendada.';calendar.refetchEvents();}catch(error){info.revert();status.textContent=error.message;}
+    },
   });
   calendar.render();
   if (authenticated) return;

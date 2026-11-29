@@ -9,13 +9,14 @@
     <script src="{% versioned_static 'js/app.js' %}" defer></script>
     <script src="{% static 'vendor/alpine.min.js' %}" defer></script>
     {% block head %}{% endblock %}
+    <link rel="stylesheet" href="{% versioned_static 'css/shell.css' %}">
   </head>
-  <body x-data="appShell" :class="{ 'mobile-open': mobileOpen, 'collapsed': collapsed }" @keydown.escape.window="closeMenus" @keydown.window="trapMenu($event)">
+  <body class="{% block body_class %}{% endblock %}" x-data="appShell" :class="{ 'mobile-open': mobileOpen, 'collapsed': collapsed, 'rail': collapsed && !small }" @keydown.escape.window="closeMenus" @keydown.window="trapMenu($event)">
     <a href="#main-content" class="skip-link">Ir para o conteúdo</a>
     {% include "components/icons.html" %}
-    <button class="sidebar-overlay mobile-only" x-show="mobileOpen" x-cloak @click="closeMenus" aria-label="Fechar navegação" tabindex="-1"></button>
+    <button class="sidebar-overlay" x-show="mobileOpen" x-cloak @click="closeMenus" aria-label="Fechar navegação" tabindex="-1"></button>
     {% include "components/sidebar.html" %}
-    <div class="app-main" :inert="small && mobileOpen">
+    <div class="app-main" :inert="mobileOpen">
       {% include "components/navbar.html" %}
       <main id="main-content" class="page-content" tabindex="-1">
         {% include "components/messages.html" %}

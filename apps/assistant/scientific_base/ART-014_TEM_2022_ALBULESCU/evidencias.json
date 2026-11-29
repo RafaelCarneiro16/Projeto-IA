@@ -30,7 +30,16 @@
       "limitacoes": "Efeitos pequenos em amostras e tarefas heterogêneas; não são evidências específicas de pausas durante estudo acadêmico.",
       "origem_da_informacao": "trecho_do_artigo",
       "referencia_pagina": 1,
-      "status_validacao": "validada"
+      "status_validacao": "validada",
+      "rastreabilidade": {
+        "paginas_pdf": [
+          1
+        ],
+        "trecho_fonte": "Random-effects metaanalyses shown statistically significant but small effects of micro-breaks in boosting vigor (d = .36, p < .001; k = 9, n = 913), reducing fatigue (d = .35, p < .001; k = 9, n = 803), and a nonsignificant effect on increasing overall performance (d = .16, p = .116; k = 15, n = 1132). Sub-groups analyses on performance types revealed significant effects only for tasks with less cognitive demands. A meta-regression showed that the longer the break, the greater the boost was on performance. Overall, the data support the role of micro-breaks for wellbeing, while for performance, recovering from highly",
+        "sha256_trecho": "0d0fcf62ce5c0a587d976dd3bdf960c7c65c7aee4a993caf764eca3046045f9d",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
     },
     {
       "id_evidencia": "ART-014-E2",
@@ -40,7 +49,16 @@
       "limitacoes": "O efeito agregado não foi estatisticamente significativo; os resultados variaram por tipo de tarefa e não são específicos ao estudo acadêmico.",
       "origem_da_informacao": "trecho_do_artigo",
       "referencia_pagina": 1,
-      "status_validacao": "validada"
+      "status_validacao": "validada",
+      "rastreabilidade": {
+        "paginas_pdf": [
+          1
+        ],
+        "trecho_fonte": "Random-effects metaanalyses shown statistically significant but small effects of micro-breaks in boosting vigor (d = .36, p < .001; k = 9, n = 913), reducing fatigue (d = .35, p < .001; k = 9, n = 803), and a nonsignificant effect on increasing overall performance (d = .16, p = .116; k = 15, n = 1132). Sub-groups analyses on performance types revealed significant effects only for tasks with less cognitive demands. A meta-regression showed that the longer the break, the greater the boost was on performance. Overall, the data support the role of micro-breaks for wellbeing, while for performance, recovering from highly",
+        "sha256_trecho": "0d0fcf62ce5c0a587d976dd3bdf960c7c65c7aee4a993caf764eca3046045f9d",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
     },
     {
       "id_evidencia": "ART-014-E3",
@@ -50,7 +68,118 @@
       "limitacoes": "Metarregressão entre estudos heterogêneos, não uma manipulação experimental da duração; o resultado clerical baseia-se em apenas dois estudos. Não estabelece duração ideal para estudar.",
       "origem_da_informacao": "trecho_do_artigo",
       "referencia_pagina": 15,
-      "status_validacao": "validada"
+      "status_validacao": "validada",
+      "rastreabilidade": {
+        "paginas_pdf": [
+          15
+        ],
+        "trecho_fonte": "For overall performance, however, two moderators were found. Break duration was revealed to be one of the significant results (b = .07,p = .006, R2 = .34). Indicating that the longer the break, the more micro-break leads to a performance increase. The second significant effect was the type of task performed before the break (Q(2) = 6.53,p = .011). More specifically, when the task was cognitive, the micro-breaks had a very small effect on performance (d = -.09, 95%CI [-.39, .30],p = .541), which was non-significant and still heterogeneous. When the tasks were creative, micro-breaks had a small, significant effect (d = .38, 95%CI [.11,",
+        "sha256_trecho": "be1fc5eaf856dc73e63f053c0cda97a32a90804439fe41154fdd1b600e3fe539",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-014-E4",
+      "descricao": "Os próprios autores classificam suas implicações para estudo acadêmico como presumidas, pois a base inclui atividades mais específicas do ambiente de trabalho.",
+      "tipo_de_relacao": "contexto",
+      "populacao_ou_contexto": "Discussão de generalização da meta-análise de microintervalos.",
+      "limitacoes": "Participantes estudantes executando tarefas experimentais não equivalem necessariamente a estudo acadêmico natural.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 19,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "pausas",
+        "limites_de_generalizacao"
+      ],
+      "desfecho": "Limitação da transferência para estudo acadêmico.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          19
+        ],
+        "trecho_fonte": "these observations are only presumed implications for the academic environment, being based on activities more specific to the workplace environment. As previously mentioned [125], even though academic classwork, as also office work, is a source of fatigue, the two environments bear differences that make the generalization between them cautionary. Limitations, future research directions, and conclusions Although this meta-analysis sheds some light on the effect of micro-breaks on individual outcomes, it is not without any limitations, thus prompting the reader to interpret these results with caution. Firstly, the number of studies was modest for each outcome, which limited the moderator analyses. Specifically, essential moderators that could have helped us better understand the heterogeneity presented for the performance effect were impossible to analyze. Some examples are break type (work or non-work), specific activity performed during the break (physical, relational, cognitive, relaxation, nature-related, etc.), or time working on the task before taking a break. In the recent literature review on the effect of breaks on performance, the aspect of testing moderator variables was also discussed, concluding that underdeveloped methodological approaches for tasks and",
+        "sha256_trecho": "1825434b8b11dd1f95da72786d90a38869792618337b2361db4e24ac43c7c188",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-014-E5",
+      "descricao": "A quantidade de estudos não permitiu analisar adequadamente moderadores como atividade durante a pausa e tempo de trabalho anterior à pausa.",
+      "tipo_de_relacao": "ausencia_de_evidencia",
+      "populacao_ou_contexto": "Conjunto de estudos de pausas incluído na meta-análise.",
+      "limitacoes": "Não há base nessa síntese para prescrever universalmente a atividade ideal de pausa ou o momento exato de interromper o estudo.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 19,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "pausas",
+        "duracao_de_sessao"
+      ],
+      "desfecho": "Lacunas sobre tipo de pausa e tempo anterior de tarefa.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          19
+        ],
+        "trecho_fonte": "Some examples are break type (work or non-work), specific activity performed during the break (physical, relational, cognitive, relaxation, nature-related, etc.), or time working on the task before taking a break. In the recent literature review on the effect of breaks on performance, the aspect of testing moderator variables was also discussed, concluding that underdeveloped methodological approaches for tasks and measures, and extremely heterogeneous perspectives concerning contexts, and designs, make it hard to conduct such differential analyses in the field of restbreak research [70]. Thus, we could not address one of the most important questions for practice about which specific activity is most efficient for recovering lost resources during work: \"What to do in these breaks to feel and perform better?\". However, while we still need a clear explanation for the performance outcome, at least for well-being, the answer seems to be \"any type of decoupling activity\". Secondly, besides the increased heterogeneity in measurement approaches (especially when considering performance), another important cautionary aspect may be their reliability. The fact that we have inconsistent reporting for the well-being self-reports and no information",
+        "sha256_trecho": "eb8070d4610e0d6fcf821096b7d730fe9c66a6194f188bfdcc7689eab47f94d9",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-014-E6",
+      "descricao": "A avaliação de viés de publicação para desempenho sinalizou possível assimetria; ajustes exploratórios produziram estimativas diferentes, ainda pequenas.",
+      "tipo_de_relacao": "contexto",
+      "populacao_ou_contexto": "Análises de viés de publicação da meta-análise de microintervalos.",
+      "limitacoes": "Testes e ajustes têm limitações; não substituir o resultado principal não significativo por uma promessa de ganho de desempenho.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 16,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "pausas",
+        "vies_de_publicacao"
+      ],
+      "desfecho": "Incerteza nas estimativas de desempenho.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          16
+        ],
+        "trecho_fonte": "Egger’s test was statistically significant (intercept = -2.63,p = .048), indicating possible publication bias. The trim and fill procedure imputed two studies to the right of the mean, where the adjusted value suggests a significant small effect (d = 0.22, 95% CI [0.02, 0.43]) as compared to the observed one (d = 0.14, 95% CI [-0.07, 0.36]). Even though statistically significant, it still is similar in magnitude. Overall, whereas some evidence for the presence of publication bias exists, it does not seem to be an impactful threat to the observed effects. Discussion The main objective of the present meta-analysis was to examine the efficacy of micro-breaks (less than 10 min pauses from tasks) on individual outcomes such as well-being (i.e., increased vigor and decreased fatigue) and performance. Moreover, we also considered the influence of work demands and several contextual factors, such as professional category or study setting, on the role of micro-breaks for focus outcomes. Our results revealed that micro-breaks are efficient in preserving high levels of vigor and alleviating fatigue. It seems that the effects are univocal and generalizable",
+        "sha256_trecho": "285d974e71b2d11af00bcef1e2bdd6a465042e6f950cfb56c9be71daf8af6032",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
     }
-  ]
+  ],
+  "fonte_documental": {
+    "arquivo_zip": "ARTIGOS.zip",
+    "entrada_zip": "ARTIGOS/014.pdf",
+    "sha256_zip": "6dd8efbfa0abb2447dea3823a0a359b6f148683cebb707a18427ab7189c4bde8",
+    "sha256_pdf": "461c57fa4c36001fce5f919076c41435daaffeae554bd3a4c38cc3f3cafb5730",
+    "total_paginas_pdf": 27,
+    "paginas_sem_texto": [],
+    "data_extracao": "2026-11-29",
+    "versao_rastreabilidade": "1.0",
+    "paginacao": "rastreabilidade.paginas_pdf usa índice físico iniciado em 1; referencia_pagina legada pode usar paginação editorial ou de manuscrito.",
+    "cobertura": "Texto extraído de todas as páginas; curadoria de achados nas seções selecionadas. Não declara extração exaustiva de todos os resultados ou conferência de referências e suplementos não enviados."
+  }
 }

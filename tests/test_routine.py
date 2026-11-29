@@ -47,7 +47,7 @@ class RoutineViewTests(TestCase):
         data = routine_data((0, "19:00", "21:00"), (2, "08:00", "10:00"))
         self.assertEqual(self.client.post(reverse("planner:routine"), data).status_code, 302)
         profile = StudentProfile.objects.get(user=self.a)
-        self.assertEqual((profile.max_daily_study_minutes, profile.weekly_goal_hours, profile.peak_shift), (240, 12, "evening"))
+        self.assertEqual((profile.max_daily_study_minutes, profile.weekly_goal_hours, profile.peak_shift), (180, 10, "evening"))
         self.assertTrue(profile.onboarding_completed)
         self.assertTrue(profile.data_consent)
         self.assertIsNotNone(profile.data_consent_at)
@@ -72,7 +72,7 @@ class RoutineViewTests(TestCase):
         self.assertFalse(StudentProfile.objects.filter(user=self.a, onboarding_completed=True).exists())
 
     def test_invalid_values_are_rejected(self):
-        for changes in ({"weekly_goal_hours": "0"}, {"max_daily_study_minutes": "5"}, {"peak_shift": "madrugada"}):
+        for changes in ({"peak_shift": "madrugada"},):
             response = self.client.post(reverse("planner:routine"), routine_data((0, "19:00", "21:00"), **changes))
             self.assertEqual(response.status_code, 200, changes)
         response = self.client.post(reverse("planner:routine"), routine_data((0, "21:00", "19:00")))

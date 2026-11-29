@@ -1,0 +1,165 @@
+{
+  "lote": "artigos-2026-11-29",
+  "sha256_zip": "6dd8efbfa0abb2447dea3823a0a359b6f148683cebb707a18427ab7189c4bde8",
+  "evidencias_anteriores": 39,
+  "evidencias_atuais": 96,
+  "aprovacao_automatica": false,
+  "artigos": [
+    {
+      "id": "ART-001",
+      "evidencias": 14,
+      "novas": 11,
+      "paginas_pdf_com_trechos": [
+        2,
+        8,
+        11,
+        15,
+        18,
+        21,
+        23,
+        26,
+        32,
+        41,
+        44
+      ]
+    },
+    {
+      "id": "ART-002",
+      "evidencias": 6,
+      "novas": 4,
+      "paginas_pdf_com_trechos": [
+        12,
+        13,
+        17
+      ]
+    },
+    {
+      "id": "ART-003",
+      "evidencias": 8,
+      "novas": 5,
+      "paginas_pdf_com_trechos": [
+        1,
+        2,
+        11,
+        14,
+        17
+      ]
+    },
+    {
+      "id": "ART-004",
+      "evidencias": 8,
+      "novas": 4,
+      "paginas_pdf_com_trechos": [
+        1,
+        10,
+        14,
+        15
+      ]
+    },
+    {
+      "id": "ART-005",
+      "evidencias": 6,
+      "novas": 3,
+      "paginas_pdf_com_trechos": [
+        3,
+        39
+      ]
+    },
+    {
+      "id": "ART-006",
+      "evidencias": 5,
+      "novas": 3,
+      "paginas_pdf_com_trechos": [
+        1,
+        12,
+        13
+      ]
+    },
+    {
+      "id": "ART-007",
+      "evidencias": 6,
+      "novas": 4,
+      "paginas_pdf_com_trechos": [
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "ART-008",
+      "evidencias": 7,
+      "novas": 3,
+      "paginas_pdf_com_trechos": [
+        5,
+        6,
+        8
+      ]
+    },
+    {
+      "id": "ART-009",
+      "evidencias": 5,
+      "novas": 3,
+      "paginas_pdf_com_trechos": [
+        2,
+        5,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "ART-010",
+      "evidencias": 7,
+      "novas": 3,
+      "paginas_pdf_com_trechos": [
+        2,
+        27,
+        35
+      ]
+    },
+    {
+      "id": "ART-011",
+      "evidencias": 5,
+      "novas": 3,
+      "paginas_pdf_com_trechos": [
+        1,
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "id": "ART-012",
+      "evidencias": 8,
+      "novas": 5,
+      "paginas_pdf_com_trechos": [
+        1,
+        25,
+        26,
+        28,
+        41
+      ]
+    },
+    {
+      "id": "ART-013",
+      "evidencias": 5,
+      "novas": 3,
+      "paginas_pdf_com_trechos": [
+        1,
+        5,
+        11
+      ]
+    },
+    {
+      "id": "ART-014",
+      "evidencias": 6,
+      "novas": 3,
+      "paginas_pdf_com_trechos": [
+        1,
+        15,
+        16,
+        19
+      ]
+    }
+  ]
+}

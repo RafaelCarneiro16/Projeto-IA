@@ -1,0 +1,9 @@
+{
+  "version": "strategies-v1",
+  "urgency": {"version":"urgency-v2","short_horizon_days":3,"high_capacity_ratio":0.85,"uncertain_capacity_ratio":0.7,"uncertain_complexity":4,"basis":"Limiares operacionais configuráveis; não são coeficientes científicos nem diagnóstico."},
+  "rules": [
+    {"id":"retrieval","types":["conceptual","unknown"],"instruction":"Tente explicar os conceitos sem consultar o material; confira e corrija as lacunas.","evidence":["ART-001-E1"],"implementation":"Escolha por natureza do conteúdo é uma heurística de implementação, não um efeito validado de personalização."},
+    {"id":"practice","types":["procedural","programming"],"instruction":"Resolva um exemplo representativo, tente uma variação sem consultar e revise os erros.","evidence":["ART-001-E1"],"implementation":"A escolha e a sequência são heurísticas; a evidência sustenta prática com testes em geral."},
+    {"id":"deliverable","types":["project","research","presentation"],"instruction":"Produza o entregável desta etapa e verifique os requisitos antes de avançar para a próxima dependência.","evidence":[],"implementation":"Heurística operacional para projetos; sem alegação de eficácia científica específica."}
+  ]
+}

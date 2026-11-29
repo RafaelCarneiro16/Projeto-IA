@@ -1,0 +1,2 @@
+{{ form.non_field_errors }}
+{% for field in form %}<fieldset class="field behavior-question"><legend>{{ field.label }}</legend>{{ field }}{% if field.help_text %}<p class="field-help">{{ field.help_text }}</p>{% endif %}{{ field.errors }}</fieldset>{% endfor %}

@@ -23,6 +23,16 @@ def confirm_proposal(user, proposal_id):
         return proposal, False
     if proposal.status != 'pending':
         raise ValidationError('Esta proposta foi cancelada ou substituída.')
+    extra_task_ids=[]
+    extra_event_ids=[]
+    if proposal.data.get('extra_operations'):
+        from apps.study_plans.models import StudyTask
+        before_tasks=set(StudyTask.objects.filter(user=user).values_list('pk',flat=True))
+        before_events=set(Event.objects.filter(user=user).values_list('pk',flat=True))
+        from .calendar_actions import apply
+        apply(user,proposal.data['extra_operations'],proposal.data.get('extra_targets'),conversation=proposal.conversation)
+        extra_task_ids=list(StudyTask.objects.filter(user=user).exclude(pk__in=before_tasks).values_list('pk',flat=True))
+        extra_event_ids=list(Event.objects.filter(user=user).exclude(pk__in=before_events).values_list('pk',flat=True))
     sessions = proposal.data.get('sessions', [])
     if not sessions:
         raise ValidationError('Não há sessões para adicionar ao calendário.')
@@ -43,6 +53,8 @@ def confirm_proposal(user, proposal_id):
         raise ValidationError('Suas respostas ou regras científicas mudaram. Gere uma nova prévia.')
     # Recheck saved profile availability unless explicitly provided in conversation.
     current_facts, profile = profile_facts(user, proposal.conversation)
+    if facts.get('semester_source') != current_facts.get('semester_source'):
+        raise ValidationError('O semestre mudou depois desta proposta. Gere uma nova prévia.')
     if facts.get('deadline_source') and current_facts.get('deadline_at')!=facts.get('deadline_at'):
         raise ValidationError('A avaliação usada como prazo mudou. Gere uma nova prévia.')
     def assessment_metadata(topics):
@@ -96,18 +108,56 @@ def confirm_proposal(user, proposal_id):
                     for step in s['material_steps']
                 )
                 description += f' Etapas extraídas do material: {source_steps}.'
+            if s.get('strategy'):
+                description += ' ' + s['strategy']['instruction']
         event = Event.objects.create(
             user=user, title=title[:180], description=description,
             start=datetime.fromisoformat(s['start']), end=datetime.fromisoformat(s['end']),
             source='planner', category=category,
         )
+        s['event_id'] = event.pk
         proposal.events.add(event)
     if proposal.replaces_id:
         PlanProposal.objects.filter(pk=proposal.replaces_id).update(status='replaced')
     proposal.status = 'confirmed'
     proposal.confirmed_at = timezone.now()
-    proposal.save(update_fields=['status', 'confirmed_at'])
+    proposal.save(update_fields=['status', 'confirmed_at', 'data'])
+    from apps.study_plans.integration import attach_confirmed_proposal
+    attach_confirmed_proposal(proposal)
+    if proposal.demand_id and proposal.data['facts'].get('deadline_at'):
+        for event in Event.objects.filter(user=user,pk__in=extra_event_ids,category__in=['exam','assignment']):
+            if event.start==datetime.fromisoformat(proposal.data['facts']['deadline_at']):
+                from .models import LearningDemand
+                separate=LearningDemand.objects.filter(user=user,source_event=event).exclude(pk=proposal.demand_id).first()
+                if separate and not separate.plans.exists() and not separate.proposals.exists():separate.delete()
+                proposal.demand.source_event=event;proposal.demand.save(update_fields=['source_event','updated_at'])
+                proposal.data['facts']['deadline_source']['event_id']=event.pk
+                proposal.conversation.context['deadline_source']={'event_id':event.pk,'title':event.title}
+                proposal.save(update_fields=['data'])
+    if extra_task_ids:
+        from apps.study_plans.models import StudyTask
+        for task in StudyTask.objects.filter(user=user,pk__in=extra_task_ids).select_related('plan'):
+            operation=next((op for op in proposal.data['extra_operations'] if op['action'] in ('create_task','create_goal') and op.get('title')==task.title and op.get('objective')==task.plan.objective),{})
+            if operation.get('plan_related') is not False and task.due_date<=proposal.study_plan.deadline:
+                if task.due_date<proposal.study_plan.start_date:
+                    proposal.study_plan.start_date=task.due_date;proposal.study_plan.save(update_fields=['start_date','updated_at'])
+                old=task.plan;task.plan=proposal.study_plan;task.save()
+                if not old.tasks.exists():
+                    old_demand=old.demand;old.delete()
+                    if old_demand and old_demand.pk!=proposal.demand_id and not old_demand.plans.exists() and not old_demand.proposals.exists() and not old_demand.source_event_id:old_demand.delete()
+    if proposal.demand_id:
+        from .models import LearningDemand
+        LearningDemand.objects.filter(pk=proposal.demand_id,user=user).update(status='active')
+        proposal.study_plan.demand=proposal.demand
+        proposal.study_plan.save(update_fields=['demand','updated_at'])
+    if proposal.replaces_id:
+        from apps.study_plans.models import StudyPlan
+        StudyPlan.objects.filter(source_proposal_id=proposal.replaces_id,user=user).update(status='paused')
     AgentAudit.objects.create(actor=user, action='calendar.confirm', target=str(proposal.pk))
+    proposal.conversation.context.pop('_extra_operations',None)
+    proposal.conversation.context['_flow']={**proposal.conversation.context.get('_flow',{}),'stage':'saved'}
+    proposal.conversation.context['_flow']['proposal_ref']={'id':str(proposal.pk),'version':1,'type':'plan'}
+    proposal.conversation.save(update_fields=['context','updated_at'])
     return proposal, True
 
 

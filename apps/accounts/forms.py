@@ -35,7 +35,7 @@ class ProfileForm(forms.ModelForm):
 class PreferencesForm(forms.ModelForm):
     class Meta:
         model = StudentProfile
-        fields = ("education_level", "study_goal", "preferred_study_minutes", "theme")
+        fields = ("education_level", "study_goal", "theme")
         widgets = {"study_goal": forms.Textarea(attrs={"rows": 3})}
 
 
@@ -45,7 +45,6 @@ class StudyRoutineForm(forms.ModelForm):
     class Meta:
         model = StudentProfile
         fields = (
-            "preferred_study_minutes", "max_daily_study_minutes", "weekly_goal_hours",
             "peak_shift", "data_consent",
         )
 

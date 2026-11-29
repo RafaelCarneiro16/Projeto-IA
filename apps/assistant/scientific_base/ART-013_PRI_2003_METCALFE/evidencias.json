@@ -26,7 +26,16 @@
       "limitacoes": "O resultado é de tarefas controladas com itens isolados e tempo limitado; não demonstra que priorizar matérias de dificuldade média seja melhor em um currículo completo ou para todo estudante.",
       "origem_da_informacao": "trecho_do_artigo",
       "referencia_pagina": 530,
-      "status_validacao": "validada"
+      "status_validacao": "validada",
+      "rastreabilidade": {
+        "paginas_pdf": [
+          1
+        ],
+        "trecho_fonte": "When study time was experimentally manipulated, best performance resulted when most time was given to the medium-difficulty items. Empirically determined information uptake functions revealed steep initial learning for easy items with little subsequent increase. For medium-difficulty items, initial gains were smaller but more sustained, suggesting that the strategy people had used, when given free choice, was largely appropriate. On the basis of the information uptake functions, a negative spacing effect was predicted and observed in the final experiment. Overall, the results favored the region of proximal learning framework. A number of researchers have argued that the central function of accurate metacognition is to provide people",
+        "sha256_trecho": "9d157514dcacdc46cf3e54092d0071b246216049690fd5bb92006fa1e358dc01",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
     },
     {
       "id_evidencia": "ART-013-E2",
@@ -36,7 +45,118 @@
       "limitacoes": "Interpretação dos autores dos resultados de tarefas laboratoriais; o modelo não foi validado como regra para ordenar disciplinas ou agendas de estudo reais.",
       "origem_da_informacao": "trecho_do_artigo",
       "referencia_pagina": 540,
-      "status_validacao": "validada"
+      "status_validacao": "validada",
+      "rastreabilidade": {
+        "paginas_pdf": [
+          11
+        ],
+        "trecho_fonte": "The region of proximal learning framework fared better. The general pattern of the data fit well with the underlying assumptions about learning that are embodied in more general region of proximal learning theories (Atkinson, 1972a, 1972b; Berlyne, 1978; Hebb, 1949; Piaget, 1952; Vygotsky, 1987). These theorists have proposed that learning proceeds best (and, as noted by Berlyne, one’s aesthetic sense is most rewarded) by attending to those concepts and events that are nearest to one’s current understanding and only then, with the enriched conceptual base, going on to integrate items that are more difficult. This type of theory has no difficulty explaining most of the",
+        "sha256_trecho": "35bdda2b33fa2cdb53807a8c0a8c719c4dc294fbdcf57cdee2d6df255090ea27",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-013-E3",
+      "descricao": "No experimento de alocação, o tempo aplicado a itens fáceis foi especialmente eficiente quando havia pouco tempo total; essa vantagem diminuiu com mais tempo.",
+      "tipo_de_relacao": "efeito_experimental",
+      "populacao_ou_contexto": "Tarefa laboratorial de pares associados com diferentes dificuldades.",
+      "limitacoes": "Não implica priorizar sempre tarefas fáceis; o objetivo e a disponibilidade mudam a escolha, e a tarefa não representa toda disciplina.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 5,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "priorizacao",
+        "tempo_limitado"
+      ],
+      "desfecho": "Ganho por tempo conforme dificuldade e orçamento.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          5
+        ],
+        "trecho_fonte": "time spent on the easy items was especially effective. When more time was allowed, time spent on the easy items was less differentially effective as compared with time spent on the items of medium difficulty. To understand the locus of this interaction in more detail, we first computed the difference between the easy and medium conditions in terms of gain per second. This difference, when the 5-s and 15-s conditions were contrasted, was significant, t(11) /H11005 4.18, p /H11005 .002, showing that the advantage in gain per second of the easy over the medium condition was larger in the 5-s condition than in the 15-s condition. There was no difference when the 15-s and the unlimited-time condition were compared, however. In summary, time spent on the easy items was especially effective when there was little total time. With longer total time, the advantage to spending it on the easy items diminished. Correlation between time allocated and recall. We computed a point-biserial correlation between time spent studying individual items and the probability of recall of those items for each participant in",
+        "sha256_trecho": "6231fc725a6650ae2eda3c15a47c90120713dbe4cce90a7dc759c18c70d21f1d",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-013-E4",
+      "descricao": "Na interpretação dos resultados, itens fáceis podem atingir rapidamente um estado em que tempo adicional traz pouco ganho, enquanto itens intermediários ainda podem se beneficiar.",
+      "tipo_de_relacao": "contexto",
+      "populacao_ou_contexto": "Interpretação dos experimentos pelo modelo de região de aprendizagem proximal.",
+      "limitacoes": "Não define algoritmo universal ou minutos por item; exige observar o desempenho em cada conteúdo.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 11,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "priorizacao",
+        "dominio_por_conteudo"
+      ],
+      "desfecho": "Retorno marginal do tempo de estudo.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          11
+        ],
+        "trecho_fonte": "they are likely to be transferred rather quickly to a state where additional study time is ineffective. Once that occurs, the region of proximal learning theory indicates that the items that are next in line to being learned (i.e., the medium-difficulty items) should be studied. And, indeed, people turned to the items of medium difficulty next, as was shown in Experiment 1. They studied the medium-difficulty items longer than they did the easy items—again, as is appropriate given the information uptake functions. Perhaps the only puzzling aspect of the data on people’s choice of what to study from the perspective of the region of proximal learning framework is why they studied the most difficult items at all. The answer might be that they had to at least check on those items to make the assessment that studying them was not beneficial. But checking takes time, and they could not do so without seeming to study them. In addition, because the participants had only three options, once they had studied the easy and mediumdifficulty items, they had nowhere else to go",
+        "sha256_trecho": "aec7a644b48a987659ab13fce7770b2c534e093f6eed6ae27aacbc654f1599d9",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-013-E5",
+      "descricao": "Os experimentos mostraram uma ressalva ao espaçamento: interromper prematuramente a primeira exposição antes de estabilizar a aprendizagem pode prejudicar o desempenho em comparação com continuar imediatamente.",
+      "tipo_de_relacao": "efeito_experimental",
+      "populacao_ou_contexto": "Tarefas laboratoriais com tempo de apresentação curto e pares associados.",
+      "limitacoes": "Condição específica de aquisição inicial; não refuta benefícios gerais do espaçamento em retenção de longo prazo.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 11,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "espacamento",
+        "aquisicao_inicial"
+      ],
+      "desfecho": "Interação entre aquisição inicial e distribuição da prática.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          11
+        ],
+        "trecho_fonte": "If the learning has not plateaued on the first presentation, discontinuing study, by spacing practice, is liable to hurt performance as compared with continuing to study immediately. Conclusion How do the two models of study-time allocation outlined in the introduction fare given the current data? The discrepancy reduction model fails, both in terms of what people do and what they should do. In contrast to what the discrepancy reduction model predicts, in Experiment 1, people did not devote their time selectively to the most difficult items, nor should they have. The lack of increase in performance on the difficult items coupled with an order of magnitude increase in study time justifies Nelson and Leonesio’s (1988) epitaph on these items of “labor in vain.” Selective studying of the most difficult items also did not help performance in the second experiment. In fact, it produced the worst performance. We do not dispute that if people were given an unlimited amount of time and the goal were complete mastery of all of the items, they would need to devote the most time to",
+        "sha256_trecho": "e5c475292c942a491af48d6534f3a1c8b2807058df4ae3f1c9ffb40b5f43c894",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
     }
-  ]
+  ],
+  "fonte_documental": {
+    "arquivo_zip": "ARTIGOS.zip",
+    "entrada_zip": "ARTIGOS/013.pdf",
+    "sha256_zip": "6dd8efbfa0abb2447dea3823a0a359b6f148683cebb707a18427ab7189c4bde8",
+    "sha256_pdf": "fc327e37d5ba9a9231475f565dde155ff48e80e355014b75c7592a91789605f5",
+    "total_paginas_pdf": 13,
+    "paginas_sem_texto": [],
+    "data_extracao": "2026-11-29",
+    "versao_rastreabilidade": "1.0",
+    "paginacao": "rastreabilidade.paginas_pdf usa índice físico iniciado em 1; referencia_pagina legada pode usar paginação editorial ou de manuscrito.",
+    "cobertura": "Texto extraído de todas as páginas; curadoria de achados nas seções selecionadas. Não declara extração exaustiva de todos os resultados ou conferência de referências e suplementos não enviados."
+  }
 }

@@ -27,7 +27,16 @@
       "limitacoes": "Correlação com autorrelato; não mostra que mudar o método eleva a nota.",
       "origem_da_informacao": "resumo_do_artigo",
       "referencia_pagina": 131,
-      "status_validacao": "validada"
+      "status_validacao": "validada",
+      "rastreabilidade": {
+        "paginas_pdf": [
+          6
+        ],
+        "trecho_fonte": "The significant standardized regression coefficients were as follows: test yourself (β =. 1 8 ,p = .003), reread chapters and notes (β =. 1 2 ,p =. 0 3 5 ) ,m a k eo u t l i n e s(β = −.12, p =. 0 4 5 , ) study with friends ( β = −.11, p = .044), and, approaching significance, cramming ( β = −.11, p =. 0 6 4 ) .N o n eo ft h e remaining strategies significantly predicted GPA. Discussion Data from this survey replicated the major outcomes of Kornell and Bjork ( 2007) and Karpicke et",
+        "sha256_trecho": "7d7639bb41e17bfa5c7d85c9a7a8242391d019e483610b4ab9796a93481f902e",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
     },
     {
       "id_evidencia": "ART-008-E2",
@@ -37,7 +46,16 @@
       "limitacoes": "Associação; pode haver fatores de confusão.",
       "origem_da_informacao": "resumo_do_artigo",
       "referencia_pagina": 130,
-      "status_validacao": "validada"
+      "status_validacao": "validada",
+      "rastreabilidade": {
+        "paginas_pdf": [
+          5
+        ],
+        "trecho_fonte": "Regarding time of day, Fig. 4 shows similar rates of beliefs about effective study times for students at all GPAs (right panel), but somewhat different patterns of actual studying (left panel) in which the lowest performers are most likely to engage in late-night studying. 0 10 20 30 40 50 60 70 80 90 100 test yourself with questions or practice problems use flashcards Which strategies do you use regularly? % of students endorsing 1.7-2.1 GPA 2.2-2.6 GPA 2.7-3.1 GPA 3.2-3.6 GPA 3.7-4.0 GPA Fig. 1 Percentages of students reporting regular use of self-testing and flashcards (in the Question 12 strategy checklist, Table 1), displayed",
+        "sha256_trecho": "4b51ace2fd0dd28d353db1c97ee94db89ab0c76bf508c3832e85a38a4d3bf53a",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
     },
     {
       "id_evidencia": "ART-008-E3",
@@ -47,7 +65,16 @@
       "limitacoes": "Associação observacional/autorrelatada; espaçamento não se associou significativamente à GPA neste estudo e a análise pós-hoc não demonstra causalidade.",
       "origem_da_informacao": "resumo_do_artigo",
       "referencia_pagina": 133,
-      "status_validacao": "validada"
+      "status_validacao": "validada",
+      "rastreabilidade": {
+        "paginas_pdf": [
+          8
+        ],
+        "trecho_fonte": "post-hoc analyses indicated that the reported use of spacing (vs. cramming) was significantly related to the use of more study strategies overall ( r = .15, p < .009; combined Question 12 reports) and, in particular, was related to the use of self-testing ( r =. 1 1 ,p = .05) and rereading ( r = .15, p = .007). These relationships are small, but they do suggest that spacing may support the use of more effective strategies. In summary, low performers were especially likely to base their study decisions on impending deadlines rather than planning, and they were also more likely to engage in",
+        "sha256_trecho": "ac8369cb336cfa49c715555dc7878278c6575901799066a234f77959f0bedc87",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
     },
     {
       "id_evidencia": "ART-008-E4",
@@ -57,7 +84,118 @@
       "limitacoes": "Associação.",
       "origem_da_informacao": "resumo_do_artigo",
       "referencia_pagina": 130,
-      "status_validacao": "validada"
+      "status_validacao": "validada",
+      "rastreabilidade": {
+        "paginas_pdf": [
+          5
+        ],
+        "trecho_fonte": "Figure 3 shows that although many students are heavily influenced by impending deadlines (what ’s due soonest/overdue) when deciding what to study next, this scheduling practice is especially true for low performers. By contrast, although relatively few students overall (13%) schedule their study ahead of time, high performers are more likely to do so. Regarding time of day, Fig. 4 shows similar rates of beliefs about effective study times for students at all GPAs (right panel), but somewhat different patterns of actual studying (left panel) in which the lowest performers are most likely to engage in late-night studying. 0 10 20 30 40 50 60",
+        "sha256_trecho": "491d207c138baa3977e97d014cf24003cef28f35a660600224c515c4b8e31593",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-008-E5",
+      "descricao": "O uso declarado de flashcards não teve associação significativa com GPA, apesar da associação positiva encontrada para autoteste com perguntas ou problemas.",
+      "tipo_de_relacao": "associacao",
+      "populacao_ou_contexto": "Questionário com 324 universitários e GPA autorrelatado.",
+      "limitacoes": "Não prova ineficácia de flashcards; o instrumento não determina se foram usados para recordação ativa.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 5,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "flashcards",
+        "pratica_de_recuperacao"
+      ],
+      "desfecho": "Diferença entre ferramenta declarada e comportamento de estudo.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          5
+        ],
+        "trecho_fonte": "whereas using flashcards was not (gamma = −.03, p =. 7 6 ) . This discrepancy between self-testing and flashcards was unexpected and will be addressed in the Discussion section. Both Kornell and Bjork ( 2007) and the present survey found that students reported using self-testing for different means (Question 6). Are these differences in how selftesting is used related to student achievement? One possibility is that students who endorse using self-testing as a metacognitive tool (vs. a learning strategy) benefit most from its use, because the metacognitive feedback from self-testing is presumably used to allocate further study time. Although possible, responses to why students tested themselves (Question 6) were not related to GPA. As is shown in Fig. 2, the most common reason for self-testing — endorsed by 50%–60% of students at all GP A levels—was to determine how well information had been learned. GP A and Scheduling Relevant to scheduling, we examined the responses from Questions 2 ( “How do you decide what to study next ”), 8 and 9 (time-of-day schedules), 10 (pattern of spacing vs. massing",
+        "sha256_trecho": "c6d56c9380922d4fd99f0defedb96241d9899099539e4a9b77bb15b3ce96f385",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-008-E6",
+      "descricao": "No levantamento, espaçar ou concentrar estudo não se associou significativamente ao GPA nas análises apresentadas.",
+      "tipo_de_relacao": "associacao",
+      "populacao_ou_contexto": "Autorrelatos de estratégias e notas de universitários.",
+      "limitacoes": "Resultado não significativo em GPA não refuta benefícios experimentais do espaçamento para retenção; medidas e desfechos diferem.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 6,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "espacamento",
+        "notas_academicas"
+      ],
+      "desfecho": "Resultado não significativo em GPA.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          6
+        ],
+        "trecho_fonte": "Although the correlations were in the expected direction, quite surprisingly, they were not statistically significant for either Question 10 (about spacing study: gamma = .12, p =. 1 5 )o r1 2( a b o u t cramming: gamma = −.16, p = .08). Thus, students who report scheduling practice across sessions (which should be the more effective strategy) did not appear to reap a clear benefit in terms of GPA. Regression analysis for strategies in Question 12 The strategies from the checklist in Question 12 were only weakly intercorrelated ( rsr a n g e df r o m−.23 to .24), and an exploratory factor analysis did not yield any reliable or interpretable underlying factors. Thus, each strategy was treated as a separate variable rather than being combined with others. Given that the response format was identical for all strategies in Question 12, we evaluated their contributions to GP A by conducting a single regression analysis, which would hold the familywise error rate to .05. The regression analysis was consistent with the conclusions drawn above. The significant standardized regression",
+        "sha256_trecho": "9908321fd62b43349d80c90d8f5f6499452e1f7916dbdb3102e25a17c05f86d2",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-008-E7",
+      "descricao": "Os autores discutem que respostas sobre matérias diferentes e diferenças na qualidade e frequência de uso podem obscurecer associações entre estratégia e GPA.",
+      "tipo_de_relacao": "contexto",
+      "populacao_ou_contexto": "Limitações de questionário geral sobre uso de estratégias.",
+      "limitacoes": "Explicações possíveis, não mecanismos testados nessa pesquisa; reforça registrar tarefa e modo de execução.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 8,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "questionario",
+        "contexto_da_tarefa"
+      ],
+      "desfecho": "Limites de inferência a partir de autorrelatos gerais.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          8
+        ],
+        "trecho_fonte": "First, different students might have had different courses in mind (e.g., calculus vs. philosophy) when responding to the survey, which would create variability in responding and could obscure strategy – GPA correlations. Future research might overcome this limitation with test –retest methods, longitudinal followups, or more context-specific questions. Second, any strategy could be used well or poorly. This variability in how well strategies are used would obscure how valuable they might be if used ideally. And, third, the present survey asked students to report whether they did or did not use a given strategy regularly (binary responses), rather than how much or how often a strategy was used. Future research will benefit from measuring the degree of usage (a continuous response scale), which might enhance the ability of study strategies to account for variance in performance. A unique aspect of the present study was the investigation of students ’ time management. Differences in scheduling did arise between the highest and lowest achievers, with the lower achievers focusing (a) more on impending deadlines, (b) more on studying late at night, and",
+        "sha256_trecho": "5580c529536ae4e3cc7e6ba48f88c92c92d01cdf7cf4fffe5301f9204c439294",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
     }
-  ]
+  ],
+  "fonte_documental": {
+    "arquivo_zip": "ARTIGOS.zip",
+    "entrada_zip": "ARTIGOS/008.pdf",
+    "sha256_zip": "6dd8efbfa0abb2447dea3823a0a359b6f148683cebb707a18427ab7189c4bde8",
+    "sha256_pdf": "ec0fa54919599f68effb469b02008e8d41d82508383321a67d2657d111e57637",
+    "total_paginas_pdf": 9,
+    "paginas_sem_texto": [],
+    "data_extracao": "2026-11-29",
+    "versao_rastreabilidade": "1.0",
+    "paginacao": "rastreabilidade.paginas_pdf usa índice físico iniciado em 1; referencia_pagina legada pode usar paginação editorial ou de manuscrito.",
+    "cobertura": "Texto extraído de todas as páginas; curadoria de achados nas seções selecionadas. Não declara extração exaustiva de todos os resultados ou conferência de referências e suplementos não enviados."
+  }
 }

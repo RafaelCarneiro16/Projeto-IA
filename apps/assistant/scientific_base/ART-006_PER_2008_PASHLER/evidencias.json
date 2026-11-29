@@ -28,7 +28,16 @@
       "limitacoes": "Os autores ressaltam que nem todas as versões do conceito foram testadas; a conclusão não demonstra que uma mesma técnica seja igualmente eficaz para todas as pessoas.",
       "origem_da_informacao": "trecho_do_artigo",
       "referencia_pagina": 105,
-      "status_validacao": "validada"
+      "status_validacao": "validada",
+      "rastreabilidade": {
+        "paginas_pdf": [
+          1
+        ],
+        "trecho_fonte": "However , we found virtually no evidence for the interaction pattern mentioned above, which was judged to be a precondition for validating the educational applications of learning styles. Although the literature on learning styles is enormous, very few studies have even used an experimental methodology capable of testing the validity of learning styles applied to education. Moreover, of those that did use an appropriate method, several found results that flatly contradict the popular meshing hypothesis. We conclude therefore, that at present, there is no adequate evidence base to justify incorporating learningstyles assessments into general educational practice. Thus, limited education resources would better be devoted to",
+        "sha256_trecho": "a328a82dd6ea5fdc7172bc77c1eab50d50ce0c081bb77e16311bb57a387c01c5",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
     },
     {
       "id_evidencia": "ART-006-E2",
@@ -38,7 +47,118 @@
       "limitacoes": "A conclusão trata de combinar instrução ao estilo, não de preferências de estudo em geral.",
       "origem_da_informacao": "trecho_do_artigo",
       "referencia_pagina": 105,
-      "status_validacao": "validada"
+      "status_validacao": "validada",
+      "rastreabilidade": {
+        "paginas_pdf": [
+          12
+        ],
+        "trecho_fonte": "Our evaluation of the learning-styles concept led us to identify the form of evidence needed to validate the use of learning-style assessments in instructional settings (i.e., Figures 1A–1C). As described earlier, our search of the learning-styles literature has revealed only a few fragmentary and unconvincing pieces of evidence that meet this standard, and we therefore conclude that the literature fails to provide adequate support for applying learning-style assessments in school settings. Moreover, several studies that used appropriate research designs found evidence that contradicted the learning-styles hypothesis (Massa & Mayer, 2006; Constantinidou & Baker, 2002). Finally, even if a study of a particular learning-style classification and",
+        "sha256_trecho": "13c1aa213bf867d285b5714268cfe6c4a9420d1b5b5d92bed70e84cfaaa5bc06",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-006-E3",
+      "descricao": "A revisão distingue preferências declaradas de apresentação de diferenças de aptidão; a existência dessas diferenças não demonstra benefício de combinar ensino a um estilo.",
+      "tipo_de_relacao": "contexto",
+      "populacao_ou_contexto": "Literatura sobre estilos de aprendizagem e preferências de estudantes.",
+      "limitacoes": "Não impede escolhas de acessibilidade ou preferência; impede tratá-las como prova de superioridade de aprendizagem.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 1,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "preferencias",
+        "estilos_de_aprendizagem"
+      ],
+      "desfecho": "Distinção entre preferência e eficácia.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          1
+        ],
+        "trecho_fonte": "Our review of the literature disclosed ample evidence that children and adults will, if asked, express preferences about how they prefer information to be presented to them. There is also plentiful evidence arguing that people differ in the degree to which they have some fairly specific aptitudes for different kinds of thinking and for processing different types of information. However , we found virtually no evidence for the interaction pattern mentioned above, which was judged to be a precondition for validating the educational applications of learning styles. Although the literature on learning styles is enormous, very few studies have even used an experimental methodology capable of testing the validity of learning styles applied to education. Moreover, of those that did use an appropriate method, several found results that flatly contradict the popular meshing hypothesis. We conclude therefore, that at present, there is no adequate evidence base to justify incorporating learningstyles assessments into general educational practice. Thus, limited education resources would better be devoted to adopting other educational practices that have a strong evidence base, of which there are an increasing",
+        "sha256_trecho": "5bc1a2ecb114b8e921dfc02c2aea95b547bbf9f0cabf2c7f2cc9d5335c5e787d",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-006-E4",
+      "descricao": "Os autores observam que métodos adequados podem variar com a disciplina e com o conteúdo, sem que isso valide taxonomias de estilos individuais.",
+      "tipo_de_relacao": "contexto",
+      "populacao_ou_contexto": "Esclarecimentos conceituais da revisão sobre estilos de aprendizagem.",
+      "limitacoes": "Exemplos de disciplinas são argumentos de contexto, não uma tabela experimental que determine métodos para toda matéria.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 12,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "tipo_de_conteudo",
+        "personalizacao"
+      ],
+      "desfecho": "Escopo de adaptação por conteúdo.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          12
+        ],
+        "trecho_fonte": "the optimal instructional method is likely to vary across disciplines. For instance, the optimal curriculum for a writing course probably includes a heavy verbal emphasis, whereas the most efficient and effective method of teaching geometry obviously requires visual–spatial materials. Of course, identifying the optimal approach for each discipline is an empirical question, and we espouse research using strong research methods to identify the optimal approach for each kind of subject matter. Furthermore, it is undoubtedly the case that a particular student will sometimes benefit from having a particular kind of course content presented in one way versus another. One suspects that educators’ attraction to the idea of learning styles partly reflects their (correctly) noticing how often one student may achieve enlightenment from an approach that seems useless for another student. There is, however, a great gap from such heterogeneous responses to instructional manipulations— whose reality we do not dispute—to the notion that presently available taxonomies of student types offer any valid help in deciding what kind of instruction to offer each individual. Perhaps future research may demonstrate such linkages, but",
+        "sha256_trecho": "dc49026f4095d817f583e75db7db27d88b227182b251aec469985733cc313049",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-006-E5",
+      "descricao": "Sensações de facilidade ou familiaridade durante o estudo podem não refletir compreensão real, segundo a síntese dos autores.",
+      "tipo_de_relacao": "contexto",
+      "populacao_ou_contexto": "Discussão da revisão sobre metacognição e crenças de aprendizagem.",
+      "limitacoes": "Síntese de literatura, não medida individual; autorrelato pode orientar a conversa, mas não comprova domínio.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 13,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "metacognicao",
+        "conhecimento_previo"
+      ],
+      "desfecho": "Limites de familiaridade como indicador de aprendizagem.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          13
+        ],
+        "trecho_fonte": "As learners, we can also be fooled by subjective impressions, such as the ease or sense of familiarity we gain on reading expository text or how readily some information comes to mind, both of which can be products of factors unrelated to actual comprehension or understanding. There is growing evidence that people hold beliefs about how they learn that are faulty in various ways, which frequently lead people to manage their own learning and teach others in nonoptimal ways. This fact makes it clear that research—not intuition or standard practices—needs to be the foundation for upgrading teaching and learning. If education is to be transformed into an evidence-based field, it is important not only to identify teaching techniques that have experimental support but also to identify widely held beliefs that affect the choices made by educational practitioners but that lack empirical support. On the basis of our review, the belief that learning-style assessments are useful in educational contexts appears to be just that—a belief. Our conclusion reinforces other recent skeptical commentary on the topic (e.g., Coffield et al., 2004; Curry,",
+        "sha256_trecho": "02a14568deaaa9b7cd02ba10b29961f86720d1d4a48a8fa399bc3b4b380774cc",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
     }
-  ]
+  ],
+  "fonte_documental": {
+    "arquivo_zip": "ARTIGOS.zip",
+    "entrada_zip": "ARTIGOS/006.pdf",
+    "sha256_zip": "6dd8efbfa0abb2447dea3823a0a359b6f148683cebb707a18427ab7189c4bde8",
+    "sha256_pdf": "cef5bc1ca0d0803e0ced4897b56d78d71ad5a8368806d6ac8d5822b91fc6c8b5",
+    "total_paginas_pdf": 15,
+    "paginas_sem_texto": [],
+    "data_extracao": "2026-11-29",
+    "versao_rastreabilidade": "1.0",
+    "paginacao": "rastreabilidade.paginas_pdf usa índice físico iniciado em 1; referencia_pagina legada pode usar paginação editorial ou de manuscrito.",
+    "cobertura": "Texto extraído de todas as páginas; curadoria de achados nas seções selecionadas. Não declara extração exaustiva de todos os resultados ou conferência de referências e suplementos não enviados."
+  }
 }

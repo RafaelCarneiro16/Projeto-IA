@@ -1,13 +1,15 @@
-<aside class="app-sidebar" id="sidebar" aria-label="Navegação principal" :inert="small ? !mobileOpen : collapsed">
+<aside class="app-sidebar" id="sidebar" aria-label="Navegação principal" :inert="small && !mobileOpen">
   <div class="actions justify-between">{% include "components/brand_logo.html" %}<button type="button" class="btn btn-ghost btn-icon mobile-only" @click="closeMenus" aria-label="Fechar menu">{% include "components/icon.html" with name="close" %}</button></div>
   <p class="sidebar-label">Seu espaço de estudo</p>
   <nav class="nav-list">
-    {% for item in navigation_items %}<a href="{{ item.url }}" class="nav-item{% if item.active %} active{% endif %}" {% if item.active %}aria-current="page"{% endif %}>{% include "components/icon.html" with name=item.icon %}<span>{{ item.label }}</span></a>{% endfor %}
+    {% for item in navigation_items %}<a href="{{ item.url }}" title="{{ item.label }}" aria-label="{{ item.label }}" class="nav-item{% if item.active %} active{% endif %}" {% if item.active %}aria-current="page"{% endif %}>{% include "components/icon.html" with name=item.icon %}<span>{{ item.label }}</span></a>{% endfor %}
   </nav>
+  {% if show_administration %}<nav class="nav-list mt-5" aria-label="Gestão"><a class="nav-item{% if request.resolver_match.namespace == 'administration' %} active{% endif %}" aria-label="Administração" title="Administração" href="{% url 'administration:overview' %}">{% include "components/icon.html" with name="settings" %}<span>Administração</span></a></nav>{% endif %}
   <div class="sidebar-footer">
     <div class="sidebar-note">
       {% if request.user.is_authenticated %}<span class="badge badge-success">Conta conectada</span><p>Seu planejamento, organizado em um só lugar.</p>{% else %}<span class="badge">Explore no seu ritmo</span><p>Use rascunhos locais ou entre para salvar seu planejamento na conta.</p><a class="btn btn-primary w-full" href="{% url 'accounts:login' %}">Entrar na minha conta</a>{% endif %}
     </div>
     <p class="small muted mt-5">Um passo de cada vez.</p>
   </div>
+  <button class="sidebar-mode btn btn-ghost" type="button" @click="toggleSidebar" :aria-expanded="!collapsed || mobileOpen" :aria-label="collapsed ? 'Expandir navegação' : 'Recolher navegação'" title="Alternar navegação">{% include 'components/icon.html' with name='menu' %}<span>Recolher navegação</span></button>
 </aside>

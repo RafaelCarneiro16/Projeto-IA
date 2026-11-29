@@ -1,12 +1,19 @@
 from django.http import JsonResponse
 from django.shortcuts import render
 from django.views.decorators.http import require_safe
+from django.views.decorators.cache import never_cache
 
 
+@never_cache
 @require_safe
 def index(request):
-    """Public entry point, without querying academic account data."""
-    return render(request, "core/index.html")
+    context = {}
+    if request.user.is_authenticated:
+        from apps.accounts.profile_data import profile_progress, daily_summary
+        context['setup'] = profile_progress(request.user)
+        if context['setup']['complete']:
+            context['daily'] = daily_summary(request.user)
+    return render(request, "core/index.html", context)
 
 
 @require_safe

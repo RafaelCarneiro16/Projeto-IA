@@ -1,25 +1,75 @@
 {% extends "layouts/base.html" %}
+{% load static appearance %}
 {% block title %}Assistente IA — ELEVA{% endblock %}
+{% block body_class %}assistant-page{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% versioned_static 'css/assistant.css' %}">{% endblock %}
 {% block content %}
-  {% include "components/page_heading.html" with eyebrow="Seu espaço de aprendizagem" title="Estudar com mais direção." description="Um assistente para conectar seus objetivos, sua rotina e a maneira como você aprende." %}
-  <div id="assistant-app" class="chat-layout" data-authenticated="{{ request.user.is_authenticated|yesno:'yes,no' }}" data-user="{{ request.user.pk|default:'' }}" data-root="{% url 'assistant:index' %}" data-profile="{% url 'planner:routine' %}">
-    <section class="card chat-card" aria-label="Conversa com assistente">
-      <div class="card-header"><span class="badge">Assistente ELEVA</span><span class="badge badge-muted">{% if provider == 'openai' and external_enabled %}IA externa configurada{% elif provider == 'openai' %}IA paga desativada{% elif provider == 'mock' %}Simulação explícita{% else %}Planejamento local{% endif %}</span></div>
-      <div id="chat-messages" class="agent-messages" aria-label="Histórico de mensagens" aria-live="polite"><div class="chat-welcome"><h2>Seu estudo, com mais clareza.</h2><p>Planeje com sua disponibilidade, consulte materiais e confirme cada ação na agenda.</p><p class="small muted">{% if provider == 'local' %}A conversação generativa está desativada. Planejamento e análise local de PDFs estão disponíveis.{% endif %}</p></div></div>
-      <details id="planning-details" class="agent-planning"><summary>Preparar ou editar planejamento</summary>
-        <div class="stack mt-3 form-fields"><label>Objetivo<input id="plan-objective" maxlength="500" placeholder="Preparar para a prova de cálculo"></label><label>Prazo<input id="plan-deadline" type="date"></label><label>Conteúdos, um por linha<textarea id="plan-topics" rows="4" placeholder="Limites&#10;Derivadas"></textarea></label>
-        <p class="small muted">Sua rotina cadastrada será consultada. Para informar horários nesta conversa, adicione janelas abaixo. Dias sem janelas não serão considerados disponíveis.</p>
+<div id="assistant-app" class="assistant-workspace" data-authenticated="{{ request.user.is_authenticated|yesno:'yes,no' }}" data-user="{{ request.user.pk|default:'' }}" data-root="{% url 'assistant:index' %}" data-profile="{% url 'accounts:profile' %}" data-entry="{{ entry }}">
+  <button id="history-backdrop" class="history-backdrop" type="button" aria-label="Fechar histórico" hidden></button>
+  <aside id="chat-history" class="chat-history" aria-label="Histórico de conversas">
+    <div class="history-heading"><span>Seu espaço</span><button id="close-history" type="button" class="btn btn-ghost btn-icon" aria-label="Fechar histórico">{% include "components/icon.html" with name="history" %}</button></div>
+    <button id="new-conversation" type="button" class="new-conversation">{% include "components/icon.html" with name="plus" %}<span>Nova conversa</span><kbd>Alt N</kbd></button>
+    <label class="history-search">{% include "components/icon.html" with name="search" %}<span class="sr-only">Buscar conversas</span><input id="conversation-search" type="search" placeholder="Buscar conversas" autocomplete="off"></label>
+    <h2 class="history-label">Conversas recentes</h2>
+    <nav id="conversation-list" class="conversation-list" aria-label="Suas conversas"><p class="history-empty">{% if request.user.is_authenticated %}Carregando histórico…{% else %}Entre na sua conta para salvar e retomar suas conversas.{% endif %}</p></nav>
+    <div class="history-bottom">{% include "components/icon.html" with name="lock" %}<p>Um espaço só seu.<br><span>Conversas e materiais privados.</span></p></div>
+  </aside>
+  <section class="chat-stage" aria-label="Conversa com o assistente">
+    <header class="chat-heading">
+      <div class="actions"><button id="toggle-history" class="btn btn-ghost btn-icon" type="button" aria-label="Abrir histórico de conversas" aria-controls="chat-history" aria-expanded="true">{% include "components/icon.html" with name="history" %}</button><div><h1>Assistente <span>ELEVA</span></h1><p id="conversation-title">Uma conversa, novas possibilidades.</p></div></div>
+      <span class="assistant-mode">{% if provider == 'openai' and external_enabled %}Seu parceiro de estudos{% elif provider == 'mock' %}Modo demonstração{% else %}Planejamento local{% endif %}</span>
+    </header>
+    <div class="chat-scroll-wrap">
+      <div id="chat-messages" class="agent-messages" role="log" aria-label="Mensagens da conversa" aria-live="polite" aria-relevant="additions" tabindex="0">
+        <div class="chat-welcome" id="chat-welcome">
+          <div class="welcome-symbol">{% include "components/brand_symbol.html" %}</div>
+          <span class="welcome-eyebrow">O próximo passo começa aqui</span>
+          <h2>Por onde vamos começar?</h2>
+          <p>Traga suas dúvidas, seus materiais ou um objetivo.<br>Vamos encontrar um caminho para seus estudos.</p>
+          <div class="welcome-suggestions">
+            <button type="button" data-prompt="Quero organizar meus estudos para uma prova. Por onde começo?">{% include "components/icon.html" with name="calendar" %}<span>Organizar meus estudos<small>Um plano que cabe na minha rotina</small></span></button>
+            <button type="button" data-attach>{% include "components/icon.html" with name="attachment" %}<span>Estudar com meus materiais<small>Adicionar uma lista ou apostila em PDF</small></span></button>
+            <button type="button" data-prompt="Quero revisar um conteúdo e praticar com exercícios. Você pode me ajudar?">{% include "components/icon.html" with name="book" %}<span>Revisar um conteúdo<small>Entender melhor e colocar em prática</small></span></button>
+          </div>
+        </div>
+      </div>
+      <button id="jump-to-latest" class="jump-to-latest" type="button" hidden>Ver mensagens recentes</button>
+    </div>
+    <div class="composer-dock">
+      <form id="assistant-form" class="chat-composer" method="post" enctype="multipart/form-data" action="{% url 'assistant:start_conversation' %}">{% csrf_token %}
+        <div id="selected-files" class="selected-files" aria-label="Documentos selecionados" aria-live="polite"></div>
+        <label for="chat-message" class="sr-only">Sua mensagem</label><textarea name="message" id="chat-message" rows="1" placeholder="Como posso ajudar nos seus estudos?" maxlength="8000" aria-describedby="chat-availability chat-file-limit"></textarea>
+        <span id="chat-file-limit" class="sr-only">Até <span id="files-limit">10</span> PDFs por mensagem.</span><input id="chat-files" name="files" type="file" accept="application/pdf,.pdf" multiple hidden>
+        <div class="composer-footer">
+          <div class="composer-actions"><button type="button" class="btn btn-ghost btn-icon" data-attach aria-label="Anexar documentos PDF" title="Anexar PDFs">{% include "components/icon.html" with name="attachment" %}</button>
+            <details id="assistant-tools" class="assistant-tools"><summary>{% include "components/icon.html" with name="tools" %}<span>Ferramentas</span></summary><div class="tools-popover"><span class="tools-label">Para o seu próximo passo</span><button type="button" data-open-planning>{% include "components/icon.html" with name="calendar" %}<span>Preparar planejamento<small>Definir objetivos e disponibilidade</small></span></button><a href="{% url 'calendar_app:index' %}?view=routine">{% include "components/icon.html" with name="clock" %}<span>Minha rotina<small>Consultar meus horários de estudo</small></span></a>{% if request.user.is_staff %}<a href="{% url 'assistant:dashboard' %}">{% include "components/icon.html" with name="settings" %}<span>Gestão da inteligência<small>Acessar o monitoramento existente</small></span></a>{% endif %}</div></details>
+          </div>
+          <div class="actions"><span class="composer-keyboard">Enter envia · Shift + Enter pula linha</span><button type="submit" class="composer-send" id="assistant-send" aria-label="Enviar mensagem" title="Enviar mensagem">{% include "components/brand_symbol.html" with loading=True %}<span class="send-icon">{% include "components/icon.html" with name="send" %}</span><span class="sr-only">Enviar</span></button></div>
+        </div>
+      </form>
+      <div class="composer-caption"><span id="chat-availability">{% if request.user.is_authenticated %}Seus materiais são privados. Você decide o que vai para a agenda.{% else %}<a href="{% url 'accounts:login' %}?next={% url 'assistant:index' %}">Entre na sua conta</a> para conversar e salvar seus materiais.{% endif %}</span></div>
+      <p id="assistant-status" class="assistant-status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+  <dialog id="delete-chat-dialog" class="modal delete-chat-dialog" aria-labelledby="delete-chat-title" aria-describedby="delete-chat-description">
+    <div class="modal-heading"><h2 id="delete-chat-title" class="section-title">Excluir conversa?</h2></div>
+    <p id="delete-chat-name" class="delete-chat-name"></p>
+    <p id="delete-chat-description" class="small muted">As mensagens e os arquivos anexados serão apagados. Atividades já adicionadas à agenda serão mantidas.</p>
+    <p id="delete-chat-error" class="small" role="alert"></p>
+    <div class="actions mt-5"><button id="cancel-delete-chat" type="button" class="btn btn-secondary">Cancelar</button><button id="confirm-delete-chat" type="button" class="btn btn-danger">Excluir conversa</button></div>
+  </dialog>
+  <dialog id="planning-panel" class="modal planning-panel" aria-labelledby="planning-title">
+    <div class="modal-heading"><div><p class="eyebrow">Seu próximo passo</p><h2 id="planning-title" class="section-title">Planejar meus estudos</h2></div><button type="button" id="close-planning" class="btn btn-ghost btn-icon" aria-label="Fechar planejamento">{% include "components/icon.html" with name="close" %}</button></div>
+    <p class="small muted">Prepare uma prévia e revise antes de adicionar as sessões à sua agenda.</p>
+    <details id="planning-details" class="agent-planning" open><summary>Objetivo, conteúdos e disponibilidade</summary>
+      <div class="stack mt-3 form-fields"><label>Objetivo<input id="plan-objective" maxlength="500" placeholder="Preparar para a prova de cálculo"></label><label>Prazo<input id="plan-deadline" type="date"></label><label>Conteúdos, um por linha<textarea id="plan-topics" rows="4" placeholder="Limites&#10;Derivadas"></textarea></label>
+        <p class="small muted">Sua rotina cadastrada será consultada. Você também pode adicionar horários para este planejamento. Dias sem janelas não serão considerados disponíveis.</p>
         <div id="plan-windows" class="stack"></div><button id="add-window" type="button" class="btn btn-secondary">Adicionar disponibilidade</button>
         <details id="topic-options"><summary>Ajustar dificuldade, conhecimento prévio e dependências</summary><p class="small muted">Escalas de 1 a 5; conhecimento prévio de 0 a 5. Valores iniciais são heurísticas provisórias.</p><div id="topic-settings" class="stack mt-3"></div><button id="refresh-topic-settings" class="btn btn-secondary" type="button">Atualizar conteúdos do formulário</button></details>
-        <div class="actions"><button id="generate-plan" type="button" class="btn btn-primary">Gerar prévia</button><button id="replan" type="button" class="btn btn-secondary">Replanejar sessões futuras</button></div></div>
-      </details>
-      <form id="assistant-form" class="chat-composer" method="post" enctype="multipart/form-data" action="{% url 'assistant:start_conversation' %}">{% csrf_token %}
-        <label for="chat-message" class="sr-only">Sua mensagem</label><textarea name="message" id="chat-message" placeholder="O que você gostaria de organizar?" maxlength="8000" aria-describedby="chat-availability"></textarea>
-        <label for="chat-files" class="small">Anexar PDFs (até <span id="files-limit">10</span> por mensagem)</label><input id="chat-files" name="files" type="file" accept="application/pdf,.pdf" multiple><p id="selected-files" class="small muted"></p>
-        <div class="composer-footer"><span class="small muted" id="chat-availability">{% if request.user.is_authenticated %}Histórico privado da sua conta{% else %}Entre para iniciar uma conversa{% endif %}</span><button type="submit" class="btn btn-primary" id="assistant-send">{% include "components/brand_symbol.html" with loading=True %}<span>Enviar</span></button></div><p id="assistant-status" class="small muted mt-3" role="status" aria-live="polite"></p>
-      </form>
-    </section>
-    <aside class="stack"><section class="card"><div class="card-header"><h2 class="section-title">Suas conversas</h2><button id="new-conversation" type="button" class="btn btn-secondary">Nova</button></div><div id="conversation-list" class="stack mt-3"><p class="small muted">{% if request.user.is_authenticated %}Carregando histórico…{% else %}Seu histórico aparece após entrar.{% endif %}</p></div></section><section class="card"><span class="badge badge-muted">Você no controle</span><p class="small muted mt-4">Os PDFs ficam privados nesta conversa. Conteúdos sem texto podem exigir OCR. Atividades só entram na agenda após sua confirmação.</p><a href="{% url 'planner:routine' %}" class="btn btn-secondary mt-3">Minha rotina</a>{% if request.user.is_staff %}<a class="btn btn-secondary mt-3" href="{% url 'assistant:dashboard' %}">Gestão da inteligência</a>{% endif %}</section></aside>
-  </div>
+        <div class="actions"><button id="generate-plan" type="button" class="btn btn-primary">Gerar prévia</button><button id="replan" type="button" class="btn btn-secondary">Replanejar sessões futuras</button></div>
+      </div>
+    </details>
+  </dialog>
+</div>
 {% endblock %}
-{% block scripts %}{% load static %}<script src="{% static 'js/assistant.js' %}" defer></script>{% endblock %}
+{% block scripts %}<script src="{% versioned_static 'js/assistant.js' %}" defer></script>{% endblock %}

@@ -3,6 +3,7 @@ from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
 from django.db import IntegrityError, transaction
 from django.shortcuts import redirect, render
+from django.urls import reverse
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods
 
@@ -20,6 +21,7 @@ from apps.assistant.scientific_base import validated_rules_for
 @require_http_methods(["GET", "POST"])
 def routine(request):
     """Hábitos de estudo mais disponibilidade semanal, salvos juntos. A propriedade vem apenas da sessão."""
+    if request.method=='GET':return redirect(reverse('calendar_app:index')+'?view=routine')
     # Contas criadas por admin/script podem ainda não ter perfil (mesma regra da página de configurações).
     profile = StudentProfile.objects.filter(user=request.user).first() or StudentProfile(user=request.user)
     bound = request.method == "POST"
@@ -52,10 +54,7 @@ def routine(request):
                 )
             else:
                 messages.success(request, "Rotina salva com sucesso.")
-            answered = StudyStyleAnswer.objects.filter(
-                user=request.user, question_key__in=QUESTION_KEYS
-            ).count() == len(QUESTION_KEYS)
-            return redirect("planner:routine" if answered else "planner:style")
+            return redirect(reverse('calendar_app:index')+'?view=routine')
     return render(request, "planner/routine.html", {"form": form, "formset": formset})
 
 

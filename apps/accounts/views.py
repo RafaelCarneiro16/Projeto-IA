@@ -40,7 +40,7 @@ def signup(request):
             form.add_error(None, "Não foi possível criar a conta com estes dados. Confira o usuário e o e-mail.")
         else:
             login(request, user)
-            return redirect("planner:routine")
+            return redirect("core:index")
     return render(request, "accounts/signup.html", {"form": form})
 
 

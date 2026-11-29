@@ -1,0 +1,16 @@
+{
+  "version":"reviews-v1",
+  "initial_days":3,
+  "low_comprehension_days":1,
+  "high_importance_days":2,
+  "high_subject_difficulty_days":2,
+  "max_interval_days":28,
+  "duration_minutes":25,
+  "search_horizon_days":14,
+  "max_pending":20,
+  "exercise_success_threshold":0.8,
+  "exercise_failure_threshold":0.5,
+  "minimum_exercise_observations":5,
+  "evidence_id":"ART-001-E1",
+  "limitation":"Prática distribuída e recuperação têm apoio geral na base revisada. Intervalos, limiares e duração são heurísticas configuráveis do produto, sem promessa individual."
+}

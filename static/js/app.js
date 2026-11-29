@@ -1,17 +1,19 @@
 document.addEventListener("alpine:init", () => {
   Alpine.data("appShell", () => ({
-    mobileOpen: false, collapsed: false, profileOpen: false, small: window.matchMedia("(max-width: 800px)").matches,
+    mobileOpen: false, collapsed: false, profileOpen: false, compact: document.body.matches('.assistant-page,.agenda-page'), small: innerWidth < 768, preference: null,
     init() {
-      try { this.collapsed = localStorage.getItem("studyagent:sidebar") === "collapsed"; } catch {}
-      window.addEventListener("resize", () => { this.small = window.matchMedia("(max-width: 800px)").matches; if (!this.small) this.mobileOpen = false; });
+      try { this.preference=localStorage.getItem('studyagent:sidebar'); } catch {}
+      this.collapsed=this.compact || innerWidth<1440 || this.preference==='collapsed';
+      document.body.classList.add('shell-ready');
+      window.addEventListener('resize',()=>{this.small=innerWidth<768;this.mobileOpen=false;this.collapsed=this.compact || innerWidth<1440 || this.preference==='collapsed';});
     },
     toggleSidebar() {
-      if (this.small) { this.mobileOpen = !this.mobileOpen; if (this.mobileOpen) this.$nextTick(() => document.querySelector("#sidebar a")?.focus()); }
-      else { this.collapsed = !this.collapsed; try { localStorage.setItem("studyagent:sidebar", this.collapsed ? "collapsed" : "expanded"); } catch {} }
+      if (innerWidth<1440) {this.mobileOpen=!this.mobileOpen;if(this.mobileOpen)this.$nextTick(()=>document.querySelector('#sidebar a')?.focus());}
+      else {this.collapsed=!this.collapsed;if(!this.compact){this.preference=this.collapsed?'collapsed':'expanded';try{localStorage.setItem('studyagent:sidebar',this.preference);}catch{}}}
     },
     closeMenus() { const open = this.mobileOpen; this.mobileOpen = false; this.profileOpen = false; if (open) this.$nextTick(() => document.querySelector("[data-sidebar-toggle]")?.focus()); },
     trapMenu(event) {
-      if (!this.small || !this.mobileOpen || event.key !== "Tab") return;
+      if (!this.mobileOpen || event.key !== "Tab") return;
       const nodes = [...document.querySelectorAll("#sidebar a, #sidebar button")].filter(node => node.getClientRects().length);
       const first = nodes[0], last = nodes[nodes.length - 1];
       if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }

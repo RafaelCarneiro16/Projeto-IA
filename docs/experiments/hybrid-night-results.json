@@ -1,0 +1,206 @@
+{
+  "as_of_brasilia": "2026-11-29T01:47:33.465904-03:00",
+  "preventive_context": {
+    "fixture": "Histórico explicitamente sintético, não observação longitudinal real.",
+    "observations": {
+      "start_observations": 3,
+      "known_early_observations": 3,
+      "late_known_count": 3
+    },
+    "status": "succeeded",
+    "response": {
+      "kind": "questions",
+      "text": "Seus registros mostram que, nas três observações disponíveis, você começou em média 1 dia antes do prazo; são poucos dados e não indicam a causa. Para a prova de Cálculo em 19/12, tente iniciar com antecedência: faça uma primeira sessão para mapear os conteúdos e suas dúvidas, distribua revisões e pratique questões, incluindo uma revisão final. Para montar um plano adequado, quais conteúdos serão cobrados?\n\nQuais conteúdos serão cobrados na prova de Cálculo?",
+      "facts": {
+        "deadline": "2026-12-19",
+        "_dialogue": {
+          "memory": "Disponibilidade declarada: terça e sábado, das 09h às 11h. Há uma prova de Cálculo cadastrada para 19/12/2026. Registros observados: 3 observações de início, com antecedência média de 1 dia; amostra pequena, sem evidência suficiente para inferir causa. Conhecimentos prévios e conteúdos da prova desconhecidos.",
+          "intents": [
+            "guidance",
+            "planning"
+          ],
+          "version": 1,
+          "questions": [
+            "Quais conteúdos serão cobrados na prova de Cálculo?"
+          ],
+          "provenance": {
+            "deadline": {
+              "kind": "declared",
+              "message_source": "conversation"
+            },
+            "objective": {
+              "kind": "declared",
+              "message_source": "conversation"
+            },
+            "planning_mode": {
+              "kind": "declared",
+              "message_source": "conversation"
+            }
+          },
+          "updated_at": "2026-11-29T04:46:28.200550+00:00"
+        },
+        "objective": "Preparar-se para a próxima prova de Cálculo",
+        "deadline_at": "2026-12-19T04:46:25.208195+00:00",
+        "availability": [
+          {
+            "end": "11:00:00",
+            "start": "09:00:00",
+            "weekday": 1
+          },
+          {
+            "end": "11:00:00",
+            "start": "09:00:00",
+            "weekday": 5
+          }
+        ],
+        "planning_mode": "exam",
+        "deadline_source": {
+          "title": "Próxima prova de cálculo",
+          "event_id": 181
+        },
+        "preferred_shift": "no_preference",
+        "_semantic_dialogue": true,
+        "_planning_requested": true
+      },
+      "documents": [],
+      "profile_notice": {
+        "steps": [
+          {
+            "url": "/contas/perfil/behavior/",
+            "title": "Perfil comportamental",
+            "estimate": "7–9 min"
+          },
+          {
+            "url": "/contas/perfil/learning/",
+            "title": "Perfil de aprendizagem",
+            "estimate": "4–5 min"
+          },
+          {
+            "url": "/contas/perfil/academic/",
+            "title": "Contexto acadêmico",
+            "estimate": "2 min"
+          }
+        ],
+        "title": "Posso personalizar melhor suas recomendações conhecendo um pouco mais sobre você.",
+        "estimate_basis": "Estimativas configuradas do produto; ainda sem medição de tempo de preenchimento."
+      }
+    },
+    "calls": [
+      {
+        "input_tokens": 3279,
+        "output_tokens": 271,
+        "cost_usd": "0.00046340",
+        "duration_ms": 2724
+      }
+    ]
+  },
+  "financial": {
+    "authorization_cap_usd": "0.50",
+    "committed_usd": "0.03740350",
+    "remaining_authorized_usd": "0.46259650",
+    "calls": 93,
+    "known_cost_usd": "0.03740350",
+    "reserved_unknown_usd": "0",
+    "unknown_usage_count": 0,
+    "input_tokens": 225615,
+    "output_tokens": 29684,
+    "models": [
+      "gpt-6-luna"
+    ],
+    "price_versions": [
+      "2026-11-26-standard-usd-v2"
+    ],
+    "limitation": "Custo estimado pelo ledger e versões de preço cadastradas; sem nova compra ou alteração de limites."
+  },
+  "stage1_historical_evidence": "hybrid-stage1-results.json",
+  "live_browser": {
+    "result": {
+      "exit_code": 0,
+      "stdout": "Real LLM browser flow OK: HTTP acknowledgement â†’ durable queue â†’ worker â†’ semantic interpretation â†’ local plan â†’ natural-language confirmation â†’ backend calendar write.\nBrowser flow OK: authenticated chat â†’ preview â†’ explicit confirmation â†’ calendar. Desktop/mobile screenshots saved.\n",
+      "stderr": "",
+      "events": 6,
+      "calls": [
+        {
+          "component": "understanding",
+          "status": "succeeded",
+          "input_tokens": 2842,
+          "output_tokens": 247,
+          "duration_ms": 2690,
+          "cost_usd": "0.00040770"
+        },
+        {
+          "component": "understanding",
+          "status": "succeeded",
+          "input_tokens": 3243,
+          "output_tokens": 105,
+          "duration_ms": 2021,
+          "cost_usd": "0.00037680"
+        }
+      ],
+      "user_disabled_after_test": true
+    },
+    "timings": {
+      "plan_ready_ms": 4009,
+      "total_flow_ms": 8518,
+      "requests": [
+        {
+          "acknowledgement_ms": 229,
+          "status": 202
+        },
+        {
+          "acknowledgement_ms": 108,
+          "status": 202
+        }
+      ],
+      "first_token_ms": null
+    },
+    "limitation": "Uma execução final, sem streaming/tempo até primeiro token; latência não é garantia."
+  },
+  "calendar_edits": {
+    "turns": 5,
+    "response_kinds": [
+      "calendar_proposal",
+      "message",
+      "calendar_proposal",
+      "message",
+      "questions"
+    ],
+    "verified_database": {
+      "work_weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "class_weekdays": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "single_tuesday_exception": true
+    },
+    "safety": "Pedido final sem novo horário pediu esclarecimento e preservou os registros."
+  },
+  "known_contents_repetitions": {
+    "n": 6,
+    "successes": 5,
+    "invalid_response": 1,
+    "observation": "Cinco respostas preservaram os dois conteúdos e perguntaram somente pela disponibilidade ausente; uma resposta inválida foi interrompida, sem ação e sem retentativa automática.",
+    "limitation": "Amostra exploratória pequena; não demonstra confiabilidade estatística."
+  },
+  "synthetic_active_accounts": 0,
+  "codex_resets_used_or_observed": 0,
+  "negative_results": [
+    "Confirmação textual inicial dependia da cópia de UUID pela LLM: corrigida por vínculo da interface com proposta/versão, validado no backend.",
+    "Um ensaio real voltou a perguntar conteúdos já fornecidos: instruções semânticas movidas para o campo de instruções do provedor; caso real aprovado após a correção.",
+    "Uma de seis repetições adicionais retornou formato inválido; causa remota não reproduzida nas três execuções diagnósticas. Sem gravação na agenda ou retentativa automática.",
+    "Primeira ampliação dos testes semestrais detectou consulta a propriedade como campo SQL e assert fora de seu teste; ambos corrigidos antes da validação final."
+  ],
+  "scientific_limits": [
+    "Sem avaliação humana cega ou teste longitudinal com estudantes.",
+    "Percepções, acertos informados, conclusão e domínio não são equivalentes.",
+    "Nenhum modelo preditivo treinado; futuras features exigem snapshots temporais e consentimento."
+  ]
+}

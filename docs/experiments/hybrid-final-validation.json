@@ -1,0 +1,68 @@
+{
+  "as_of_brasilia": "2026-11-29T01:53:59.623349-03:00",
+  "complete_suite_including_chrome": {
+    "tests": 341,
+    "seconds": 296.533,
+    "skipped": 2,
+    "result": "OK",
+    "log": ".cache/final-complete-validation.log"
+  },
+  "last_followup_checks": {
+    "tests": 70,
+    "seconds": 10.119,
+    "skipped": 0,
+    "result": "OK",
+    "log": ".cache/final-last-followup.log"
+  },
+  "browser_flows": [
+    "chat: planejamento e confirmação",
+    "chat: propostas de agenda e versões",
+    "agenda: páginas e execução",
+    "perfil: respostas e rotina",
+    "aprendizagem: aula, revisão, início, tentativa e evolução"
+  ],
+  "layout": {
+    "themes": [
+      "new-horizon",
+      "light",
+      "dark"
+    ],
+    "widths": [
+      1440,
+      1024,
+      768,
+      390,
+      320
+    ],
+    "page_zoom_emulated_percent": [
+      75,
+      90,
+      100,
+      110,
+      125,
+      150
+    ],
+    "limitation": "Zoom por viewport/DPR, não operação manual da barra nativa."
+  },
+  "javascript": {
+    "tests": 15,
+    "result": "OK",
+    "log": ".cache/final-js.log"
+  },
+  "build": {
+    "result": "OK",
+    "log": ".cache/final-build.log"
+  },
+  "django": {
+    "check": "OK",
+    "migrations_pending": false,
+    "model_changes_without_migration": false
+  },
+  "git_diff_whitespace_check": "OK (CRLF aceito como término de linha)",
+  "optional_skips": [
+    "Benchmark explícito de 700 páginas",
+    "Fluxo independente de temas globais; os três temas foram cobertos nos fluxos da entrega."
+  ],
+  "live_local_health": "HTTP 200, status ok",
+  "paid_evidence": "hybrid-night-results.json"
+}

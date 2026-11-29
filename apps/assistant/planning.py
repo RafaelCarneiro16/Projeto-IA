@@ -7,7 +7,7 @@ from django.core.exceptions import ValidationError
 from django.utils import timezone
 
 from apps.accounts.models import StudentProfile
-from apps.academics.models import Subject
+from apps.academics.models import Subject, Semester
 from apps.calendar_app.models import Event
 from apps.planner.availability import Slot, merge_slots
 from apps.planner.models import AvailabilityWindow
@@ -22,6 +22,18 @@ def validate_facts(data):
     if not isinstance(data, dict):
         raise ValidationError('Informe os dados do planejamento como um objeto.')
     result = {}
+    if 'planning_mode' in data:
+        if data['planning_mode'] not in ('exam','project','semester','ongoing'):
+            raise ValidationError('Modalidade de planejamento inválida.')
+        result['planning_mode'] = data['planning_mode']
+    if 'semester_id' in data:
+        if type(data['semester_id']) is not int or data['semester_id'] < 1:
+            raise ValidationError('Selecione o semestre que deseja acompanhar.')
+        result['semester_id'] = data['semester_id']
+    if 'effort_minutes' in data:
+        if type(data['effort_minutes']) is not int or not 15 <= data['effort_minutes'] <= 100000:
+            raise ValidationError('Informe o esforço em minutos, entre 15 e 100000.')
+        result['effort_minutes'] = data['effort_minutes']
     if 'objective' in data:
         if not isinstance(data['objective'], str) or len(data['objective']) > 500:
             raise ValidationError('Objetivo inválido (máximo 500 caracteres).')
@@ -45,6 +57,10 @@ def validate_facts(data):
             if not isinstance(item, dict) or not isinstance(item.get('name'), str) or not 1 <= len(item['name'].strip()) <= 140:
                 raise ValidationError('Cada conteúdo precisa de um nome de até 140 caracteres.')
             topic = {'name': item['name'].strip()}
+            if 'content_type' in item:
+                if item['content_type'] not in ('conceptual', 'procedural', 'project', 'research', 'presentation', 'programming', 'unknown'):
+                    raise ValidationError('Tipo de conteúdo inválido.')
+                topic['content_type'] = item['content_type']
             for key, low, high, default in [('difficulty', 1, 5, 3), ('relevance', 1, 5, 3), ('prior', 0, 5, 0), ('exercises', 0, 100, 0), ('concepts', 1, 100, 3)]:
                 value = item.get(key, default)
                 if type(value) is not int or not low <= value <= high:
@@ -135,13 +151,24 @@ def enrich_from_materials(conversation, topics):
 def profile_facts(user, conversation):
     profile = StudentProfile.objects.filter(user=user).first()
     facts = dict(conversation.context)
+    if facts.get('planning_mode') == 'semester':
+        terms = Semester.objects.filter(user=user,end_date__gte=timezone.localdate())
+        if facts.get('semester_id'): terms=terms.filter(pk=facts['semester_id'])
+        terms=list(terms[:2])
+        if len(terms)==1:
+            term=terms[0]
+            facts.setdefault('objective','Acompanhar o semestre '+term.name)
+            facts.setdefault('deadline',term.end_date.isoformat())
+            facts['semester_source']={'id':term.pk,'end_date':term.end_date.isoformat()}
+            if not facts.get('topics'):
+                facts['topics']=validate_facts({'topics':[{'name':s.name,'difficulty':s.difficulty} for s in Subject.objects.filter(user=user,semester=term)[:50]]})['topics']
     if facts.get('deadline') and date.fromisoformat(facts['deadline'])<timezone.localdate():
         facts.pop('deadline',None); facts.pop('deadline_at',None)
     if not facts.get('objective') and profile and profile.study_goal:
         facts['objective'] = profile.study_goal
     if 'availability' not in facts:
         facts['availability'] = [{'weekday': w.weekday, 'start': w.start_time.isoformat(), 'end': w.end_time.isoformat()} for w in AvailabilityWindow.objects.filter(user=user)]
-    if not facts.get('topics'):
+    if not facts.get('topics') and not facts.get('_semantic_dialogue'):
         facts['topics'] = [{'name': s.name, 'difficulty': s.difficulty, 'relevance': 3, 'prior': 0, 'concepts': 3, 'exercises': 0, 'prerequisites': [],'provided_fields':['difficulty']} for s in Subject.objects.filter(user=user)[:50]]
     if profile:
         facts['preferred_shift']=profile.peak_shift
@@ -383,13 +410,16 @@ def estimate(topic):
 
 
 def completed_progress(proposal):
-    progress = {'study': {}, 'review': {}, 'last_study': {}, 'last_review': {}, 'missed_sessions': []}
+    progress = {'study': {}, 'review': {}, 'last_study': {}, 'last_review': {}, 'missed_sessions': [], 'weekly':{}}
+    events_by_id = {e.pk:e for e in proposal.events.all()}
     done = {(e.start.isoformat(), e.end.isoformat()) for e in proposal.events.filter(status='done')}
     done_times = {(datetime.fromisoformat(a), datetime.fromisoformat(b)) for a,b in done}
     missed = {(e.start.isoformat(), e.end.isoformat()) for e in proposal.events.filter(status='missed')}
     missed_times = {(datetime.fromisoformat(a), datetime.fromisoformat(b)) for a,b in missed}
     for session in proposal.data.get('sessions', []):
-        interval = (datetime.fromisoformat(session['start']), datetime.fromisoformat(session['end']))
+        event = events_by_id.get(session.get('event_id'))
+        interval = (event.start,event.end) if event else (datetime.fromisoformat(session['start']), datetime.fromisoformat(session['end']))
+        activity_day = timezone.localdate(event.start).isoformat() if event else session['start'][:10]
         name, kind = session['topic'], session['kind']
         if interval in missed_times and kind in ('study', 'review'):
             progress['missed_sessions'].append({
@@ -398,12 +428,20 @@ def completed_progress(proposal):
         if interval not in done_times or kind not in ('study', 'review'):
             continue
         progress[kind][name] = progress[kind].get(name,0)+session['minutes']
+        if session.get('week_start'):
+            week = progress['weekly'].setdefault(session['week_start'], {'study':{},'review':{}})
+            week[kind][name] = week[kind].get(name,0)+session['minutes']
         if kind == 'study':
-            progress['last_study'][name] = max(progress['last_study'].get(name,''),session['start'][:10])
+            progress['last_study'][name] = max(progress['last_study'].get(name,''),activity_day)
         else:
-            progress['last_review'][name] = max(progress['last_review'].get(name,''),session['start'][:10])
+            progress['last_review'][name] = max(progress['last_review'].get(name,''),activity_day)
     # Preserve earlier completed progress when replanning a replacement again.
     previous = proposal.data.get('progress', {})
+    for key, previous_week in previous.get('weekly',{}).items():
+        week = progress['weekly'].setdefault(key,{'study':{},'review':{}})
+        for kind in ('study','review'):
+            for name,value in previous_week.get(kind,{}).items():
+                week[kind][name] = week[kind].get(name,0)+value
     for kind in ('study','review'):
         for name,value in previous.get(kind,{}).items():
             progress[kind][name] = progress[kind].get(name,0)+value
@@ -429,6 +467,11 @@ def build_schedule(facts, busy, *, session_minutes=25, daily_limit=180, now=None
                    prefer_earlier=False, spread_reviews=False, prioritize_assessments=False,
                    prioritize_missed=False, break_duration=None):
     now = now or timezone.now()
+    if facts.get('planning_mode') == 'semester':
+        from .semester_planning import build_semester
+        return build_semester(facts,busy,session_minutes=session_minutes,daily_limit=daily_limit,now=now,params=params,progress=progress,
+            prefer_earlier=prefer_earlier,spread_reviews=spread_reviews,prioritize_assessments=prioritize_assessments,
+            prioritize_missed=prioritize_missed,break_duration=break_duration)
     params = params or DEFAULTS
     pause_duration = params['break_minutes'] if break_duration is None else break_duration
     start_day = max(date.fromisoformat(facts.get('start_date', timezone.localdate(now).isoformat())), timezone.localdate(now))
@@ -444,6 +487,20 @@ def build_schedule(facts, busy, *, session_minutes=25, daily_limit=180, now=None
     estimate_total = sum(remaining.values())
     review = {t['name']: max(0,int(math.ceil(estimate(t)*params['review_fraction']/5)*5)-progress.get('review',{}).get(t['name'],0)) for t in topics}
     estimated_remaining = sum(remaining.values())+sum(review.values())
+    if facts.get('effort_minutes') and not progress:
+        # User-declared total effort, including review. Allocate in five-minute units
+        # by existing topic weights; these weights are product heuristics.
+        units = int(math.ceil(facts['effort_minutes']/5))
+        weights = [estimate(t) for t in topics]
+        total_weight = sum(weights)
+        allocations = [int(units*w/total_weight) for w in weights]
+        for i in range(units-sum(allocations)):
+            allocations[i % len(allocations)] += 1
+        for topic, allocated in zip(topics, allocations):
+            review_units = int(allocated*params['review_fraction']/(1+params['review_fraction']))
+            remaining[topic['name']] = (allocated-review_units)*5
+            review[topic['name']] = review_units*5
+        estimated_remaining = sum(remaining.values())+sum(review.values())
     base_priority = (
         (lambda topic: _topic_priority(topic, deadline)) if prioritize_assessments else
         (lambda topic: -(topic.get('difficulty', 3) * params['difficulty_weight'] + topic.get('relevance', 3) * params['relevance_weight']))

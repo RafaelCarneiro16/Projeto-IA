@@ -21,6 +21,7 @@ class AgentPolicy(models.Model):
     id = models.PositiveSmallIntegerField(primary_key=True, default=1, editable=False)
     input_tokens = models.PositiveIntegerField(default=6000, validators=[MinValueValidator(100), MaxValueValidator(32000)])
     output_tokens = models.PositiveIntegerField(default=1000, validators=[MinValueValidator(100), MaxValueValidator(8000)])
+    interpretation_output_tokens = models.PositiveIntegerField(default=4000, validators=[MinValueValidator(100), MaxValueValidator(8000)], help_text='Saída estruturada de conceitos e questões. Mantém cotas e orçamento financeiro globais.')
     interaction_tokens = models.PositiveIntegerField(default=14000, validators=[MinValueValidator(200), MaxValueValidator(80000)])
     daily_tokens = models.PositiveIntegerField(default=30000)
     monthly_tokens = models.PositiveIntegerField(default=200000)
@@ -37,6 +38,7 @@ class AgentPolicy(models.Model):
     context_chars = models.PositiveIntegerField(default=12000, validators=[MinValueValidator(1000), MaxValueValidator(80000)])
     allowed_models = models.JSONField(default=list, blank=True)
     selected_model = models.CharField(max_length=100,blank=True,help_text='Vazio usa AGENT_MODEL. Deve estar na lista permitida e ter preços cadastrados.')
+    external_calls_allowed = models.BooleanField(default=True, help_text='Autorização administrativa; a trava do ambiente também precisa estar habilitada.')
     updated_at = models.DateTimeField(auto_now=True)
 
     def clean(self):
@@ -90,11 +92,26 @@ class Conversation(models.Model):
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
     title = models.CharField(max_length=120, default='Nova conversa')
     context = models.JSONField(default=dict, blank=True)
+    deleted_at = models.DateTimeField(null=True, blank=True, db_index=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
         ordering = ['-updated_at']
+
+
+class CalendarProposal(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    conversation = models.ForeignKey(Conversation, on_delete=models.CASCADE, related_name='calendar_proposals')
+    version = models.PositiveIntegerField(default=1)
+    status = models.CharField(max_length=15, default='pending')
+    operations = models.JSONField(default=list)
+    targets = models.JSONField(default=dict)
+    created_at = models.DateTimeField(auto_now_add=True)
+    finished_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['conversation', 'version'], name='agent_calendar_version')]
 
 
 class Document(models.Model):
@@ -126,6 +143,19 @@ class DocumentChunk(models.Model):
     embedding_version = models.CharField(max_length=80,blank=True)
 
 
+class MaterialInterpretation(models.Model):
+    document = models.OneToOneField(Document, on_delete=models.CASCADE, related_name='interpretation')
+    fingerprint = models.CharField(max_length=64)
+    engine_version = models.CharField(max_length=50)
+    model = models.CharField(max_length=100)
+    data = models.JSONField(default=dict)
+    coverage = models.JSONField(default=dict)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        permissions = [('manage_eleva_users', 'Gerenciar contas e cotas na ELEVA')]
+
+
 class Message(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     conversation = models.ForeignKey(Conversation, on_delete=models.CASCADE, related_name='messages')
@@ -145,6 +175,7 @@ class Interaction(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     message = models.OneToOneField(Message, on_delete=models.CASCADE, related_name='interaction')
     status = models.CharField(max_length=20, default='queued')
+    heartbeat_at = models.DateTimeField(null=True, blank=True)
     intent = models.CharField(max_length=30, blank=True)
     scope = models.CharField(max_length=20, blank=True)
     reason = models.CharField(max_length=200, blank=True)
@@ -184,9 +215,31 @@ class LLMCall(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
 
+class LearningDemand(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    conversation = models.ForeignKey(Conversation, null=True, blank=True, on_delete=models.SET_NULL)
+    source_event = models.OneToOneField('calendar_app.Event',null=True,blank=True,on_delete=models.SET_NULL,related_name='learning_demand')
+    key = models.CharField(max_length=64)
+    objective = models.CharField(max_length=500)
+    registered_at = models.DateTimeField()
+    known_on = models.DateField(null=True, blank=True)
+    initial_deadline = models.DateField()
+    deadline = models.DateField()
+    initial_urgency = models.CharField(max_length=30, blank=True)
+    estimated_minutes = models.PositiveIntegerField(null=True, blank=True)
+    available_minutes = models.PositiveIntegerField(null=True, blank=True)
+    status = models.CharField(max_length=15, default='proposed', choices=[('proposed','Proposta'),('active','Em andamento'),('completed','Concluída'),('cancelled','Cancelada')])
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['user','key'],name='agent_unique_learning_demand')]
+
+
 class PlanProposal(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     conversation = models.ForeignKey(Conversation, on_delete=models.CASCADE, related_name='proposals')
+    demand = models.ForeignKey(LearningDemand, null=True, blank=True, on_delete=models.SET_NULL, related_name='proposals')
     status = models.CharField(max_length=15, default='pending')
     objective = models.CharField(max_length=500)
     data = models.JSONField(default=dict)
@@ -281,6 +334,14 @@ class ScientificEvidence(models.Model):
                 raise ValidationError('Para aprovar, use um trecho real extraído da página informada. Registre sua interpretação no campo separado.')
 
     def save(self,*args,**kwargs):
+        from django.db import transaction
+        with transaction.atomic():
+            if self.approved and self.article_id:
+                # Do not validate against a source cached before a concurrent edit.
+                self.article = ScientificArticle.objects.select_for_update().get(pk=self.article_id)
+            return self._save_reviewed(*args, **kwargs)
+
+    def _save_reviewed(self, *args, **kwargs):
         if self.approved:
             self.review_status='approved'
             self.full_clean()
@@ -332,6 +393,12 @@ class RuleRevision(models.Model):
 
     class Meta:
         constraints=[models.UniqueConstraint(fields=['rule','version'],name='agent_rule_revision_unique')]
+
+
+class InteractionEvidence(models.Model):
+    interaction = models.OneToOneField(Interaction, on_delete=models.CASCADE, related_name='evidence')
+    stages = models.JSONField(default=list)
+    updated_at = models.DateTimeField(auto_now=True)
 
 
 class AgentAudit(models.Model):

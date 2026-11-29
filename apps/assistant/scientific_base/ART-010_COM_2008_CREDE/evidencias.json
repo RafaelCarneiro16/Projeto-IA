@@ -26,7 +26,16 @@
       "limitacoes": "Correlação; avalia previsão, não efeito de intervenção.",
       "origem_da_informacao": "trecho_do_artigo",
       "referencia_pagina": 425,
-      "status_validacao": "validada"
+      "status_validacao": "validada",
+      "rastreabilidade": {
+        "paginas_pdf": [
+          2
+        ],
+        "trecho_fonte": "Study habit, skill, and attitude inventories and constructs were found to rival standardized tests and previous grades as predictors of academic performance, yielding substantial incremental validity in predicting academic performance. This meta-analysis (N = 72,431, k = 344) examines the construct validity and predictive validity of 10 study skill constructs for college students. We found that study skill inventories and constructs are largely independent of both high school grades and scores on standardized admissions tests but moderately related to various personality constructs; these results are inconsistent with previous theories. Study motivation and study skills exhibit the strongest relationships with both grade point average and grades",
+        "sha256_trecho": "7de6b9d5deefa15e1b4e1d5fe4389eba6f15cccd7b7aaee1fa1c1ca4e80b8534",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
     },
     {
       "id_evidencia": "ART-010-E2",
@@ -36,7 +45,16 @@
       "limitacoes": "Relações preditivas/correlacionais; não demonstram que treinamento nessas habilidades cause melhora nas notas.",
       "origem_da_informacao": "trecho_do_artigo",
       "referencia_pagina": 425,
-      "status_validacao": "validada"
+      "status_validacao": "validada",
+      "rastreabilidade": {
+        "paginas_pdf": [
+          2
+        ],
+        "trecho_fonte": "Study motivation and study skills exhibit the strongest relationships with both grade point average and grades in individual classes. Academic specific anxiety was found to be an important negative predictor of performance. In addition, significant variation in the validity of specific inventories is shown. Scores on traditional study habit and attitude inventories are the most predictive of performance, whereas scores on inventories based on the popular depth-of-processing perspective are shown to be least predictive of the examined criteria. Overall, study habit and skill measures improve prediction of academic performance more than any other noncognitive individual difference variable examined to date and should be regarded as",
+        "sha256_trecho": "c602858034eae37e1bdfc339950eed2283cadafdd60513550fad93df46e1f734",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
     },
     {
       "id_evidencia": "ART-010-E3",
@@ -46,7 +64,16 @@
       "limitacoes": "Associação agregada entre construtos; não demonstra causalidade nem permite inferir a personalidade de um estudante individual.",
       "origem_da_informacao": "trecho_do_artigo",
       "referencia_pagina": 425,
-      "status_validacao": "validada"
+      "status_validacao": "validada",
+      "rastreabilidade": {
+        "paginas_pdf": [
+          2
+        ],
+        "trecho_fonte": "moderately related to various personality constructs; these results are inconsistent with previous theories. Study motivation and study skills exhibit the strongest relationships with both grade point average and grades in individual classes. Academic specific anxiety was found to be an important negative predictor of performance. In addition, significant variation in the validity of specific inventories is shown. Scores on traditional study habit and attitude inventories are the most predictive of performance, whereas scores on inventories based on the popular depth-of-processing perspective are shown to be least predictive of the examined criteria. Overall, study habit and skill measures improve prediction of academic performance more than any",
+        "sha256_trecho": "b53255534273266def4b8e4d07949a4cf73a48fe4a342bf4458e99c5a0c25f5c",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
     },
     {
       "id_evidencia": "ART-010-E4",
@@ -56,7 +83,118 @@
       "limitacoes": "Afirmação introdutória baseada em estudos anteriores citados; as fontes primárias não foram conferidas nesta revisão.",
       "origem_da_informacao": "trecho_do_artigo",
       "referencia_pagina": 429,
-      "status_validacao": "validada"
+      "status_validacao": "validada",
+      "rastreabilidade": {
+        "paginas_pdf": [
+          27
+        ],
+        "trecho_fonte": "Across all three analyses, the validity coefficients were low but positive. The size of the relationships ranged from a low of ρ = .01 for individual grades to ρ = .15 for the overall GPA criterion (N = 19,042, k = 51) to a high of ρ = .21 for the freshman GPA criterion (N = 4,152, k = 11). Results for Construct Categories The meta-analyses for the relationship between the 10 SHSA constructs and the four academic performance criteria are presented in Tables 10, 11, and 12, respectively. Analyses were not possible for all criterion–predictor combinations given the lack of available data. Validity coefficients",
+        "sha256_trecho": "60916f476bc1ef39a279c4eda08d0ceda48c1050e2da396c083167456240162e",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-010-E5",
+      "descricao": "A relação meta-analítica entre tempo de estudo e desempenho foi pequena e variou conforme o resultado: notas de disciplinas, GPA geral ou GPA do primeiro ano.",
+      "tipo_de_relacao": "associacao",
+      "populacao_ou_contexto": "Amostras universitárias reunidas na meta-análise de hábitos e habilidades.",
+      "limitacoes": "Não implica que estudar seja dispensável; diferenças de contexto e conhecimento prévio afetam comparações entre pessoas.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 27,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "tempo_de_estudo",
+        "notas_academicas"
+      ],
+      "desfecho": "Dependência da medida de desempenho utilizada.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          27
+        ],
+        "trecho_fonte": "The size of the relationships ranged from a low of ρ = .01 for individual grades to ρ = .15 for the overall GPA criterion (N = 19,042, k = 51) to a high of ρ = .21 for the freshman GPA criterion (N = 4,152, k = 11). Results for Construct Categories The meta-analyses for the relationship between the 10 SHSA constructs and the four academic performance criteria are presented in Tables 10, 11, and 12, respectively. Analyses were not possible for all criterion–predictor combinations given the lack of available data. Validity coefficients were highest for the aggregate measure category, ranging from a low of ρ = .22 for performance in individual classes (N = 1,655, k = 13) to a high of ρ = .41 for general GPA (N = 18,517, k = 107). Relatively large validity coefficients were also observed for the study skills, study habits, study attitudes, and study motivation construct categories. Validity coefficients for these four constructs with general GPA were ρ = .33 for study skills (N = 24,547, k = 87), ρ =",
+        "sha256_trecho": "9479e1a4e455eedde82aed70db77ecdcc6c06f6abeccaa5b3c9daab7421c87f9",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-010-E6",
+      "descricao": "As abordagens profunda, superficial e estratégica apresentaram coeficientes baixos com intervalos de credibilidade incluindo zero nas análises descritas.",
+      "tipo_de_relacao": "associacao",
+      "populacao_ou_contexto": "Inventários de abordagens de estudo e resultados acadêmicos agregados.",
+      "limitacoes": "Limita inferências sobre os inventários examinados; não prova que compreender profundamente um conteúdo seja inútil.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 27,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "questionario",
+        "validade_de_medicao"
+      ],
+      "desfecho": "Limites preditivos de classificações de abordagem de estudo.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          27
+        ],
+        "trecho_fonte": "The validity coefficients for the deep, surface, and strategic approaches were uniformly low with all credibility intervals including zero. Relationships With Traditional Predictors of Academic Performance Tables 13, 14, and 15 present meta-analytic estimates of the relationship that SHSA constructs and the SSHA exhibit with both high school GPA (HSGPA) and scores on college admissions tests such as the SAT and ACT. A lack of sufficient data meant that",
+        "sha256_trecho": "597ddda777a1c213b81d0de5c8de5a899e6df9fa0b93276ab4b17cb3cda81e93",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-010-E7",
+      "descricao": "Os dados disponíveis não permitiram examinar adequadamente a validade discriminante entre os dez construtos de hábitos, habilidades e atitudes.",
+      "tipo_de_relacao": "ausencia_de_evidencia",
+      "populacao_ou_contexto": "Inventários e construtos reunidos na meta-análise.",
+      "limitacoes": "As dimensões podem se sobrepor; não interpretar escores da ELEVA como traços independentes já validados.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 35,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "questionario",
+        "sobreposicao_de_dimensoes"
+      ],
+      "desfecho": "Incerteza sobre distinção entre construtos.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          35
+        ],
+        "trecho_fonte": "due to a lack of available evidence, we have not been able to complete an examination of the relationship among inventories or constructs that would shed light on the discriminant validity of these 10 constructs. Most researchers in this field rely on individual inventories that do not capture the full range of constructs discussed in this article, making it impossible to construct a meta-analytic construct intercorrelation matrix. For example, despite their widespread use in empirical investigations, we are aware of only one study (Cole, 1988) that has examined the relationship between the SSHA and LASSI. Until more such studies have been completed, the important issue of construct redundancy cannot be addressed. The lack of available validity evidence furthermore did not allow us to estimate the strength of the relationships of SHSA constructs and inventories with other important college outcomes, such as persistence in college. We believe that the SHSA literature would benefit from greater attention to this relationship and to the relationship between SHSAs and various nonacademic college outcomes such as adjustment, health behaviors, and stress. Our results also show",
+        "sha256_trecho": "b9ca1db393a2ecdeeed0be110f357f53cd15a8046236a768e00ece0e9f4f37c5",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
     }
-  ]
+  ],
+  "fonte_documental": {
+    "arquivo_zip": "ARTIGOS.zip",
+    "entrada_zip": "ARTIGOS/010.pdf",
+    "sha256_zip": "6dd8efbfa0abb2447dea3823a0a359b6f148683cebb707a18427ab7189c4bde8",
+    "sha256_pdf": "eec2fb42168e204a20373764eb5ad03df18c200e7723e2e4154286a716a2aedb",
+    "total_paginas_pdf": 75,
+    "paginas_sem_texto": [],
+    "data_extracao": "2026-11-29",
+    "versao_rastreabilidade": "1.0",
+    "paginacao": "rastreabilidade.paginas_pdf usa índice físico iniciado em 1; referencia_pagina legada pode usar paginação editorial ou de manuscrito.",
+    "cobertura": "Texto extraído de todas as páginas; curadoria de achados nas seções selecionadas. Não declara extração exaustiva de todos os resultados ou conferência de referências e suplementos não enviados."
+  }
 }

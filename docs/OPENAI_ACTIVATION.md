@@ -153,7 +153,20 @@ permissão de alterar política pode selecionar **Reabilitar provedor após corr
 chave/créditos no fornecedor** no admin da política. Isso não remove o limite
 financeiro nem a trava de ativação do ambiente.
 
-## Procedimento para uma nova verificação autorizada
+## Autorização noturna de 28–29/11/2026
+
+O responsável autorizou novos ensaios reais e as duas etapas, com teto **cumulativo
+de US$ 0,50** até 05h00 de 29/11 (Brasília). Essa autorização substituiu a restrição
+histórica abaixo somente durante a execução indicada; não é autorização permanente
+para novos experimentos. Chamadas já habilitadas no ambiente foram preservadas,
+sem compra de créditos ou aumento de limites. As contas sintéticas ficam sob o
+controle acumulado da política, além dos controles financeiros existentes.
+
+Às 01h47: US$ 0,03740350 registrados, sem uso desconhecido. Ensaios encerrados.
+Consulte [entrega consolidada](HYBRID_FINAL_REPORT.md) e
+[ledger resumido](experiments/hybrid-night-results.json).
+
+## Procedimento histórico para uma nova verificação autorizada
 
 A autorização da chamada inicial já foi utilizada. Somente após uma nova
 autorização explícita do responsável:

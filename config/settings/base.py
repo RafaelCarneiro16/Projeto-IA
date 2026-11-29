@@ -118,10 +118,12 @@ LOGGING = {
 # External AI is opt-in. Local planning/documents work without an API key.
 AGENT_PROVIDER = env.str("AGENT_PROVIDER", default="local")
 AGENT_EXTERNAL_CALLS_ENABLED = env.bool("AGENT_EXTERNAL_CALLS_ENABLED", default=False)
+AGENT_HYBRID_DIALOGUE_ENABLED = env.bool('AGENT_HYBRID_DIALOGUE_ENABLED', default=True)
 OPENAI_API_KEY = env.str("OPENAI_API_KEY", default="")
 AGENT_MODEL = env.str("AGENT_MODEL", default="gpt-6-luna")
 AGENT_API_TIMEOUT = env.int("AGENT_API_TIMEOUT", default=30)
 AGENT_PDF_TIMEOUT = env.int("AGENT_PDF_TIMEOUT", default=180)
+AGENT_WORKER_POLL_SECONDS = env.float('AGENT_WORKER_POLL_SECONDS', default=0.5)
 AGENT_SEMANTIC_ENABLED = env.bool('AGENT_SEMANTIC_ENABLED', default=True)
 AGENT_SEMANTIC_PATH = env.str('AGENT_SEMANTIC_PATH', default=str(BASE_DIR / '.cache' / 'semantic' / 'minilm-v1'))
 AGENT_OCR_ENABLED = env.bool('AGENT_OCR_ENABLED', default=True)

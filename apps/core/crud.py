@@ -31,6 +31,9 @@ def edit_record(request, *, model, form_class, title, return_name, pk=None, init
     if request.method == "POST" and form.is_valid():
         try:
             with transaction.atomic():
+                if model._meta.model_name == 'event':
+                    from apps.accounts.models import User
+                    User.objects.select_for_update().get(pk=request.user.pk)
                 form.save()
         except (IntegrityError, ValidationError):
             form.add_error(None, "Não foi possível salvar. Confira as relações e tente novamente.")
@@ -47,8 +50,15 @@ def edit_record(request, *, model, form_class, title, return_name, pk=None, init
 @require_http_methods(["GET", "POST"])
 def delete_record(request, *, model, return_name, pk, warning=None):
     obj = get_object_or_404(model.objects.filter(user=request.user), pk=pk)
+    if model._meta.model_name == 'event' and obj.routine_series_id:
+        warning = 'Exclui apenas esta ocorrência. Os demais compromissos da série permanecem na agenda. Para remover a série inteira, use Minha rotina no perfil.'
     if request.method == "POST":
         with transaction.atomic():
+            if model._meta.model_name == 'event' and obj.routine_series_id:
+                from apps.accounts.models import User
+                from apps.calendar_app.models import RoutineException
+                User.objects.select_for_update().get(pk=request.user.pk)
+                RoutineException.objects.get_or_create(series=obj.routine_series, date=obj.routine_date)
             obj.delete()
         messages.success(request, "Registro excluído.")
         return redirect(return_name)

@@ -6,6 +6,10 @@ from apps.core.models import OwnedModel
 
 
 class StudyPlan(OwnedModel):
+    demand=models.ForeignKey('assistant.LearningDemand',null=True,blank=True,on_delete=models.SET_NULL,related_name='plans')
+    education=models.ForeignKey('academics.EducationEnrollment',on_delete=models.SET_NULL,null=True,blank=True,verbose_name='formação')
+    source_proposal=models.OneToOneField('assistant.PlanProposal',on_delete=models.SET_NULL,null=True,blank=True,related_name='study_plan')
+    owned_relations=('education','demand')
     class Status(models.TextChoices):
         ACTIVE = "active", "Em andamento"
         PAUSED = "paused", "Pausado"
@@ -49,8 +53,32 @@ class StudyPlan(OwnedModel):
     def __str__(self):
         return self.name
 
+    def save(self,*args,**kwargs):
+        from django.db import transaction
+        from apps.assistant.demands import record_plan_demand
+        from apps.assistant.models import LearningDemand
+        with transaction.atomic():
+            if not self.demand_id and self.source_proposal_id and self.source_proposal.demand_id:
+                self.demand=self.source_proposal.demand
+            result=super().save(*args,**kwargs)
+            if not self.demand_id:
+                self.demand=record_plan_demand(self)
+                super().save(update_fields=['demand','updated_at'])
+            if not StudyPlan.objects.filter(demand_id=self.demand_id,created_at__gt=self.created_at).exclude(pk=self.pk).exists():
+                updates={'deadline':self.deadline}
+                if self.status in ('active','completed'):updates['status']=self.status
+                LearningDemand.objects.filter(pk=self.demand_id,user_id=self.user_id).update(**updates)
+            return result
+
+
+class DailyGoal(OwnedModel):
+    task = models.OneToOneField('StudyTask',on_delete=models.CASCADE,related_name='daily_goal')
+    date = models.DateField('dia da meta')
+    owned_relations=('task',)
+
 
 class StudyTask(OwnedModel):
+    execution_state=models.CharField(max_length=10,default='planned',choices=[('planned','Planejada'),('done','Concluída'),('partial','Parcial'),('deferred','Adiada'),('missed','Não cumprida')])
     plan = models.ForeignKey(StudyPlan, on_delete=models.CASCADE, related_name="tasks", verbose_name="plano")
     title = models.CharField("atividade", max_length=180)
     due_date = models.DateField("prazo da atividade", null=True, blank=True)
@@ -66,6 +94,29 @@ class StudyTask(OwnedModel):
         if self.due_date and self.plan_id:
             if not self.plan.start_date <= self.due_date <= self.plan.deadline:
                 raise ValidationError({"due_date": "O prazo deve estar dentro das datas do plano."})
+            if self.pk:
+                from apps.calendar_app.models import Event
+                from datetime import timedelta
+                event=Event.objects.filter(study_task=self).first()
+                if event and timezone.localdate(event.end-timedelta(microseconds=1))>self.due_date:
+                    raise ValidationError({'due_date':'A sessão agendada ultrapassa este prazo. Ajuste o horário na agenda primeiro.'})
 
     def __str__(self):
         return self.title
+
+    def save(self,*args,**kwargs):
+        result=super().save(*args,**kwargs)
+        if self.due_date:DailyGoal.objects.filter(task_id=self.pk,user_id=self.user_id).update(date=self.due_date)
+        return result
+
+    def save(self,*args,**kwargs):
+        from django.db import transaction
+        from apps.calendar_app.models import Event
+        if self.completed:self.execution_state='done'
+        elif self.execution_state=='done':self.execution_state='planned'
+        if kwargs.get('update_fields') and 'completed' in kwargs['update_fields']:
+            kwargs['update_fields']=set(kwargs['update_fields'])|{'execution_state'}
+        with transaction.atomic():
+            result=super().save(*args,**kwargs)
+            Event.objects.filter(study_task=self,user_id=self.user_id).update(status=self.execution_state,title=self.title,updated_at=timezone.now())
+            return result

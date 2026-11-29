@@ -26,7 +26,16 @@
       "limitacoes": "Definição conceitual; não é critério de classificação individual.",
       "origem_da_informacao": "resumo_do_artigo",
       "referencia_pagina": 66,
-      "status_validacao": "validada"
+      "status_validacao": "validada",
+      "rastreabilidade": {
+        "paginas_pdf": [
+          2
+        ],
+        "trecho_fonte": "voluntarily delay an intended course of action despite expecting to be worse off for the delay. History of Procrastination Readers interested in the history of procrastination might seek a book by Ringenbach (1971), cited by Knaus (1979), but this search is not recommended. Aitken’s (1982) investigation revealed that the work was never actually written. Her correspondence with Paul Ringenbach and the publisher revealed that it was actually an elaborate joke (i.e., a book on procrastination that was never completed). See also Kaplan (1998) for a similar well-conducted academic article/ prank on procrastination (i.e., note the reference to the Stilton and Edam authors who “researched” using",
+        "sha256_trecho": "8c8aa1892423e1a708317c7ee2991418163fc0d0623e749383fab6f8c9c5d7b0",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
     },
     {
       "id_evidencia": "ART-003-E2",
@@ -36,7 +45,16 @@
       "limitacoes": "São associações agregadas, não causas ou critérios para classificar indivíduos; os vínculos foram descritos como fracos.",
       "origem_da_informacao": "resumo_do_artigo",
       "referencia_pagina": 65,
-      "status_validacao": "validada"
+      "status_validacao": "validada",
+      "rastreabilidade": {
+        "paginas_pdf": [
+          1
+        ],
+        "trecho_fonte": "A meta-analysis of procrastination’s possible causes and effects, based on 691 correlations, reveals that neuroticism, rebelliousness, and sensation seeking show only a weak connection. Strong and consistent predictors of procrastination were task aversiveness, task delay, selfefficacy, and impulsiveness, as well as conscientiousness and its facets of self-control, distractibility, organization, and achievement motivation. These effects prove consistent with temporal motivation theory, an integrative hybrid of expectancy theory and hyperbolic discounting. Continued research into procrastination should not be delayed, especially because its prevalence appears to be growing. Keywords: procrastination, irrational delay, pathological decision making, meta-analysis Procrastination is extremely prevalent. Although virtually all of us have at least",
+        "sha256_trecho": "c3f0a47b000e16c7fb04aa3bae924d5e7ac22da6a68b78b8c09e521e29c71324",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
     },
     {
       "id_evidencia": "ART-003-E3",
@@ -46,7 +64,179 @@
       "limitacoes": "Associação meta-analítica, não causal; não testa a intervenção de dividir tarefas em etapas nem permite classificar indivíduos.",
       "origem_da_informacao": "resumo_do_artigo",
       "referencia_pagina": 65,
-      "status_validacao": "validada"
+      "status_validacao": "validada",
+      "rastreabilidade": {
+        "paginas_pdf": [
+          1
+        ],
+        "trecho_fonte": "Strong and consistent predictors of procrastination were task aversiveness, task delay, selfefficacy, and impulsiveness, as well as conscientiousness and its facets of self-control, distractibility, organization, and achievement motivation. These effects prove consistent with temporal motivation theory, an integrative hybrid of expectancy theory and hyperbolic discounting. Continued research into procrastination should not be delayed, especially because its prevalence appears to be growing. Keywords: procrastination, irrational delay, pathological decision making, meta-analysis Procrastination is extremely prevalent. Although virtually all of us have at least dallied with dallying, some have made it a way of life. Estimates indicate that 80%–95% of college students engage in procrastination (Ellis & Knaus,",
+        "sha256_trecho": "565e370ba3ef755a7247b3bf3383f88f295b766284035eefae1736a3bbe46e54",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-003-E4",
+      "descricao": "Aversividade da tarefa e procrastinação apresentaram associação: tarefas percebidas como desagradáveis, esforçadas ou geradoras de ansiedade foram mais adiadas.",
+      "tipo_de_relacao": "associacao",
+      "populacao_ou_contexto": "Estudos de tarefas pessoais, acadêmicas e profissionais revisados por Steel.",
+      "limitacoes": "Associação agregada não identifica o motivo do adiamento de uma pessoa nem testa uma intervenção personalizada.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 11,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "procrastinacao",
+        "aversividade"
+      ],
+      "desfecho": "Relação entre avaliação da tarefa e adiamento.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          11
+        ],
+        "trecho_fonte": "Consistently and strongly, the more people dislike a task, the more they consider it effortful or anxiety producing, the more they procrastinate ( r/H6126 /H11005 .40, K /H11005 8). Interestingly, two moderators of this effect have been reported. First, aversiveness effects intensify if the projects are short term (Lay, 1987, 1990). Second, this relationship between procrastination behavior and task aversiveness is moderated by conscientiousness, with low conscientiousness apparently increasing the effect of task pleasantness on procrastination (Lay & Brokenshire, 1997; see also Somers, 1992). The correlation between trait procrastination and finding tasks aversive in general is also strong and stable (r/H6126 /H11005 .40, K /H11005 10). This correlation indicates that one possible reason why some people procrastinate more is simply that they find more of life’s chores and duties aversive. 5 Finally, several researchers have considered what type of task adversiveness is best correlated with procrastination. Jobs characterized by lower autonomy, task significance, and feedback were likely to increase decisional procrastination (Lonergan & Maher, 2000), although they were less related to behavioral procrastination (Coote-Weymann, 1988; Galue ́, 1990). Instead, behavioral",
+        "sha256_trecho": "eaa62d2f873e7cb297582fb029ddd83b8f86aa7265c432290e042b77a4db10a9",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-003-E5",
+      "descricao": "Impulsividade apresentou associação positiva consistente com procrastinação na meta-análise.",
+      "tipo_de_relacao": "associacao",
+      "populacao_ou_contexto": "Amostras dos estudos correlacionais revisados.",
+      "limitacoes": "Não permite inferir impulsividade por ausência de registros ou definir uma classificação individual.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 14,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "procrastinacao",
+        "impulsividade"
+      ],
+      "desfecho": "Associação entre medidas de impulsividade e procrastinação.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          14
+        ],
+        "trecho_fonte": "Impulsiveness. Evidence has suggested that impulsiveness plays a solid role in procrastination. As reviewed, the average correlation between procrastination and impulsiveness is .41 ( K /H11005 22). Other research using related criteria has provided additional confirmation. Procrastinators tend not to have a future temporal orientation (Lasane & Jones, 2000; Specter & Ferrari, 2000) and tend to dislike structure or routine (Somers, 1992). Also, they tend not to be stimulus screeners (Lay, 1987). Nonscreeners are more sensitive to the pleasantness of tasks and are thus more likely to be impulsive. Qualitative analysis of procrastination has also indicated that typically the decision to procrastinate is impulsive and unplanned (Quarton, 1992). Finally, when asked how they prefer to structure their daily work, procrastinators typically choose to start with the more pleasurable tasks, while nonprocrastinators prefer to sequence those last (Ko ̈nig & Kleinmann, 2004). Sensation seeking. Evidence has suggested that perhaps some procrastination is motivated by sensation seeking, but not very much. As summarized, the average correlation with procrastination is .17 (K /H11005 11). Additional findings in Kachgal et al.’s (2001) and Solomon",
+        "sha256_trecho": "1b0476214009241b303422435828bbe84b31fcca537f162b28c7e51ba4b85458",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-003-E6",
+      "descricao": "Distraibilidade apresentou associação positiva com procrastinação, e distrações disponíveis apareceram entre as razões relatadas para adiar.",
+      "tipo_de_relacao": "associacao",
+      "populacao_ou_contexto": "Estudos revisados com medidas de distraibilidade e adiamento.",
+      "limitacoes": "Não comprova que bloquear distrações isoladamente resolva procrastinação nem que toda interrupção seja voluntária.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 14,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "procrastinacao",
+        "distracao"
+      ],
+      "desfecho": "Associação de distraibilidade com adiamento.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          14
+        ],
+        "trecho_fonte": "Distractibility. Results firmly support the importance of distractibility. Its average correlation is large at .45 ( K /H11005 13) as well as extremely consistent, as indicated by the credibility intervals. Haycock (1993) identified the availability of distractions as one of the top reasons contributing to procrastination. Organization. As expected, organization demonstrates a strongly negative relationship. Results consistently indicated that Table 5 Summary of Procrastination’s Correlational Findings: Conscientiousness and Intention–Action Gap Construct KN r /H6126 SDr r/H6126 95% Interval /H9267 SD/H9267 /H9267 95% Interval Confidence Credibility Confidence Credibility Conscientiousness Conscientiousness 20 4,012 /H11002.62 .05 /H11002.65, /H11002.60 /H11002.71, /H11002.53 /H11002.75 .06 /H11002.78, /H11002.72 /H11002.88, /H11002.62 Self-control 21 3,840 /H11002.58 .09 /H11002.62, /H11002.53 /H11002.76, /H11002.39 /H11002.73 .14 /H11002.79, /H11002.68 /H110021.0, /H11002.46 Distractibility 13 2,232 .45 .09 .39, .51 .28, .62 .59 .11 .51, .66 .37, .81 Organization 25 4,757 /H11002.36 .10 /H11002.41, /H11002.31 /H11002.57, /H11002.15 /H11002.45 .14 /H11002.51, /H11002.39 /H11002.73, /H11002.18 Achievement motivation 34 6,171 /H11002.35 .11 /H11002.40, /H11002.31 /H11002.57, /H11002.14 /H11002.43 .13 /H11002.48, /H11002.38 /H11002.69, /H11002.16 Need for achievement 17 3,416 /H11002.44 .11 /H11002.50, /H11002.38 /H11002.66, /H11002.22 /H11002.55 .13 /H11002.62, /H11002.47 /H11002.81,",
+        "sha256_trecho": "1631e2b5d3685c0e348b8619d637545c632d1c1f67e9256dbbf13e6e23d92733",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-003-E7",
+      "descricao": "Organização apresentou relação negativa com procrastinação nos resultados revisados.",
+      "tipo_de_relacao": "associacao",
+      "populacao_ou_contexto": "Amostras que utilizaram medidas de organização e procrastinação.",
+      "limitacoes": "Não prova efeito causal de uma agenda ou questionário da ELEVA; medidas específicas precisam ser respeitadas.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 14,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "procrastinacao",
+        "organizacao"
+      ],
+      "desfecho": "Associação de organização com adiamento.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          14
+        ],
+        "trecho_fonte": "Organization. As expected, organization demonstrates a strongly negative relationship. Results consistently indicated that Table 5 Summary of Procrastination’s Correlational Findings: Conscientiousness and Intention–Action Gap Construct KN r /H6126 SDr r/H6126 95% Interval /H9267 SD/H9267 /H9267 95% Interval Confidence Credibility Confidence Credibility Conscientiousness Conscientiousness 20 4,012 /H11002.62 .05 /H11002.65, /H11002.60 /H11002.71, /H11002.53 /H11002.75 .06 /H11002.78, /H11002.72 /H11002.88, /H11002.62 Self-control 21 3,840 /H11002.58 .09 /H11002.62, /H11002.53 /H11002.76, /H11002.39 /H11002.73 .14 /H11002.79, /H11002.68 /H110021.0, /H11002.46 Distractibility 13 2,232 .45 .09 .39, .51 .28, .62 .59 .11 .51, .66 .37, .81 Organization 25 4,757 /H11002.36 .10 /H11002.41, /H11002.31 /H11002.57, /H11002.15 /H11002.45 .14 /H11002.51, /H11002.39 /H11002.73, /H11002.18 Achievement motivation 34 6,171 /H11002.35 .11 /H11002.40, /H11002.31 /H11002.57, /H11002.14 /H11002.43 .13 /H11002.48, /H11002.38 /H11002.69, /H11002.16 Need for achievement 17 3,416 /H11002.44 .11 /H11002.50, /H11002.38 /H11002.66, /H11002.22 /H11002.55 .13 /H11002.62, /H11002.47 /H11002.81, /H11002.28 Intrinsic motivation 19 3,299 /H11002.26 .06 /H11002.31, /H11002.22 /H11002.39, /H11002.14 /H11002.32 .06 /H11002.37, /H11002.26 /H11002.44, /H11002.19 Intention–action gap Dilatory behavior 16 3,059 .52 .07 .48, .56 .38, .66 .64 .08 .59, .69 .48, .80 Intention 8 1,017 /H11002.03 .12 /H11002.13, .08 /H11002.27, .21 /H11002.03 .14",
+        "sha256_trecho": "29302a97b1799ec1cd8f6ff52f069d225d721fdf7c2913c550b3b045fb3232a9",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-003-E8",
+      "descricao": "A síntese descreve procrastinação como relacionada à aversividade, ao atraso de recompensas e à distância entre intenção e ação.",
+      "tipo_de_relacao": "contexto",
+      "populacao_ou_contexto": "Integração teórica e empírica apresentada na discussão da revisão.",
+      "limitacoes": "A teoria organiza hipóteses; não determina a causa individual nem autoriza escolher um melhor método sem avaliação.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 17,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "procrastinacao",
+        "inicio_de_atividade",
+        "motivacao"
+      ],
+      "desfecho": "Mecanismos candidatos para investigar dificuldades.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          17
+        ],
+        "trecho_fonte": "People tend to procrastinate when the task is aversive or when rewards rather than punishments are delayed. Similarly, procrastinators tend to act against their original intentions (i.e., an intention–action gap) and tend to be younger rather than older. Finally, variables such as agreeableness and neuroticism, which other theories indicate should be associated with procrastination, were not significantly related, thus demonstrating discriminant validity. These results were confirmed with a wide range of samples, measures, and methodologies. Consequently, TMT does appear to be a good model for integrating the general findings regarding selfregulation. Implications of TMT Because conscientiousness and procrastination are closely linked, TMT provides an excellent foothold toward furthering our knowledge of self-regulatory failure. As Judge and Ilies (2002) concluded, there is no theoretical framework explaining how personality traits are related to motivation and affect performance. Similarly, as Zeidner, Boekaerts, and Pintrich (2000) stated, “A major problem in exploring the self-regulation construct is mapping out the pattern of interrelationships between self-regulation and related individual constructs, and the underlying processes to which they relate” (p. 755). TMT indicates that there are four",
+        "sha256_trecho": "ad8555e343db300c6c26a825d13a6de8afa60c801e69c7544c6db3799625006a",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
     }
-  ]
+  ],
+  "fonte_documental": {
+    "arquivo_zip": "ARTIGOS.zip",
+    "entrada_zip": "ARTIGOS/003.pdf",
+    "sha256_zip": "6dd8efbfa0abb2447dea3823a0a359b6f148683cebb707a18427ab7189c4bde8",
+    "sha256_pdf": "f0c4c0aecfa0f85a11574f8cb388a11e3652f031626821950209acda4ec5eda6",
+    "total_paginas_pdf": 30,
+    "paginas_sem_texto": [],
+    "data_extracao": "2026-11-29",
+    "versao_rastreabilidade": "1.0",
+    "paginacao": "rastreabilidade.paginas_pdf usa índice físico iniciado em 1; referencia_pagina legada pode usar paginação editorial ou de manuscrito.",
+    "cobertura": "Texto extraído de todas as páginas; curadoria de achados nas seções selecionadas. Não declara extração exaustiva de todos os resultados ou conferência de referências e suplementos não enviados."
+  }
 }

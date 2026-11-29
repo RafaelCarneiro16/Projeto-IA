@@ -29,7 +29,16 @@
       "limitacoes": "A nota é do conjunto de estudos revisados; não garante o mesmo efeito em toda disciplina.",
       "origem_da_informacao": "resumo_do_artigo",
       "referencia_pagina": 5,
-      "status_validacao": "validada"
+      "status_validacao": "validada",
+      "rastreabilidade": {
+        "paginas_pdf": [
+          2
+        ],
+        "trecho_fonte": "Practice testing and distributed practice received high utility assessments because they benefit learners of different ages and abilities and have been shown to boost students’ performance across many criterion tasks and even in educational contexts. Elaborative interrogation, self-explanation, and interleaved practice received moderate utility assessments. The benefits of these techniques do generalize across some variables, yet despite their promise, they fell short of a high utility assessment because the evidence for their efficacy is limited. For instance, elaborative interrogation and selfexplanation have not been adequately evaluated in educational contexts, and the benefits of interleaving have just begun to be systematically explored, so the ultimate effectiveness",
+        "sha256_trecho": "519fb69afce0c18ada0d4354a549d4e72e57635bb66c8e78026eee648bc12614",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
     },
     {
       "id_evidencia": "ART-001-E2",
@@ -39,7 +48,16 @@
       "limitacoes": "Algumas dessas técnicas ajudam certos alunos em certas tarefas; a nota baixa se refere à generalidade dos benefícios.",
       "origem_da_informacao": "resumo_do_artigo",
       "referencia_pagina": 5,
-      "status_validacao": "validada"
+      "status_validacao": "validada",
+      "rastreabilidade": {
+        "paginas_pdf": [
+          2
+        ],
+        "trecho_fonte": "summarization, highlighting, the keyword mnemonic, imagery use for text learning, and rereading. These techniques were rated as low utility for numerous reasons. Summarization and imagery use for text learning have been shown to help some students on some criterion tasks, yet the conditions under which these techniques produce benefits are limited, and much research is still needed to fully explore their overall effectiveness. The keyword mnemonic is difficult to implement in some contexts, and it appears to benefit students for a limited number of materials and for short retention intervals. Most students report rereading and highlighting, yet these techniques do not consistently boost students’ performance,",
+        "sha256_trecho": "b0829aaa58ac115b6c9042b42f036a847d646a270aeafaa7cda63ababdfbcc5a",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
     },
     {
       "id_evidencia": "ART-001-E3",
@@ -49,7 +67,361 @@
       "limitacoes": "Ressalva geral dos autores; não define como identificar motivação ou capacidade nem valida a adaptação de técnicas ao perfil individual.",
       "origem_da_informacao": "resumo_do_artigo",
       "referencia_pagina": 47,
-      "status_validacao": "validada"
+      "status_validacao": "validada",
+      "rastreabilidade": {
+        "paginas_pdf": [
+          44
+        ],
+        "trecho_fonte": "The learning techniques described in this monograph will not be a panacea for improving achievement for all students, and perhaps obviously, they will benefit only students who are motivated and capable of using them. Nevertheless, when used properly, we suspect that they will produce meaningful gains in perfor - mance in the classroom, on achievement tests, and on many tasks encountered across the life span. It is obvious that many students are not using effective learning techniques but could use the more effective techniques without much effort, so teachers should be encouraged to more consistently (and explicitly) train students to use learning techniques as they",
+        "sha256_trecho": "0fb0a9b8d2ca87c76ec2a61b2368e5270e8238598e8c9319321f75d90189054f",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-001-E4",
+      "descricao": "A interrogação elaborativa recebeu utilidade moderada; há resultados em diversos tópicos factuais, com dúvidas de generalização para textos longos ou complexos.",
+      "tipo_de_relacao": "efeito_experimental",
+      "populacao_ou_contexto": "Estudos revisados de aprendizagem de fatos, de estudantes do ensino básico a adultos.",
+      "limitacoes": "Síntese narrativa de estudos heterogêneos; não demonstra que a técnica seja superior para cada aluno ou qualquer material.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 8,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "interrogacao_elaborativa",
+        "compreensao"
+      ],
+      "desfecho": "Aprendizagem e generalização por tipo de material.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          8
+        ],
+        "trecho_fonte": "1.5 Elaborative interrogation: Overall assessment. We rate elaborative interrogation as having moderate utility. Elaborative-interrogation effects have been shown across a relatively broad range of factual topics, although some concerns remain about the applicability of elaborative interrogation to material that is lengthier or more complex than fact lists. Concerning learner characteristics, effects of elaborative interrogation have been consistently documented for learners at least as young as upper elementary age, but some evidence suggests that the benefits of elaborative interrogation may be limited for learners with low levels of domain knowledge. Concerning criterion tasks, elaborative-interrogation effects have been firmly established on measures of associative memory administered after short delays, but firm conclusions about the extent to which elaborative interrogation benefits comprehension or the extent to which elaborative-interrogation effects persist across longer delays await further research. Further research demonstrating the efficacy of elaborative interrogation in representative educational contexts would also be useful. In sum, the need for further research to establish the generalizability of elaborative-interrogation effects is primarily why this technique did not receive a high-utility rating. 2 Self-explanation 2.1 General description of",
+        "sha256_trecho": "0622a4ca7008c30d5ed9b7c45267f92da6238b2edb387e5ea52a5a2185b6a330",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-001-E5",
+      "descricao": "A revisão aponta que os benefícios da interrogação elaborativa podem ser limitados quando o aprendiz tem pouco conhecimento do domínio.",
+      "tipo_de_relacao": "contexto",
+      "populacao_ou_contexto": "Aprendizes com diferentes níveis de conhecimento prévio nos estudos revisados.",
+      "limitacoes": "Ressalva de generalização da revisão; não define ponto de corte nem valida uma escala de domínio da ELEVA.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 8,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "conhecimento_previo",
+        "interrogacao_elaborativa"
+      ],
+      "desfecho": "Limites de aplicação conforme conhecimento do domínio.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          8
+        ],
+        "trecho_fonte": "Concerning learner characteristics, effects of elaborative interrogation have been consistently documented for learners at least as young as upper elementary age, but some evidence suggests that the benefits of elaborative interrogation may be limited for learners with low levels of domain knowledge. Concerning criterion tasks, elaborative-interrogation effects have been firmly established on measures of associative memory administered after short delays, but firm conclusions about the extent to which elaborative interrogation benefits comprehension or the extent to which elaborative-interrogation effects persist across longer delays await further research. Further research demonstrating the efficacy of elaborative interrogation in representative educational contexts would also be useful. In sum, the need for further research to establish the generalizability of elaborative-interrogation effects is primarily why this technique did not receive a high-utility rating. 2 Self-explanation 2.1 General description of self-explanation and why it should work. In the seminal study on self-explanation, Berry (1983) explored its effects on logical reasoning using the Wason card-selection task. In this task, a student might see four cards labeled “A,” “4,” “D,” and “3\" and be asked to indicate which cards",
+        "sha256_trecho": "47d3812fe25dffcd0e3d16d07d3f7bdd1a1e9df7945cd3df7a5865a9b4e23fc1",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-001-E6",
+      "descricao": "A autoexplicação recebeu utilidade moderada, com benefícios observados em memória, compreensão e transferência em diferentes tarefas e faixas etárias.",
+      "tipo_de_relacao": "efeito_experimental",
+      "populacao_ou_contexto": "Estudos de diferentes domínios e idades reunidos na revisão.",
+      "limitacoes": "Durabilidade em intervalos educacionalmente relevantes e eficácia em contextos representativos ainda exigiam pesquisa.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 11,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "autoexplicacao",
+        "compreensao",
+        "transferencia"
+      ],
+      "desfecho": "Memória, compreensão e transferência.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          11
+        ],
+        "trecho_fonte": "2.5 Self-explanation: Overall assessment. We rate selfexplanation as having moderate utility. A major strength of this technique is that its effects have been shown across different content materials within task domains as well as across several different task domains. Self-explanation effects have also been shown across an impressive age range, although further work is needed to explore the extent to which these effects depend on learners’ knowledge or ability level. Self-explanation effects have also been shown across an impressive range of learning outcomes, including various measures of memory, comprehension, and transfer. In contrast, further research is needed to establish the durability of these effects across educationally relevant delays and to establish the efficacy of selfexplanation in representative educational contexts. Although most research has shown effects of self-explanation with minimal training, some results have suggested that effects may be enhanced if students are taught how to effectively implement the self-explanation strategy. One final concern has to do with the nontrivial time demands associated with self-explanation, at least at the dosages examined in most of the research that has shown effects of",
+        "sha256_trecho": "6af48cecc8847279e3145cc278e13503bf994aef78883fb1f8ac94989410daa1",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-001-E7",
+      "descricao": "Nos poucos estudos que igualaram o tempo de atividade, os resultados da autoexplicação foram mistos; o tempo adicional necessário é uma limitação para recomendações de eficiência.",
+      "tipo_de_relacao": "contexto",
+      "populacao_ou_contexto": "Comparações revisadas entre autoexplicação e outras atividades com tempo controlado.",
+      "limitacoes": "Não estabelece minutos adicionais universais nem permite concluir que autoexplicação nunca compense o esforço.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 11,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "autoexplicacao",
+        "estimativa_de_esforco"
+      ],
+      "desfecho": "Eficiência relativa quando o tempo é controlado.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          11
+        ],
+        "trecho_fonte": "Within the small number of studies in which time on task was equated, results were somewhat mixed. Three studies equating time on task reported significant effects of selfexplanation (de Bruin et al., 2007; de Koning, Tabbers, Rikers, & Paas, 2011; O’Reilly, Symons, & MacLatchy-Gaudet, 1998). In contrast, Matthews and Rittle-Johnson (2009) had one group of third through fifth graders practice solving math problems with self-explanation and a control group solve twice as many practice problems without self-explanation; the two groups performed similarly on a final test. Clearly, further research is needed to establish the bang for the buck provided by self-explanation before strong prescriptive conclusions can be made. 2.5 Self-explanation: Overall assessment. We rate selfexplanation as having moderate utility. A major strength of this technique is that its effects have been shown across different content materials within task domains as well as across several different task domains. Self-explanation effects have also been shown across an impressive age range, although further work is needed to explore the extent to which these effects depend on learners’ knowledge or ability level. Self-explanation effects",
+        "sha256_trecho": "d87ccb3065334e7f33ba74a982dd2f3df3cf2efb75e0cc770bc0cacfc2a8c88e",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-001-E8",
+      "descricao": "Resumir pode ajudar aprendizes já habilidosos, mas muitos estudantes precisam de treinamento extenso; a revisão identificou resultados mistos conforme a tarefa.",
+      "tipo_de_relacao": "contexto",
+      "populacao_ou_contexto": "Estudantes com diferentes níveis de habilidade de sumarização.",
+      "limitacoes": "Não caracteriza todo resumo como inútil; distingue aprender a resumir de usar resumos para aprender outro conteúdo.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 15,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "resumos",
+        "habilidade_previa"
+      ],
+      "desfecho": "Benefício condicionado à habilidade de resumir e à tarefa.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          15
+        ],
+        "trecho_fonte": "3.5 Summarization: Overall assessment. On the basis of the available evidence, we rate summarization as low utility. It can be an effective learning strategy for learners who are already skilled at summarizing; however, many learners (including children, high school students, and even some undergraduates) will require extensive training, which makes this strategy less feasible. Our enthusiasm is further dampened by mixed findings regarding which tasks summarization actually helps. Although summarization has been examined with a wide range of text materials, many researchers have pointed to factors of these texts that seem likely to moderate the effects of summarization (e.g., length), and future research should be aimed at investigating such factors. Finally, although many studies have examined summarization training in the classroom, what are lacking are classroom studies examining the effectiveness of summarization as a technique that boosts students’ learning, comprehension, and retention of course content. 4 Highlighting and underlining Any educator who has examined students’ course materials is familiar with the sight of a marked-up, multicolored textbook. More systematic evaluations of actual textbooks and other student materials have supported the",
+        "sha256_trecho": "9df6227b2e6081eefefb188744681de3e01f3f7411231736625f61330ecfb94c",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-001-E9",
+      "descricao": "Na revisão, grifar em geral pouco aumentou o desempenho, podendo ajudar em condições específicas e prejudicar tarefas de nível superior que exigem inferência.",
+      "tipo_de_relacao": "efeito_experimental",
+      "populacao_ou_contexto": "Participantes de estudos de leitura com marcação de texto.",
+      "limitacoes": "Resultados dependem da seleção de trechos e da tarefa; não justificam proibir grifos como apoio a outra estratégia.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 18,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "grifos",
+        "inferencia"
+      ],
+      "desfecho": "Desempenho em leitura e tarefas inferenciais.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          18
+        ],
+        "trecho_fonte": "4.5 Highlighting and underlining: Overall assessment. On the basis of the available evidence, we rate highlighting and underlining as having low utility. In most situations that have been examined and with most participants, highlighting does little to boost performance. It may help when students have the knowledge needed to highlight more effectively, or when texts are difficult, but it may actually hurt performance on higherlevel tasks that require inference making. Future research should be aimed at teaching students how to highlight effectively, given that students are likely to continue to use this popular technique despite its relative ineffectiveness. 5 The keyword mnemonic Develop a mental image of students hunched over textbooks, struggling with a science unit on the solar system, trying to learn the planets’ names and their order in distance from the sun. Or imagine students in a class on language arts, reading a classic novel, trying to understand the motives of the main characters and how they may act later in the story. By visualizing these students in your “mind’s eye,” you are using one of the oldest",
+        "sha256_trecho": "91fd1e7e4f6e998c9e9576b1b1e6d66d97407924781e3fa522ecb8c408068982",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-001-E10",
+      "descricao": "O mnemônico de palavra-chave mostrou promessa para materiais compatíveis, mas a revisão apontou custos de treinamento e geração de palavras e dúvidas sobre a durabilidade.",
+      "tipo_de_relacao": "contexto",
+      "populacao_ou_contexto": "Estudos de mnemônicos, incluindo vocabulário de língua estrangeira.",
+      "limitacoes": "Não generalizar para qualquer conteúdo; custos e retenção dependem da tarefa e de quem produz as palavras-chave.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 21,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "mnemonicos",
+        "retencao",
+        "estimativa_de_esforco"
+      ],
+      "desfecho": "Aplicabilidade, custo de treinamento e retenção.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          21
+        ],
+        "trecho_fonte": "5.5 The keyword mnemonic: Overall assessment. On the basis of the literature reviewed above, we rate the keyword mnemonic as low utility. We cannot recommend that the keyword mnemonic be widely adopted. It does show promise for keyword-friendly materials, but it is not highly efficient (in terms of time needed for training and keyword generation), and it may not produce durable learning. Moreover, it is not clear that students will consistently benefit from the keyword mnemonic when they have to generate keywords; additional research is needed to more fully explore the effectiveness of keyword generation (at all age levels) and whether doing so is an efficient use of students’ time, as compared to other strategies. In one head-to-head comparison, cued recall of foreignlanguage vocabulary was either no different after using the keyword mnemonic (with experimenter-provided keywords) than after practice testing, or was lower on delayed criterion tests 1 week later (Fritz, Morris, Acton, et al., 2007). Given that practice testing is easier to use and more broadly applicable (as reviewed below in the Practice Testing section), it seems superior to",
+        "sha256_trecho": "af62fb59232d8ccce486b9067ffc46a5f514732f5497e82a633ae72b23df61ba",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-001-E11",
+      "descricao": "Os benefícios de imagens mentais para textos foram descritos como predominantemente restritos a materiais favoráveis à imaginação e a testes de memória.",
+      "tipo_de_relacao": "contexto",
+      "populacao_ou_contexto": "Estudos revisados sobre imagens mentais na aprendizagem de textos.",
+      "limitacoes": "Não fundamenta classificar uma pessoa como visual nem selecionar um método por esse rótulo.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 23,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "imagens_mentais",
+        "tipo_de_conteudo"
+      ],
+      "desfecho": "Limites da generalização para compreensão e retenção.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          23
+        ],
+        "trecho_fonte": "6.5 Imagery use for learning text: Overall assessment. Imagery can improve students’ learning of text materials, and the promising work by Leutner et al. (2009) speaks to the potential utility of imagery use for text learning. Imagery production is also more broadly applicable than the keyword mnemonic. Nevertheless, the benefits of imagery are largely constrained to imagery-friendly materials and to tests of memory, and further demonstrations of the effectiveness of the technique (across different criterion tests and educationally relevant retention intervals) are needed. Accordingly, we rated the use of imagery for learning text as low utility. 7 Rereading Rereading is one of the techniques that students most frequently report using during self-regulated study (Carrier, 2003; Hartwig & Dunlosky, 2012; Karpicke, Butler, & Roediger, 2009; Kornell & Bjork, 2007; Wissman, Rawson, & Pyc, 2012). For example, Carrier (2003) surveyed college students in an upper-division psychology course, and 65% reported using rereading as a technique when preparing for course exams. More recent surveys have reported similar results. Kornell and Bjork (2007) and Hartwig and Dunlosky (2012) asked students if they typically read",
+        "sha256_trecho": "cf1bcdb31e27f51957cb73b99adc136cca91de435f5c1d0c716fb500a4b1e77a",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-001-E12",
+      "descricao": "A revisão relata benefícios de releitura em medidas de recordação, inclusive após atrasos modestos quando espaçada, mas benefícios para compreensão menos claros.",
+      "tipo_de_relacao": "contexto",
+      "populacao_ou_contexto": "Estudos revisados sobre releitura de textos.",
+      "limitacoes": "Utilidade baixa é uma avaliação comparativa; não significa ausência total de benefício ou que releitura de correção de erros deva ser eliminada.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 26,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "releitura",
+        "compreensao",
+        "recordacao"
+      ],
+      "desfecho": "Distinção entre memória e compreensão.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          26
+        ],
+        "trecho_fonte": "Concerning criterion tasks, the effects of rereading do appear to be durable across at least modest delays when rereading is spaced. However, most effects have been shown with recall-based memory measures, whereas the benefit for comprehension is less clear. Finally, although rereading is relatively economical with respect to time demands and training requirements when compared with some other learning techniques, rereading is also typically much less effective. The relative disadvantage of rereading to other techniques is the largest strike against rereading and is the factor that weighed most heavily in our decision to assign it a rating of low utility. 8 Practice testing Testing is likely viewed by many students as an undesirable necessity of education, and we suspect that most students would prefer to take as few tests as possible. This view of testing is understandable, given that most students’ experience with testing involves high-stakes summative assessments that are administered to evaluate learning. This view of testing is also unfortunate, because it overshadows the fact that testing also improves learning. Since the seminal study by Abbott (1909), more than",
+        "sha256_trecho": "8ebcc29db054d94934d9cf8f3b793761ab242bbb56c2b68715758b2358a0c64d",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-001-E13",
+      "descricao": "Os benefícios da prática com testes foram observados em diferentes formatos, materiais, idades, medidas de resultado e intervalos de retenção; diferenças por conhecimento prévio ainda eram uma lacuna.",
+      "tipo_de_relacao": "efeito_experimental",
+      "populacao_ou_contexto": "Estudos de prática com testes sintetizados na revisão.",
+      "limitacoes": "Generalidade não demonstra superioridade individual por perfil; a revisão não fornece uma função de minutos por conceito.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 32,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "pratica_de_recuperacao",
+        "conhecimento_previo"
+      ],
+      "desfecho": "Generalização e lacunas na personalização.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          32
+        ],
+        "trecho_fonte": "Testing effects have been demonstrated across an impressive range of practice-test formats, kinds of material, learner ages, outcome measures, and retention intervals. Thus, practice testing has broad applicability. Practice testing is not particularly time intensive relative to other techniques, and it can be implemented with minimal training. Finally, several studies have provided evidence for the efficacy of practice testing in representative educational contexts. Regarding recommendations for future research, one gap identified in the literature concerns the extent to which the benefits of practice testing depend on learners’ characteristics, such as prior knowledge or ability. Exploring individual differences in testing effects would align well with the aim to identify the broader generalizability of the benefits of practice testing. Moreover, research aimed at more thoroughly identify the causes of practice-test effects may provide further insights into maximizing these effects. 9 Distributed practice To-be-learned material is often encountered on more than one occasion, such as when students review their notes and then later use flashcards to restudy the materials, or when a topic is covered in class and then later studied in a",
+        "sha256_trecho": "b1986b014a3f791b11436cec18135b434dc48456497628d1b8f53cc09dbe58fc",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-001-E14",
+      "descricao": "A prática intercalada recebeu utilidade moderada, com resultados promissores em habilidades matemáticas, mas literatura pequena e resultados nulos em parte dos estudos.",
+      "tipo_de_relacao": "efeito_experimental",
+      "populacao_ou_contexto": "Estudos de habilidades matemáticas e outras habilidades cognitivas.",
+      "limitacoes": "Dosagem, habilidade prévia e dificuldade podem importar; não comprova alternância arbitrária entre matérias nem multitarefa.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 41,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "intercalacao",
+        "matematica"
+      ],
+      "desfecho": "Aprendizagem e retenção de habilidades.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          41
+        ],
+        "trecho_fonte": "10.5 Interleaved practice: Overall recommendations. On the basis of the available evidence, we rate interleaved practice as having moderate utility. On the positive side, inter - leaved practice has been shown to have relatively dramatic effects on students’ learning and retention of mathematical skills, and teachers and students should consider adopting it in the appropriate contexts. Also, interleaving does help (and rarely hinders) other kinds of cognitive skills. On the negative side, the literature on interleaved practice is currently small, but it contains enough null effects to raise concern. Although the null effects may indicate that the technique does not consistently work well, they may instead reflect that we do not fully understand the mechanisms underlying the effects of interleaving and therefore do not always use it appropriately. For instance, in some cases, students may not have had enough instruction or practice with individual tasks to reap the benefits of interleaved practice. Given the promise of interleaved practice for improving student achievement, there is a great need for research that systematically evaluates how its benefits are moderated by dosage during",
+        "sha256_trecho": "59794aae6643790f2b47d64cfa707163d1b18c2423d7acc8f7b3ef05496ecec2",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
     }
-  ]
+  ],
+  "fonte_documental": {
+    "arquivo_zip": "ARTIGOS.zip",
+    "entrada_zip": "ARTIGOS/001.pdf",
+    "sha256_zip": "6dd8efbfa0abb2447dea3823a0a359b6f148683cebb707a18427ab7189c4bde8",
+    "sha256_pdf": "f551a6008f7bd8f3bf300c040563d06cdefeff5d80668f79b2688c5010fc82e4",
+    "total_paginas_pdf": 55,
+    "paginas_sem_texto": [],
+    "data_extracao": "2026-11-29",
+    "versao_rastreabilidade": "1.0",
+    "paginacao": "rastreabilidade.paginas_pdf usa índice físico iniciado em 1; referencia_pagina legada pode usar paginação editorial ou de manuscrito.",
+    "cobertura": "Texto extraído de todas as páginas; curadoria de achados nas seções selecionadas. Não declara extração exaustiva de todos os resultados ou conferência de referências e suplementos não enviados."
+  }
 }

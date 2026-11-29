@@ -12,6 +12,8 @@ def assess(sessions, scenario):
     covered = {name:0 for name in expected}
     outside, conflicts, overlaps, invalid, late = 0,0,0,0,0
     allocated=0
+    session_limit_violations = 0
+    daily_minutes = {}
     parsed = []
     for session in sessions:
         try:
@@ -29,6 +31,10 @@ def assess(sessions, scenario):
             late+=not deadline_ok
             parsed.append((left,right))
             duration=int((right-left).total_seconds()//60); allocated+=duration
+            if scenario.get('max_session_minutes') and duration > scenario['max_session_minutes']:
+                session_limit_violations += 1
+            day = local_left.date().isoformat()
+            daily_minutes[day] = daily_minutes.get(day, 0)+duration
             if valid and not conflict and not overlap and deadline_ok and session['topic'] in covered:
                 covered[session['topic']]+=duration
         except (KeyError,ValueError,TypeError):
@@ -41,7 +47,11 @@ def assess(sessions, scenario):
         'outside_availability':outside,'calendar_conflicts':conflicts,'session_overlaps':overlaps,'invalid_sessions':invalid,
         'deadline_violations':late,'scheduled_minutes':allocated,'excess_minutes':sum(max(0,covered[n]-expected[n]) for n in expected),
         'effort_efficiency':round(sum(clipped.values())/max(1,allocated),4),
-        'covered_minutes':covered,'perceived_quality':None}
+        'covered_minutes':covered,'perceived_quality':None,
+        'total_effort_excess_minutes':max(0,allocated-scenario['facts'].get('effort_minutes',allocated)),
+        'unrecognized_topic_labels':sorted({s.get('topic','') for s in sessions if s.get('topic') not in expected}),
+        'session_limit_violations':session_limit_violations,
+        'daily_limit_violations':sum(v>scenario['daily_limit'] for v in daily_minutes.values()) if scenario.get('daily_limit') else 0}
 
 
 def facts_deadline(scenario,end):

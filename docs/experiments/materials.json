@@ -1,0 +1,164 @@
+[
+  {
+    "name": "Cálculo diferencial",
+    "file": "../../.cache/academic-corpus/calculus.pdf",
+    "source": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/887263248c3f66128de1205f06993524_MIT18_01SCF10_exam1.pdf",
+    "reference": {
+      "review_status": "pending",
+      "prepared_by": "Referência preliminar preparada pelo assistente; exige revisão independente.",
+      "concepts": [
+        {
+          "name": "Derivadas",
+          "aliases": [
+            "derivatives",
+            "derivative"
+          ]
+        },
+        {
+          "name": "Limites",
+          "aliases": [
+            "limits",
+            "limit"
+          ]
+        },
+        {
+          "name": "Continuidade",
+          "aliases": [
+            "continuity",
+            "continuous"
+          ]
+        },
+        {
+          "name": "Regra do produto",
+          "aliases": [
+            "product rule"
+          ]
+        },
+        {
+          "name": "Regra da cadeia",
+          "aliases": [
+            "chain rule"
+          ]
+        },
+        {
+          "name": "Derivação implícita",
+          "aliases": [
+            "implicit differentiation"
+          ]
+        }
+      ],
+      "prerequisites": [
+        [
+          "Limites",
+          "Derivadas"
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Cinemática",
+    "file": "../../.cache/academic-corpus/physics.pdf",
+    "source": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/96231b21bccffc0c17c7d98629a52eb2_MIT8_01F16_pset1_new.pdf",
+    "reference": {
+      "review_status": "pending",
+      "prepared_by": "Referência preliminar preparada pelo assistente; exige revisão independente.",
+      "concepts": [
+        {
+          "name": "Cinemática",
+          "aliases": [
+            "kinematics"
+          ]
+        },
+        {
+          "name": "Velocidade",
+          "aliases": [
+            "velocity"
+          ]
+        },
+        {
+          "name": "Aceleração",
+          "aliases": [
+            "acceleration"
+          ]
+        },
+        {
+          "name": "Integração",
+          "aliases": [
+            "integration",
+            "integrals"
+          ]
+        },
+        {
+          "name": "Lançamento oblíquo",
+          "aliases": [
+            "projectile motion"
+          ]
+        }
+      ],
+      "prerequisites": [
+        [
+          "Integração",
+          "Velocidade"
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Estatística aplicada à economia",
+    "file": "../../.cache/academic-corpus/economics.pdf",
+    "source": "https://ocw.mit.edu/courses/14-30-introduction-to-statistical-methods-in-economics-spring-2009/456138af4f3daa310d641ccf82123714_MIT14_30s09_pset01.pdf",
+    "reference": {
+      "review_status": "pending",
+      "prepared_by": "Referência preliminar preparada pelo assistente; exige revisão independente.",
+      "concepts": [
+        {
+          "name": "Análise combinatória",
+          "aliases": [
+            "combinatorics",
+            "combinations",
+            "permutations"
+          ]
+        },
+        {
+          "name": "Probabilidade condicional",
+          "aliases": [
+            "conditional probability"
+          ]
+        },
+        {
+          "name": "Teorema de Bayes",
+          "aliases": [
+            "Bayes theorem",
+            "Bayes formula",
+            "Bayes"
+          ]
+        },
+        {
+          "name": "Probabilidade total",
+          "aliases": [
+            "total probability"
+          ]
+        },
+        {
+          "name": "Partições de eventos",
+          "aliases": [
+            "event partitions",
+            "partitions"
+          ]
+        },
+        {
+          "name": "Distribuição multinomial",
+          "aliases": [
+            "multinomial distribution"
+          ]
+        }
+      ],
+      "prerequisites": [
+        [
+          "Probabilidade condicional",
+          "Teorema de Bayes"
+        ]
+      ]
+    }
+  }
+]

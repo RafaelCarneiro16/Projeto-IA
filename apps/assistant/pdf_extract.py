@@ -8,6 +8,12 @@ from pathlib import Path
 from pypdf import PdfReader, overwrite_configuration
 
 
+def readable_text(text):
+    value = text.strip()
+    corrupt = sum(char == '\ufffd' or (ord(char) < 32 and char not in '\n\r\t') for char in value)
+    return len(value) >= 40 and '\ufffd' not in value and corrupt / max(1, len(value)) < .02
+
+
 def extract(path, max_pages, progress_path=None, enable_ocr=True):
     overwrite_configuration(maximum_declared_stream_length=16000000, zlib_maximum_output_length=16000000,
         lzw_maximum_output_length=16000000, run_length_maximum_output_length=16000000,
@@ -34,7 +40,7 @@ def extract(path, max_pages, progress_path=None, enable_ocr=True):
         total_characters += len(text)
         if total_characters > 1500000:
             raise ValueError('text')
-        if len(text.strip()) < 40:
+        if not readable_text(text):
             ocr_pages.append(page_number)
     ocr_method='disabled'
     recovered=[]
@@ -48,7 +54,7 @@ def extract(path, max_pages, progress_path=None, enable_ocr=True):
                 from ocr import recognize_pages
             recognized,ocr_method=recognize_pages(path,ocr_pages)
             for number,text in recognized.items():
-                if len(text.strip())>=40:
+                if readable_text(text):
                     page_texts[number]=text; recovered.append(number)
         except Exception:
             ocr_method='failed'
@@ -56,6 +62,8 @@ def extract(path, max_pages, progress_path=None, enable_ocr=True):
     visual_review=[number for number,text in page_texts.items() if re.search(r'\b(figura|grafico|gráfico|diagrama|tabela|figure|chart)\b',text,re.I) or len(re.findall(r'[∫∑√∂≤≥]',text))>=3]
     total_characters=0
     for page_number,text in page_texts.items():
+        if page_number in ocr_pages:
+            continue
         total_characters+=len(text)
         if total_characters>1500000:
             raise ValueError('text')

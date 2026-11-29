@@ -74,16 +74,17 @@ class StudyStyleViewTests(TestCase):
         self.client.force_login(self.b)
         self.assertNotContains(self.client.get(self.url), "Como isso entra no seu plano")
 
-    def test_first_routine_save_continues_to_questionnaire_until_it_is_complete(self):
+    def test_routine_save_returns_to_agenda_with_or_without_completed_questionnaire(self):
         routine = {
             "preferred_study_minutes": "50", "max_daily_study_minutes": "240", "weekly_goal_hours": "2", "peak_shift": "evening",
             "form-TOTAL_FORMS": "1", "form-INITIAL_FORMS": "0", "form-MIN_NUM_FORMS": "0", "form-MAX_NUM_FORMS": "1000",
             "form-0-weekday": "0", "form-0-start_time": "19:00", "form-0-end_time": "21:00",
         }
-        self.assertRedirects(self.client.post(reverse("planner:routine"), routine), self.url)
+        destination=reverse('calendar_app:index')+'?view=routine'
+        self.assertRedirects(self.client.post(reverse("planner:routine"), routine), destination)
         self.client.post(self.url, style_data())
         routine.update({"form-INITIAL_FORMS": "1", "form-0-id": str(self.a.availabilitywindow_set.get().pk)})
-        self.assertRedirects(self.client.post(reverse("planner:routine"), routine), reverse("planner:routine"))
+        self.assertRedirects(self.client.post(reverse("planner:routine"), routine), destination)
 
 
 class StudyStyleModelTests(TestCase):

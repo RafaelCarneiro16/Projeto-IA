@@ -3,6 +3,15 @@ from .models import Event
 
 
 class EventForm(OwnedModelForm):
+    def save(self, commit=True):
+        event = super().save(commit=False)
+        if event.routine_series_id:
+            event.routine_override = True
+        if commit:
+            event.save()
+            self.save_m2m()
+        return event
+
     class Meta:
         model = Event
         fields = ("title", "category", "subject", "start", "end", "all_day", "status", "description")

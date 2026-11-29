@@ -27,7 +27,16 @@
       "limitacoes": "Meta-análise de testes independentes em contextos variados; o efeito agregado não garante igual resultado em cada domínio ou indivíduo.",
       "origem_da_informacao": "trecho_do_artigo",
       "referencia_pagina": 69,
-      "status_validacao": "validada"
+      "status_validacao": "validada",
+      "rastreabilidade": {
+        "paginas_pdf": [
+          1
+        ],
+        "trecho_fonte": "Findings from 94 independent tests showed that implementation intentions had a positive e Vect of medium ‐to‐large magnitude (d 1⁄4 .65) on goal attainment. Implementation intentions were e Vective in promoting the initiation of goal striving, the shielding of ongoing goal pursuit from unwanted influences, disengagement from failing courses of action, and conservation of capability for future goal striving. There was also strong support for postulated component processes: Implementation intention formation both enhanced the accessibility of specified opportunities and automated respective goal ‐directed responses. Several directions for future research are outlined. I. Introduction Understanding what factors determine whether people succeed or fail in achieving desired",
+        "sha256_trecho": "ea41ed2e04d49924568b39d6f380844ce6f4bf4780b416668cdc59ac3418ff7e",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
     },
     {
       "id_evidencia": "ART-012-E2",
@@ -37,7 +46,16 @@
       "limitacoes": "A revisão relata mais estudos sobre iniciação (52) e proteção da busca da meta (21), e menos sobre abandonar cursos de ação malsucedidos e preservar capacidade futura; não é específica ao estudo acadêmico.",
       "origem_da_informacao": "trecho_do_artigo",
       "referencia_pagina": 109,
-      "status_validacao": "validada"
+      "status_validacao": "validada",
+      "rastreabilidade": {
+        "paginas_pdf": [
+          41
+        ],
+        "trecho_fonte": "Moreover, if–then planning facilitated goal striving no matter what self ‐regulatory problem was at hand. Medium ‐to‐large e Vects were obtained in relation to initiating goal striving, shielding goals from unwanted influences, disengaging from failing goals, and preserving self ‐regulatory capability for future goal striving. There was also strong support for the if–then component processes. People who form implementation intentions are in a good position to recognize opportunities to act and respond to these opportunities swiftly and e Vortlessly. Thus, this chapter shows that the concept of implementation intentions is valuable both in understanding the processes of goal attainment and in providing a self ‐regulatory",
+        "sha256_trecho": "10800ad36b0511ce851317e2fc272dd4fc5b9056c052c5e4c9ae9de08df3d4ce",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
     },
     {
       "id_evidencia": "ART-012-E3",
@@ -47,7 +65,178 @@
       "limitacoes": "Formulação conceitual dos autores sobre metas em geral; não é uma estimativa de efeito nem um resultado específico de desempenho acadêmico.",
       "origem_da_informacao": "trecho_do_artigo",
       "referencia_pagina": 69,
-      "status_validacao": "validada"
+      "status_validacao": "validada",
+      "rastreabilidade": {
+        "paginas_pdf": [
+          1
+        ],
+        "trecho_fonte": "Holding a strong goal intention (‘‘I intend to reach Z!’’) does not guarantee goal achievement, because people may fail to deal e Vectively with self ‐ regulatory problems during goal striving. This review analyzes whether realization of goal intentions is facilitated by forming an implementation intention that spells out the when, where, and how of goal striving in advance (‘‘If situation Y is encountered, then I will initiate goal ‐directed behavior X!’’). Findings from 94 independent tests showed that implementation intentions had a positive e Vect of medium ‐to‐large magnitude (d 1⁄4 .65) on goal attainment. Implementation intentions were e Vective in promoting the initiation",
+        "sha256_trecho": "f2cd619d2e0d2cea3f0952353f04ace4d75fd09bd3714163202e961d4d6765ab",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-012-E4",
+      "descricao": "Houve variabilidade significativa entre os efeitos dos planos se-então nos testes incluídos, motivando análises de moderadores.",
+      "tipo_de_relacao": "contexto",
+      "populacao_ou_contexto": "Testes de intenções de implementação sintetizados na meta-análise.",
+      "limitacoes": "A média agregada não é efeito garantido para cada pessoa, conteúdo ou configuração digital.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 25,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "planos_se_entao",
+        "heterogeneidade"
+      ],
+      "desfecho": "Variação dos efeitos entre estudos.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          25
+        ],
+        "trecho_fonte": "The homogeneity test encouraged a search for moderators as there was significant variability in the e Vect sizes obtained in individual studies, Q(93) 1⁄4 173.46, p < .001. Moderator analyses were conducted for three methodological factors: type of sample, study design (correlational vs. experimental), and measurement of goal attainment (self‐report vs. objective). Table II shows that most tests of implementation intention e Vects were conducted among university students ( k 1⁄4 79) though eight tests sampled members of the public and there were two tests of children/young people. Four tests were conducted with physically ill people, and there were three tests among people with psychological problems (schizophrenic patients, frontal lobe patients, and heroin addicts). Findings showed that, excluding TABLE II IMPACT OF METHODOLOGICAL FACTORS ON EFFECT SIZES FOR IMPLEMENTATION INTENTIONS Factor Nk d 95% CI Q Sample General public 1076 8 .58 [.45, .70] 14.09* Children/young adults 144 2 .47 [.14, .85] 2.38 People with physical illness 291 4 .52 [.28, .77] 3.66 People with psychological problems Schizophrenic patients 20 1 1.01 Brain‐injured patients 34 1 .87 Heroin addicts 41",
+        "sha256_trecho": "8d52a88b8d8797dd3fe4a68bb6099e2960d0cb1b06293338ea6bce49694d2877",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-012-E5",
+      "descricao": "A síntese encontrou benefícios semelhantes em estudos experimentais e correlacionais e em medidas objetivas e autorrelatadas de alcance de metas.",
+      "tipo_de_relacao": "efeito_experimental",
+      "populacao_ou_contexto": "Comparações de subgrupos de estudos na meta-análise.",
+      "limitacoes": "Comparações metodológicas entre estudos não provam equivalência nem superioridade para um perfil de usuário específico.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 26,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "planos_se_entao",
+        "medicao_de_resultado"
+      ],
+      "desfecho": "Robustez por desenho e medida de resultado.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          26
+        ],
+        "trecho_fonte": "Findings indicated that implementation intentions were similarly e Vective whether the study design was correlational or experimental ( ds 1⁄4 .70 and .65, respectively), Q(1) 1⁄4 1.93, p > .16. Moreover, the impact of implementation intentions on goal achievement was not exaggerated by overreliance on self ‐report measures of behavior. Implementation intentions had similar eVects whether or not the outcome was measured objectively ( d 1⁄4 .67) or by self‐report ( d 1⁄4 .63), Q(1) 1⁄4 2.18, p 1⁄4 .14. We also examined whether publication status was associated with the strength of observed implementation intention e Vects. Forty ‐nine percent of the e Vects that could be included in the review were unpublished ( k 1⁄4 46), and it is possible that unpublished tests may be of poorer methodological quality than are published tests ( Rosenthal, 1984). This could mean that the overall estimate of e Vect size is inflated. However, there was no di Verence in eVect sizes from published versus unpublished tests ( ds 1⁄4 .65 and .67, respectively), Q(1) 1⁄4 1.53, p 1⁄4 .22. b. E Vect",
+        "sha256_trecho": "815cb416f436ae0cd700a1cf0ff50b41113686a493b650796e91837149cdce00",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-012-E6",
+      "descricao": "O domínio de metas acadêmicas apresentou benefício agregado dos planos se-então, mas constitui apenas um dos domínios da meta-análise.",
+      "tipo_de_relacao": "efeito_experimental",
+      "populacao_ou_contexto": "Testes classificados no domínio acadêmico na meta-análise.",
+      "limitacoes": "Consultar tarefas e intervenções originais antes de generalizar para estudo de qualquer matéria ou para pessoas com suposta tendência a procrastinar.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 26,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "planos_se_entao",
+        "metas_academicas"
+      ],
+      "desfecho": "Alcance de metas no subgrupo acadêmico.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          26
+        ],
+        "trecho_fonte": "There were medium ‐to‐large e Vects for laboratory tasks and academic achievement ( ds 1⁄4 .70 and .72, respectively) and medium ‐sized eVects for consumer behaviors, health behaviors, and personal goals. Overall, Table III indicates that implementation intentions have reliable e Vects for a wide range of goal domains. 94 PETER M. GOLLWITZER AND PASCHAL SHEERAN",
+        "sha256_trecho": "699bbe4ab9fc510728a7f8d844ae288e747249b054e5727a0a32ea2791c0bfc5",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-012-E7",
+      "descricao": "O início da busca da meta foi analisado em subproblemas distintos: lembrar de agir, aproveitar oportunidades e superar relutância inicial.",
+      "tipo_de_relacao": "contexto",
+      "populacao_ou_contexto": "Categorias e resultados da Tabela IV sobre autorregulação.",
+      "limitacoes": "As categorias não são escalas diagnósticas e não validam um ponto de corte no questionário da ELEVA.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 28,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "inicio_de_atividade",
+        "planos_se_entao"
+      ],
+      "desfecho": "Distinção entre obstáculos para iniciar uma atividade.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          28
+        ],
+        "trecho_fonte": "Overcoming initial reluctance 2588 21 .65 [.56, .72] 72.82*** Overall 5841 52 .61 [.56, .67] 114.21*** Shielding Goal Striving from Unwanted Influences Suppressing unwanted responses Attention responses 184 3 .90 [.61, 1.25] 5.75 Behavioral responses 559 5 .54 [.35, .70] 1.59 Blocking detrimental self ‐states 248 5 1.10 [.80, 1.39] 4.40 Blocking adverse contextual influences 405 8 .93 [.70, 1.16] 2.22 Overall 1396 21 .77 [.67, .87] 27.60 Disengaging from Futile Goal Striving 370 3 .47 [.26, .70] 0.22 Conserving Self‐Regulatory Capability 93 3 1.28 [.77, 1.76] 3.08 *p < .05, **p < .01, ***p < .001. Note: N 1⁄4 sample size; k 1⁄4 number of independent e Vects; d 1⁄4 eVect size; CI 1⁄4 confidence interval; Q 1⁄4 homogeneity statistic. when participants had incomplete self ‐definitions ( d 1⁄4 1.12, k 1⁄4 2), were ego‐depleted (d 1⁄4 1.22, k 1⁄4 2), or were in a good mood and therefore liable to stereotyping ( d 1⁄4 .80, k 1⁄4 1). Third, a large e Vect was obtained for implementation intentions when goal achievement was blocked by adverse contextual influences (",
+        "sha256_trecho": "d2a04e589567825d09943cfcc44126e03ccd145c4845e4009147e3a1ab64f841",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-012-E8",
+      "descricao": "Três estudos avaliaram planos se-então para abandonar metas ou ações improdutivas e encontraram efeito agregado de magnitude média.",
+      "tipo_de_relacao": "efeito_experimental",
+      "populacao_ou_contexto": "Pequeno subgrupo de estudos sobre desligamento de metas improdutivas.",
+      "limitacoes": "Poucos estudos e contextos específicos; não autoriza cancelar automaticamente compromissos ou metas do usuário.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 28,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "planos_se_entao",
+        "ajuste_de_metas"
+      ],
+      "desfecho": "Desligamento de busca de metas improdutivas.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          28
+        ],
+        "trecho_fonte": "Three studies tested the e Ycacy of implementation intentions in helping people disengage from failing goals. Findings indicated that implementation intention eVects were of approximately medium size (d 1⁄4 .47). The final self ‐regulatory problem is whether implementation intention formation conserves people’s capability for future goal striving. Findings showed that, even when the experimental settings involved two phases and the initial task was known to engender performance deficits on the subsequent task, implementation intentions still had a large e Vect on performance 96 PETER M. GOLLWITZER AND PASCHAL SHEERAN",
+        "sha256_trecho": "71a562665079165f1a6c4cb301bd922a77cfef7323c035acfdcaca356f1f1123",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
     }
-  ]
+  ],
+  "fonte_documental": {
+    "arquivo_zip": "ARTIGOS.zip",
+    "entrada_zip": "ARTIGOS/012.pdf",
+    "sha256_zip": "6dd8efbfa0abb2447dea3823a0a359b6f148683cebb707a18427ab7189c4bde8",
+    "sha256_pdf": "077996654774b258eb203d6e993da3ee3cf77b034298270424e5c4a7ea2c9e0d",
+    "total_paginas_pdf": 51,
+    "paginas_sem_texto": [],
+    "data_extracao": "2026-11-29",
+    "versao_rastreabilidade": "1.0",
+    "paginacao": "rastreabilidade.paginas_pdf usa índice físico iniciado em 1; referencia_pagina legada pode usar paginação editorial ou de manuscrito.",
+    "cobertura": "Texto extraído de todas as páginas; curadoria de achados nas seções selecionadas. Não declara extração exaustiva de todos os resultados ou conferência de referências e suplementos não enviados."
+  }
 }

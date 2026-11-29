@@ -29,7 +29,16 @@
       "limitacoes": "A transferência para disciplinas universitárias é parcial.",
       "origem_da_informacao": "resumo_do_artigo",
       "referencia_pagina": 366,
-      "status_validacao": "validada"
+      "status_validacao": "validada",
+      "rastreabilidade": {
+        "paginas_pdf": [
+          13
+        ],
+        "trecho_fonte": "for a given retention interval, there was a nonzero value of ISI that optimized accuracy. (This is known as a nonmonotonic lag effect.) Moreover, the optimal ISI increased as retention interval increased. For instance, at retention intervals of less than 1 min, ISIs of less than 1 min maximized retention; at retention intervals of 6 months or more, ISIs of at least 1 month maximized retention. These results clearly show that a single ISI does not produce optimal retention across a wide range of retention intervals. The nonmonotonic effect of ISI upon retention and the dependency of optimal ISI upon retention interval both appear to",
+        "sha256_trecho": "149c739b42179ac05ddf3b92e6a82752bcbd5658b964dcf18c92196270789bf4",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
     },
     {
       "id_evidencia": "ART-002-E2",
@@ -39,7 +48,148 @@
       "limitacoes": "A relação não fornece um intervalo universal para o planejamento: os autores dizem não ser possível especificar com certeza o intervalo ideal, sobretudo para períodos longos relevantes à educação.",
       "origem_da_informacao": "resumo_do_artigo",
       "referencia_pagina": 366,
-      "status_validacao": "validada"
+      "status_validacao": "validada",
+      "rastreabilidade": {
+        "paginas_pdf": [
+          13
+        ],
+        "trecho_fonte": "the optimal ISI increased as retention interval increased. For instance, at retention intervals of less than 1 min, ISIs of less than 1 min maximized retention; at retention intervals of 6 months or more, ISIs of at least 1 month maximized retention. These results clearly show that a single ISI does not produce optimal retention across a wide range of retention intervals. The nonmonotonic effect of ISI upon retention and the dependency of optimal ISI upon retention interval both appear to characterize the literature as a whole, as well as a few well-known specific studies (e.g., Glenberg & Lehmann, 1980). Some researchers have suggested, with",
+        "sha256_trecho": "639464aba9ee99507ce0f51630af6a01e05d1c5055bb41846e21490fe33e1130",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-002-E3",
+      "descricao": "Com tempo total por item igualado, estudar em dois momentos separados produziu maior recordação do que estudo praticamente ininterrupto, em diferentes intervalos de retenção.",
+      "tipo_de_relacao": "efeito_experimental",
+      "populacao_ou_contexto": "Experimentos de recordação verbal incluídos na meta-análise.",
+      "limitacoes": "O contraste entre apresentações praticamente contíguas e separadas não equivale diretamente a qualquer rotina de estudo na véspera.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 12,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "espacamento",
+        "recordacao_verbal"
+      ],
+      "desfecho": "Recordação com tempo total controlado.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          12
+        ],
+        "trecho_fonte": "When participants learned individual items at two different points in time (spaced; lag of 1 s or more), equating total study time for each item, they recalled a greater percentage of items than when the same study time was nearly uninterrupted (massed; lag of less than 1 s). This improvement occurred regardless of whether the retention interval was less than 1 min or more than 1 month. In short, for the spacing effect proper, we failed to find any evidence that the effect is modulated by retention interval. At first blush, this conclusion might seem to suggest that students are wrong to believe that cramming immediately before an exam is an effective strategy to enhance performance on the exam. However, a few hours of cramming would typically involve repeated noncontiguous study of individual bits of information, rather than literal massing as examined in the studies noted. Furthermore, most advocates of cramming probably have in mind the comparison between studying immediately prior to the exam and studying days or weeks prior to the exam. A different pattern of results was observed",
+        "sha256_trecho": "26b285e64f0b2857e1633ba62cd011132e70372fe6bdb65ffa39d847bf12a27a",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-002-E4",
+      "descricao": "Para determinado intervalo de retenção, aumentar indefinidamente o espaçamento não foi sempre melhor: intervalos excessivos podiam reduzir a acurácia.",
+      "tipo_de_relacao": "efeito_experimental",
+      "populacao_ou_contexto": "Experimentos de recordação verbal com diferentes intervalos entre estudos.",
+      "limitacoes": "Não fornece um intervalo ótimo universal; o efeito depende do intervalo até a avaliação e da tarefa.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 13,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "espacamento",
+        "prazo"
+      ],
+      "desfecho": "Relação não monotônica entre intervalo de estudo e retenção.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          13
+        ],
+        "trecho_fonte": "for a given retention interval, there was a nonzero value of ISI that optimized accuracy. (This is known as a nonmonotonic lag effect.) Moreover, the optimal ISI increased as retention interval increased. For instance, at retention intervals of less than 1 min, ISIs of less than 1 min maximized retention; at retention intervals of 6 months or more, ISIs of at least 1 month maximized retention. These results clearly show that a single ISI does not produce optimal retention across a wide range of retention intervals. The nonmonotonic effect of ISI upon retention and the dependency of optimal ISI upon retention interval both appear to characterize the literature as a whole, as well as a few well-known specific studies (e.g., Glenberg & Lehmann, 1980). Some researchers have suggested, with little apparent empirical backing, that expanding ISIs improve long-term learning (Hollingworth, 1913; Kitson, 1921; Landauer & Bjork, 1978; Pyle, 1913); in contrast, some empirical studies (Cull, 1995, 2000; Foos & Smith, 1974) have found that expanding intervals are less effective than fixed spacing intervals. Our review of the evidence suggests that,",
+        "sha256_trecho": "a4979963f78dbe6ac0cef038516ab293cf4086a3687222f74012879a88870ce7",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-002-E5",
+      "descricao": "A revisão considerou insuficientes os dados para afirmar que intervalos crescentes superam intervalos fixos na retenção após atrasos longos.",
+      "tipo_de_relacao": "ausencia_de_evidencia",
+      "populacao_ou_contexto": "Estudos de esquemas de revisão não constantes disponíveis até a revisão de 2006.",
+      "limitacoes": "Ausência de demonstração de superioridade não implica equivalência e não descreve toda a literatura posterior.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 17,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "espacamento",
+        "intervalos_adaptativos"
+      ],
+      "desfecho": "Incerteza sobre superioridade de intervalos crescentes.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          17
+        ],
+        "trecho_fonte": "The effects of nonconstant (i.e., expanding or contracting) learning schedules on retention are still poorly understood. Expanding study intervals rarely seem to produce much harm for recall after long delays, but there is insufficient data to say whether they help. This has not stopped some software developers from assuming that expanding study intervals work better than fixed intervals. For example, Woz ́niak and Gorzelan ́czyk (1994; see also SuperMemo World, n.d.) offered a “universal formula” designed to space repetitions at an interval that will produce 95% retention, based on Bahrick and Phelps’s (1987) proposal that the ideal spacing interval is the longest ISI before items are forgotten. We sometimes found it necessary to focus on change in accuracy as a measure, instead of the more traditional effect size measure, because the variance data necessary to compute effect size were lacking in most published results in this area. It was very encouraging to observe that results differed little depending upon 370 CEPEDA, PASHLER, VUL, WIXTED, AND ROHRER",
+        "sha256_trecho": "04599a6787b2b38558056561c68f5bb1c7741fb1a410dedb216e1b7452fdc861",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-002-E6",
+      "descricao": "Os autores identificaram falta de estudos com intervalos educacionalmente relevantes de semanas, meses ou anos e incerteza sobre a queda de retenção além do espaçamento ótimo.",
+      "tipo_de_relacao": "contexto",
+      "populacao_ou_contexto": "Cobertura temporal dos estudos incluídos na meta-análise.",
+      "limitacoes": "Limitação da literatura analisada, não evidência de que uma agenda específica funcione; não converter em fórmula universal.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 17,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "espacamento",
+        "limites_de_generalizacao"
+      ],
+      "desfecho": "Cobertura dos horizontes temporais de retenção.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          17
+        ],
+        "trecho_fonte": "new studies are sorely needed to clarify the effects of interstudy and retention intervals that are educationally relevant, that is, on the order of weeks, months, or years. It is clear from existing studies that the distribution of a given amount of study time over multiday periods produces better long-term retention than study over a few-minute period, but it is unclear how quickly retention drops off when intervals exceed the optimal ISI. If the field of learning and memory is to inform educational practice, what is evidently needed is much less emphasis on convenient single-session studies and much more research with meaningful retention intervals (see Bahrick, 2005, for similar comments). The effects of nonconstant (i.e., expanding or contracting) learning schedules on retention are still poorly understood. Expanding study intervals rarely seem to produce much harm for recall after long delays, but there is insufficient data to say whether they help. This has not stopped some software developers from assuming that expanding study intervals work better than fixed intervals. For example, Woz ́niak and Gorzelan ́czyk (1994; see also SuperMemo World,",
+        "sha256_trecho": "9f5387b428fea30e2e187a282b304903695605fcbb3dfef10f146da3dc8170c3",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
     }
-  ]
+  ],
+  "fonte_documental": {
+    "arquivo_zip": "ARTIGOS.zip",
+    "entrada_zip": "ARTIGOS/002.pdf",
+    "sha256_zip": "6dd8efbfa0abb2447dea3823a0a359b6f148683cebb707a18427ab7189c4bde8",
+    "sha256_pdf": "c92a8df87942c804ed92c316a306bf78caaf0e4fbda27f8a3b2ba3a08c997756",
+    "total_paginas_pdf": 27,
+    "paginas_sem_texto": [],
+    "data_extracao": "2026-11-29",
+    "versao_rastreabilidade": "1.0",
+    "paginacao": "rastreabilidade.paginas_pdf usa índice físico iniciado em 1; referencia_pagina legada pode usar paginação editorial ou de manuscrito.",
+    "cobertura": "Texto extraído de todas as páginas; curadoria de achados nas seções selecionadas. Não declara extração exaustiva de todos os resultados ou conferência de referências e suplementos não enviados."
+  }
 }

@@ -35,7 +35,8 @@ def reserve(interaction, component, model, provider, input_bound, output_bound):
         raise LimitReached('O acesso à IA desta conta está suspenso.')
     if model not in (policy.allowed_models or ['gpt-6-luna']):
         raise LimitReached('Modelo não permitido pela política administrativa.')
-    if input_bound > policy.input_tokens or output_bound > policy.output_tokens:
+    output_limit = policy.interpretation_output_tokens if component == 'document_interpretation' else policy.output_tokens
+    if input_bound > policy.input_tokens or output_bound > output_limit:
         raise LimitReached('O contexto excede o limite por chamada. Reduza o pedido.')
     requested = input_bound + output_bound
     own = list(interaction.calls.all())
@@ -63,6 +64,19 @@ def reserve(interaction, component, model, provider, input_bound, output_bound):
     write_rate = (price.cache_write_per_million if price.cache_write_per_million is not None else price.input_per_million*Decimal('1.25')) if price else Decimal(0)
     cost = ((Decimal(input_bound) * max(price.input_per_million, price.cached_per_million, write_rate) + Decimal(output_bound) * price.output_per_million) / 1000000) if price else Decimal(0)
     cost = cost.quantize(Decimal('.00000001'), rounding=ROUND_CEILING)
+    experiment_cap = getattr(interaction, '_experiment_cost_cap', None)
+    if experiment_cap is not None and sum((charged_cost(c) for c in own), Decimal(0)) + cost > experiment_cap:
+        raise LimitReached('O teto financeiro deste experimento foi atingido; nenhuma chamada adicional será feita.')
+    if provider == 'openai' and user.username.startswith('hybrid-stage1-') and user.email.endswith('@example.invalid'):
+        if user.username.startswith('hybrid-stage1-context-20261129-'):
+            context_calls=LLMCall.objects.filter(provider='openai',interaction__message__conversation__user__username__startswith='hybrid-stage1-context-20261129-')
+            if sum((charged_cost(c) for c in context_calls),Decimal(0))+cost>Decimal('.05'):
+                raise LimitReached('O teto acumulado autorizado de US$ 0,05 deste pedido foi atingido.')
+        # The nightly authorization is cumulative across commands, stages and
+        # concurrent workers. The policy row lock makes this admission atomic.
+        experiment_calls = LLMCall.objects.filter(provider='openai', interaction__message__conversation__user__username__startswith='hybrid-stage1-')
+        if sum((charged_cost(c) for c in experiment_calls), Decimal(0)) + cost > Decimal('.50'):
+            raise LimitReached('O teto cumulativo autorizado de US$ 0,50 foi atingido. Nenhuma chamada adicional será feita.')
     if provider == 'openai':
         budget = financial_snapshot(policy)
         if budget['committed'] >= budget['stop'] or budget['committed'] + cost > budget['stop']:

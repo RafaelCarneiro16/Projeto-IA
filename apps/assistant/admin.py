@@ -25,6 +25,9 @@ class PolicyAdmin(AuditedAdmin):
     readonly_fields = ('provider_block_reason',)
     actions = ('reenable_provider',)
 
+    def has_change_permission(self, request, obj=None):
+        return request.user.is_superuser and super().has_change_permission(request, obj)
+
     @admin.action(description='Reabilitar provedor após corrigir chave/créditos no fornecedor', permissions=['change'])
     def reenable_provider(self, request, queryset):
         from django.db import transaction
@@ -35,7 +38,7 @@ class PolicyAdmin(AuditedAdmin):
             AgentAudit.objects.create(actor=request.user, action='provider.reenable', target='AgentPolicy:1')
         self.message_user(request, 'Bloqueio do fornecedor removido. A trava de ativação do ambiente e o saldo cumulativo continuam obrigatórios.')
     def has_add_permission(self, request):
-        return not AgentPolicy.objects.exists() and super().has_add_permission(request)
+        return request.user.is_superuser and not AgentPolicy.objects.exists() and super().has_add_permission(request)
 
     def has_delete_permission(self, request, obj=None):
         return False
@@ -44,6 +47,9 @@ class PolicyAdmin(AuditedAdmin):
 @admin.register(ModelPrice)
 class PriceAdmin(AuditedAdmin):
     list_display = ('model', 'version', 'input_per_million', 'cached_per_million', 'cache_write_per_million', 'output_per_million', 'created_at')
+
+    def has_add_permission(self, request):
+        return request.user.is_superuser and super().has_add_permission(request)
 
     def has_change_permission(self, request, obj=None):
         return False
@@ -169,6 +175,9 @@ class CreditAdmin(admin.ModelAdmin):
     list_display = ('created_at','amount_usd','reference','recorded_by_id')
     fields = ('amount_usd','reference','recorded_by','created_at')
     readonly_fields = ('recorded_by','created_at')
+
+    def has_add_permission(self, request):
+        return request.user.is_superuser and super().has_add_permission(request)
 
     def save_model(self, request, obj, form, change):
         obj.recorded_by = request.user

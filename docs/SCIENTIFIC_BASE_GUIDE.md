@@ -1,8 +1,9 @@
 # Como incorporar os artigos científicos
 
 A equipe pode cadastrar, processar, revisar e atualizar artigos sem alterar código.
-A base institucional está separada dos PDFs privados. Não há artigos reais
-cadastrados no estado entregue; as fixtures são apenas testes em banco temporário.
+A base institucional está separada dos PDFs privados. Na atualização de 28/11/2026 foi importado o artigo real de Dunlosky et al. (2013),
+com 55 páginas e 150 candidatos a evidência pendentes de revisão. A importação não
+aprova evidências. Fixtures continuam restritas ao banco de teste.
 
 O questionário e as regras iniciais fornecidos para a ELEVA estão versionados em
 `apps/assistant/scientific_base/`. O diretório contém resumos estruturados e referências,
@@ -215,3 +216,21 @@ Depois da importação e aprovação:
 
 O avaliador não usa a própria LLM para julgar sua resposta. Resultados de LLM
 isolada permanecem `not_run` até fornecer uma execução real e sua procedência.
+
+## Evolução híbrida de 29/11/2026
+
+O catálogo `apps/assistant/strategy_catalog.json` seleciona estratégias segundo a
+natureza do conteúdo e mantém o vínculo com ART-001-E1 quando aplicável. Sequência
+de entregas de projetos, coeficientes de esforço e classificação de urgência são
+heurísticas do produto, identificadas como tal; não são novos resultados de artigos.
+
+`apps/calendar_app/review_policy.json` versiona os intervalos, limiares e limites de
+revisão. Recuperação e distribuição têm apoio geral na evidência revisada; os
+intervalos específicos não foram validados individualmente. Dificuldade de disciplina
+e compreensão são autorrelatos. Acertos informados em número suficiente orientam
+o próximo intervalo antes da simples percepção de facilidade.
+
+As regras não foram aprovadas nem calibradas automaticamente a partir dos 150
+candidatos de evidência ainda aguardando revisão. Não foi criado modelo preditivo.
+Comparação real exploratória e limitações: [Etapa 1](HYBRID_STAGE1_REPORT.md) e
+[relatório consolidado](HYBRID_FINAL_REPORT.md).

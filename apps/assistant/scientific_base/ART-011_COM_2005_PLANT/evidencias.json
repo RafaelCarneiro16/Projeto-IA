@@ -28,7 +28,16 @@
       "limitacoes": "Associação em 88 voluntários de uma única universidade; o tempo de estudo foi autorrelatado e os resultados não demonstram causalidade nem generalização para todos os universitários.",
       "origem_da_informacao": "trecho_do_artigo",
       "referencia_pagina": 96,
-      "status_validacao": "validada"
+      "status_validacao": "validada",
+      "rastreabilidade": {
+        "paginas_pdf": [
+          1
+        ],
+        "trecho_fonte": "The findings support the proposed model and indicate that the amount of study only emerged as a significant predictor of cumulative GPA when the quality of study and previously attained performance were taken into consideration. The findings are discussed in terms of the insights provided by applying the framework of deliberate practice to academic performance in a university setting. /C211 2004 Elsevier Inc. All rights reserved. Keywords: Grade point average; Study time; Academic performance; Deliberate practice; Study habits Contemporary Educational Psychology 30 (2005) 96–116 www.elsevier.com/locate/cedpsych 0361-476X/$ - see front matter /C211 2004 Elsevier Inc. All rights reserved. doi:10.1016/j.cedpsych.2004.06.001 * Corresponding author. Fax: 1-850-644-7739. E-mail address:",
+        "sha256_trecho": "a33a2b6d4f6a4d88d9e545735219307047830f28c0e7da2b0ada2fe38798736a",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
     },
     {
       "id_evidencia": "ART-011-E2",
@@ -38,7 +47,118 @@
       "limitacoes": "Associação observacional; o ambiente foi caracterizado por estudar sozinho e em local silencioso, não por uso de celular. O estudo não testou uma intervenção para afastar o celular.",
       "origem_da_informacao": "trecho_do_artigo",
       "referencia_pagina": 113,
-      "status_validacao": "validada"
+      "status_validacao": "validada",
+      "rastreabilidade": {
+        "paginas_pdf": [
+          18
+        ],
+        "trecho_fonte": "Only one of these variables, namely study environment, had a direct relationship with the fall-semester GPA that was not explained by the accumulated GPA in college. Our interpretation of this pattern of results is that college students have established habits for studying in college, perhaps established in part in high school, that influence their tendency to attend classes, their tendency to use long-term planning techniques, the amount of time they spend partying, and their involvement in part-time work. These habits will influence past grades and the cumulative GPA will provide an aggregate reflection of these influences in a stable manner. If there were changes in",
+        "sha256_trecho": "6dd5ed3aa62a59c29422c9bdeb444df6f4c5dbcde9273f824bc397675ce6562e",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-011-E3",
+      "descricao": "O uso de planejamento de longo prazo se associou ao GPA acumulado, inclusive com controle de GPA do ensino médio e SAT.",
+      "tipo_de_relacao": "associacao",
+      "populacao_ou_contexto": "Amostra universitária do estudo de Plant e colaboradores.",
+      "limitacoes": "Estudo observacional; não estima benefício causal de cadastrar uma rotina ou usar a ELEVA.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 17,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "planejamento",
+        "historico_academico"
+      ],
+      "desfecho": "Associação de planejamento de longo prazo com GPA.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          17
+        ],
+        "trecho_fonte": "our study found that the degree to which students used long-term planning was related to their cumulative GPA. In addition, this was the case even when high-school GPA and SAT scores were included in the analyses (also see Britton & Tesser, 1991 ). The evidence suggests that careful organization and goal setting created a focused approach to studying and effective monitoring of goal accomplishment, supporting deliberate-practice principles. Our analysis also replicated the influence of other factors previously documented to influence GPA. For example, the percentage of classes attended was correlated with participants /C213 current and cumulative GPA. That is, students who attended a higher percentage of their classes tended to achieve higher GPAs, which is consistent with the findings of Schuman et al. (1985) . These findings are also consistent with the model of deliberate practice. Attending classes would be important for engagement in deliberate practice, since it is in the classroom where students receive instruction regarding what information and skills need to be studied and practiced for high levels of performance. In addition, many instructors design their tests based",
+        "sha256_trecho": "24fc80c55d17b3099bc8bf071131cd8e067cb3065d46e69f1685878be547f76b",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-011-E4",
+      "descricao": "Frequência às aulas se correlacionou ao GPA, mas sua contribuição independente foi reduzida ao incluir outros fatores nos modelos.",
+      "tipo_de_relacao": "associacao",
+      "populacao_ou_contexto": "Registros e autorrelatos dos universitários estudados.",
+      "limitacoes": "Presença não mede aprendizagem; resultados não autorizam atribuir notas baixas a uma causa única.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 17,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "frequencia_as_aulas",
+        "confundimento"
+      ],
+      "desfecho": "Associação bruta e contribuição ajustada da frequência.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          17
+        ],
+        "trecho_fonte": "the percentage of classes attended was correlated with participants /C213 current and cumulative GPA. That is, students who attended a higher percentage of their classes tended to achieve higher GPAs, which is consistent with the findings of Schuman et al. (1985) . These findings are also consistent with the model of deliberate practice. Attending classes would be important for engagement in deliberate practice, since it is in the classroom where students receive instruction regarding what information and skills need to be studied and practiced for high levels of performance. In addition, many instructors design their tests based on the material presented during lectures. However, in the regression analyses, attendance was only a reliable predictor of GPA prior to the entry of other factors in the regression models. The inverse relationship between attendance and hours partying may 112 E.A. Plant et al. / Contemporary Educational Psychology 30 (2005) 96–116",
+        "sha256_trecho": "7e56b5e4fb35ca0b64fd8ecd08cfa8ac3ed8233e23adbedf1b9126ac2bdde573",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-011-E5",
+      "descricao": "Os participantes que completaram o diário relataram abordagem mais organizada de estudo do que os que não completaram.",
+      "tipo_de_relacao": "associacao",
+      "populacao_ou_contexto": "Subamostra que completou o diário de tempo de estudo.",
+      "limitacoes": "A disponibilidade de registros pode selecionar usuários mais organizados; ausência de registro não equivale a não estudar.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 16,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "historico_de_uso",
+        "dados_ausentes"
+      ],
+      "desfecho": "Possível seleção na coleta de diários.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          16
+        ],
+        "trecho_fonte": "participants who completed the diary to those who did not complete the diary, the only significant difference between the groups was that the participants who completed the diary were more likely to report an organized approach to studying, t(86) = /C03.04, p < .004. E.A. Plant et al. / Contemporary Educational Psychology 30 (2005) 96–116 111",
+        "sha256_trecho": "c17efb0b72fae7502f997a33785686be89f2ae5a0defa161f63bfaccae4f4250",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
     }
-  ]
+  ],
+  "fonte_documental": {
+    "arquivo_zip": "ARTIGOS.zip",
+    "entrada_zip": "ARTIGOS/011.pdf",
+    "sha256_zip": "6dd8efbfa0abb2447dea3823a0a359b6f148683cebb707a18427ab7189c4bde8",
+    "sha256_pdf": "84460a85cdce015f624372303db7644a1651e5631a2a96aeb0e2fdeaa347ac3f",
+    "total_paginas_pdf": 21,
+    "paginas_sem_texto": [],
+    "data_extracao": "2026-11-29",
+    "versao_rastreabilidade": "1.0",
+    "paginacao": "rastreabilidade.paginas_pdf usa índice físico iniciado em 1; referencia_pagina legada pode usar paginação editorial ou de manuscrito.",
+    "cobertura": "Texto extraído de todas as páginas; curadoria de achados nas seções selecionadas. Não declara extração exaustiva de todos os resultados ou conferência de referências e suplementos não enviados."
+  }
 }

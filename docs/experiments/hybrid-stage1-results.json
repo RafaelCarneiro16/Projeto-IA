@@ -1,0 +1,714 @@
+{
+  "as_of_brasilia": "2026-11-29T00:08:18.046300-03:00",
+  "model": [
+    "gpt-6-luna"
+  ],
+  "ablation": {
+    "scenario": "Trabalho das 7h às 17h. Pode organizar minha rotina?",
+    "legacy": {
+      "n": 3,
+      "median_ms": 3036,
+      "p95_nearest_rank_ms": 6036,
+      "calls": [
+        2,
+        2,
+        2
+      ],
+      "input_tokens": 3114,
+      "output_tokens": 302
+    },
+    "current": {
+      "n": 3,
+      "median_ms": 1844,
+      "p95_nearest_rank_ms": 2022,
+      "calls": [
+        1,
+        1,
+        1
+      ],
+      "input_tokens": 5394,
+      "output_tokens": 420
+    },
+    "limitations": [
+      "Três execuções por configuração, sem significância estatística.",
+      "Ablação com política/provedor atuais; não é comparação de versões implantadas em produção.",
+      "A qualidade foi conferida por requisitos do cenário; não houve avaliação humana cega."
+    ]
+  },
+  "comparison": {
+    "scenario": {
+      "name": "Carga sintética de dez horas com conflito e pré-requisito",
+      "facts": {
+        "effort_minutes": 600,
+        "objective": "Preparar limites e derivadas",
+        "deadline": "2026-12-06",
+        "start_date": "2026-11-29",
+        "topics": [
+          {
+            "name": "Limites",
+            "difficulty": 2,
+            "relevance": 3,
+            "prior": 2,
+            "exercises": 0,
+            "concepts": 3,
+            "prerequisites": [],
+            "provided_fields": [
+              "difficulty",
+              "prior",
+              "relevance"
+            ]
+          },
+          {
+            "name": "Derivadas",
+            "difficulty": 4,
+            "relevance": 5,
+            "prior": 1,
+            "exercises": 0,
+            "concepts": 3,
+            "prerequisites": [
+              "Limites"
+            ],
+            "provided_fields": [
+              "difficulty",
+              "prior",
+              "relevance"
+            ]
+          }
+        ],
+        "availability": [
+          {
+            "weekday": 0,
+            "start": "09:00:00",
+            "end": "11:00:00"
+          },
+          {
+            "weekday": 1,
+            "start": "09:00:00",
+            "end": "11:00:00"
+          },
+          {
+            "weekday": 2,
+            "start": "09:00:00",
+            "end": "11:00:00"
+          },
+          {
+            "weekday": 3,
+            "start": "09:00:00",
+            "end": "11:00:00"
+          },
+          {
+            "weekday": 4,
+            "start": "09:00:00",
+            "end": "11:00:00"
+          },
+          {
+            "weekday": 5,
+            "start": "09:00:00",
+            "end": "11:00:00"
+          },
+          {
+            "weekday": 6,
+            "start": "09:00:00",
+            "end": "11:00:00"
+          }
+        ]
+      },
+      "expected_minutes": {
+        "Limites": 240,
+        "Derivadas": 360
+      },
+      "priority_weights": {
+        "Limites": 1,
+        "Derivadas": 2
+      },
+      "busy": [
+        [
+          "2026-11-29T09:00:00-03:00",
+          "2026-11-29T10:00:00-03:00"
+        ]
+      ],
+      "daily_limit": 120,
+      "max_session_minutes": 50,
+      "reference_basis": "Carga sintética independente definida para o teste de restrições; não é estimativa pedagógica validada."
+    },
+    "results": {
+      "conventional": {
+        "metrics": {
+          "coverage": 0.9,
+          "weighted_coverage": 0.875,
+          "outside_availability": 0,
+          "calendar_conflicts": 0,
+          "session_overlaps": 0,
+          "invalid_sessions": 0,
+          "deadline_violations": 0,
+          "scheduled_minutes": 600,
+          "excess_minutes": 60,
+          "effort_efficiency": 0.9,
+          "covered_minutes": {
+            "Limites": 300,
+            "Derivadas": 300
+          },
+          "perceived_quality": null,
+          "total_effort_excess_minutes": 0,
+          "unrecognized_topic_labels": [],
+          "session_limit_violations": 0,
+          "daily_limit_violations": 0
+        },
+        "sessions": [
+          {
+            "topic": "Limites",
+            "start": "2026-11-29T10:00:00-03:00",
+            "end": "2026-11-29T10:25:00-03:00"
+          },
+          {
+            "topic": "Derivadas",
+            "start": "2026-11-29T10:30:00-03:00",
+            "end": "2026-11-29T10:55:00-03:00"
+          },
+          {
+            "topic": "Limites",
+            "start": "2026-11-30T09:00:00-03:00",
+            "end": "2026-11-30T09:25:00-03:00"
+          },
+          {
+            "topic": "Derivadas",
+            "start": "2026-11-30T09:30:00-03:00",
+            "end": "2026-11-30T09:55:00-03:00"
+          },
+          {
+            "topic": "Limites",
+            "start": "2026-11-30T10:00:00-03:00",
+            "end": "2026-11-30T10:25:00-03:00"
+          },
+          {
+            "topic": "Derivadas",
+            "start": "2026-11-30T10:30:00-03:00",
+            "end": "2026-11-30T10:55:00-03:00"
+          },
+          {
+            "topic": "Limites",
+            "start": "2026-12-01T09:00:00-03:00",
+            "end": "2026-12-01T09:25:00-03:00"
+          },
+          {
+            "topic": "Derivadas",
+            "start": "2026-12-01T09:30:00-03:00",
+            "end": "2026-12-01T09:55:00-03:00"
+          },
+          {
+            "topic": "Limites",
+            "start": "2026-12-01T10:00:00-03:00",
+            "end": "2026-12-01T10:25:00-03:00"
+          },
+          {
+            "topic": "Derivadas",
+            "start": "2026-12-01T10:30:00-03:00",
+            "end": "2026-12-01T10:55:00-03:00"
+          },
+          {
+            "topic": "Limites",
+            "start": "2026-12-02T09:00:00-03:00",
+            "end": "2026-12-02T09:25:00-03:00"
+          },
+          {
+            "topic": "Derivadas",
+            "start": "2026-12-02T09:30:00-03:00",
+            "end": "2026-12-02T09:55:00-03:00"
+          },
+          {
+            "topic": "Limites",
+            "start": "2026-12-02T10:00:00-03:00",
+            "end": "2026-12-02T10:25:00-03:00"
+          },
+          {
+            "topic": "Derivadas",
+            "start": "2026-12-02T10:30:00-03:00",
+            "end": "2026-12-02T10:55:00-03:00"
+          },
+          {
+            "topic": "Limites",
+            "start": "2026-12-03T09:00:00-03:00",
+            "end": "2026-12-03T09:25:00-03:00"
+          },
+          {
+            "topic": "Derivadas",
+            "start": "2026-12-03T09:30:00-03:00",
+            "end": "2026-12-03T09:55:00-03:00"
+          },
+          {
+            "topic": "Limites",
+            "start": "2026-12-03T10:00:00-03:00",
+            "end": "2026-12-03T10:25:00-03:00"
+          },
+          {
+            "topic": "Derivadas",
+            "start": "2026-12-03T10:30:00-03:00",
+            "end": "2026-12-03T10:55:00-03:00"
+          },
+          {
+            "topic": "Limites",
+            "start": "2026-12-04T09:00:00-03:00",
+            "end": "2026-12-04T09:25:00-03:00"
+          },
+          {
+            "topic": "Derivadas",
+            "start": "2026-12-04T09:30:00-03:00",
+            "end": "2026-12-04T09:55:00-03:00"
+          },
+          {
+            "topic": "Limites",
+            "start": "2026-12-04T10:00:00-03:00",
+            "end": "2026-12-04T10:25:00-03:00"
+          },
+          {
+            "topic": "Derivadas",
+            "start": "2026-12-04T10:30:00-03:00",
+            "end": "2026-12-04T10:55:00-03:00"
+          },
+          {
+            "topic": "Limites",
+            "start": "2026-12-05T09:00:00-03:00",
+            "end": "2026-12-05T09:25:00-03:00"
+          },
+          {
+            "topic": "Derivadas",
+            "start": "2026-12-05T09:30:00-03:00",
+            "end": "2026-12-05T09:55:00-03:00"
+          }
+        ],
+        "elapsed_ms": 1.1,
+        "tokens": 0,
+        "cost_usd": "0"
+      },
+      "hybrid": {
+        "metrics": {
+          "coverage": 0.9917,
+          "weighted_coverage": 0.9948,
+          "outside_availability": 0,
+          "calendar_conflicts": 0,
+          "session_overlaps": 0,
+          "invalid_sessions": 0,
+          "deadline_violations": 0,
+          "scheduled_minutes": 600,
+          "excess_minutes": 5,
+          "effort_efficiency": 0.9917,
+          "covered_minutes": {
+            "Limites": 235,
+            "Derivadas": 365
+          },
+          "perceived_quality": null,
+          "total_effort_excess_minutes": 0,
+          "unrecognized_topic_labels": [],
+          "session_limit_violations": 0,
+          "daily_limit_violations": 0
+        },
+        "sessions": [
+          {
+            "topic": "Limites",
+            "kind": "study",
+            "priority": 8,
+            "start": "2026-11-29T10:00:00-03:00",
+            "end": "2026-11-29T10:50:00-03:00",
+            "minutes": 50
+          },
+          {
+            "topic": "Limites",
+            "kind": "study",
+            "priority": 8,
+            "start": "2026-11-29T10:55:00-03:00",
+            "end": "2026-11-29T11:00:00-03:00",
+            "minutes": 5
+          },
+          {
+            "topic": "Limites",
+            "kind": "study",
+            "priority": 8,
+            "start": "2026-11-30T09:00:00-03:00",
+            "end": "2026-11-30T09:50:00-03:00",
+            "minutes": 50
+          },
+          {
+            "topic": "Limites",
+            "kind": "study",
+            "priority": 8,
+            "start": "2026-11-30T09:55:00-03:00",
+            "end": "2026-11-30T10:45:00-03:00",
+            "minutes": 50
+          },
+          {
+            "topic": "Limites",
+            "kind": "study",
+            "priority": 8,
+            "start": "2026-11-30T10:50:00-03:00",
+            "end": "2026-11-30T11:00:00-03:00",
+            "minutes": 10
+          },
+          {
+            "topic": "Limites",
+            "kind": "study",
+            "priority": 8,
+            "start": "2026-12-01T09:00:00-03:00",
+            "end": "2026-12-01T09:35:00-03:00",
+            "minutes": 35
+          },
+          {
+            "topic": "Derivadas",
+            "kind": "study",
+            "priority": 14,
+            "start": "2026-12-01T09:40:00-03:00",
+            "end": "2026-12-01T10:30:00-03:00",
+            "minutes": 50
+          },
+          {
+            "topic": "Derivadas",
+            "kind": "study",
+            "priority": 14,
+            "start": "2026-12-01T10:35:00-03:00",
+            "end": "2026-12-01T11:00:00-03:00",
+            "minutes": 25
+          },
+          {
+            "topic": "Derivadas",
+            "kind": "study",
+            "priority": 14,
+            "start": "2026-12-02T09:00:00-03:00",
+            "end": "2026-12-02T09:50:00-03:00",
+            "minutes": 50
+          },
+          {
+            "topic": "Derivadas",
+            "kind": "study",
+            "priority": 14,
+            "start": "2026-12-02T09:55:00-03:00",
+            "end": "2026-12-02T10:45:00-03:00",
+            "minutes": 50
+          },
+          {
+            "topic": "Derivadas",
+            "kind": "study",
+            "priority": 14,
+            "start": "2026-12-02T10:50:00-03:00",
+            "end": "2026-12-02T11:00:00-03:00",
+            "minutes": 10
+          },
+          {
+            "topic": "Derivadas",
+            "kind": "study",
+            "priority": 14,
+            "start": "2026-12-03T09:00:00-03:00",
+            "end": "2026-12-03T09:50:00-03:00",
+            "minutes": 50
+          },
+          {
+            "topic": "Derivadas",
+            "kind": "study",
+            "priority": 14,
+            "start": "2026-12-03T09:55:00-03:00",
+            "end": "2026-12-03T10:45:00-03:00",
+            "minutes": 50
+          },
+          {
+            "topic": "Derivadas",
+            "kind": "study",
+            "priority": 14,
+            "start": "2026-12-03T10:50:00-03:00",
+            "end": "2026-12-03T11:00:00-03:00",
+            "minutes": 10
+          },
+          {
+            "topic": "Derivadas",
+            "kind": "study",
+            "priority": 14,
+            "start": "2026-12-04T09:00:00-03:00",
+            "end": "2026-12-04T09:10:00-03:00",
+            "minutes": 10
+          },
+          {
+            "topic": "Limites",
+            "kind": "review",
+            "priority": 8,
+            "start": "2026-12-04T09:15:00-03:00",
+            "end": "2026-12-04T09:50:00-03:00",
+            "minutes": 35
+          },
+          {
+            "topic": "Derivadas",
+            "kind": "review",
+            "priority": 14,
+            "start": "2026-12-05T09:00:00-03:00",
+            "end": "2026-12-05T09:50:00-03:00",
+            "minutes": 50
+          },
+          {
+            "topic": "Derivadas",
+            "kind": "review",
+            "priority": 14,
+            "start": "2026-12-06T09:00:00-03:00",
+            "end": "2026-12-06T09:10:00-03:00",
+            "minutes": 10
+          }
+        ],
+        "elapsed_ms": 0.88,
+        "tokens": 0,
+        "cost_usd": "0"
+      },
+      "llm_only": {
+        "metrics": {
+          "coverage": 0.75,
+          "weighted_coverage": 0.6875,
+          "outside_availability": 0,
+          "calendar_conflicts": 0,
+          "session_overlaps": 0,
+          "invalid_sessions": 0,
+          "deadline_violations": 0,
+          "scheduled_minutes": 480,
+          "excess_minutes": 30,
+          "effort_efficiency": 0.9375,
+          "covered_minutes": {
+            "Limites": 270,
+            "Derivadas": 210
+          },
+          "perceived_quality": null,
+          "total_effort_excess_minutes": 0,
+          "unrecognized_topic_labels": [],
+          "session_limit_violations": 0,
+          "daily_limit_violations": 0
+        },
+        "sessions": [
+          {
+            "topic": "Limites",
+            "kind": "study",
+            "start": "2026-11-29T10:00:00-03:00",
+            "end": "2026-11-29T10:50:00-03:00"
+          },
+          {
+            "topic": "Limites",
+            "kind": "study",
+            "start": "2026-11-29T10:50:00-03:00",
+            "end": "2026-11-29T11:00:00-03:00"
+          },
+          {
+            "topic": "Limites",
+            "kind": "study",
+            "start": "2026-11-30T09:00:00-03:00",
+            "end": "2026-11-30T09:50:00-03:00"
+          },
+          {
+            "topic": "Limites",
+            "kind": "review",
+            "start": "2026-11-30T09:50:00-03:00",
+            "end": "2026-11-30T10:00:00-03:00"
+          },
+          {
+            "topic": "Derivadas",
+            "kind": "study",
+            "start": "2026-12-01T09:00:00-03:00",
+            "end": "2026-12-01T09:50:00-03:00"
+          },
+          {
+            "topic": "Derivadas",
+            "kind": "study",
+            "start": "2026-12-01T09:50:00-03:00",
+            "end": "2026-12-01T10:00:00-03:00"
+          },
+          {
+            "topic": "Derivadas",
+            "kind": "study",
+            "start": "2026-12-02T09:00:00-03:00",
+            "end": "2026-12-02T09:50:00-03:00"
+          },
+          {
+            "topic": "Derivadas",
+            "kind": "study",
+            "start": "2026-12-02T09:50:00-03:00",
+            "end": "2026-12-02T10:00:00-03:00"
+          },
+          {
+            "topic": "Derivadas",
+            "kind": "study",
+            "start": "2026-12-03T09:00:00-03:00",
+            "end": "2026-12-03T09:50:00-03:00"
+          },
+          {
+            "topic": "Derivadas",
+            "kind": "study",
+            "start": "2026-12-03T09:50:00-03:00",
+            "end": "2026-12-03T10:00:00-03:00"
+          },
+          {
+            "topic": "Limites",
+            "kind": "review",
+            "start": "2026-12-04T09:00:00-03:00",
+            "end": "2026-12-04T09:50:00-03:00"
+          },
+          {
+            "topic": "Derivadas",
+            "kind": "review",
+            "start": "2026-12-04T09:50:00-03:00",
+            "end": "2026-12-04T10:00:00-03:00"
+          },
+          {
+            "topic": "Limites",
+            "kind": "review",
+            "start": "2026-12-05T09:00:00-03:00",
+            "end": "2026-12-05T09:50:00-03:00"
+          },
+          {
+            "topic": "Derivadas",
+            "kind": "review",
+            "start": "2026-12-05T09:50:00-03:00",
+            "end": "2026-12-05T10:00:00-03:00"
+          },
+          {
+            "topic": "Limites",
+            "kind": "review",
+            "start": "2026-12-06T09:00:00-03:00",
+            "end": "2026-12-06T09:50:00-03:00"
+          },
+          {
+            "topic": "Derivadas",
+            "kind": "review",
+            "start": "2026-12-06T09:50:00-03:00",
+            "end": "2026-12-06T10:00:00-03:00"
+          }
+        ],
+        "elapsed_ms": 5258.38,
+        "calls": [
+          {
+            "model": "gpt-6-luna",
+            "input_tokens": 805,
+            "output_tokens": 775,
+            "cost_usd": "0.00046800",
+            "status": "succeeded"
+          }
+        ],
+        "cost_or_reservation_usd": "0.00046800"
+      }
+    },
+    "limitations": [
+      "Um cenário sintético, sem avaliação cega ou eficácia de aprendizagem.",
+      "A carga de referência não foi calibrada por disciplina.",
+      "Chamadas de interpretação não entram na medição local do escalonador. Não comparar latência do escalonador com a conversa inteira."
+    ]
+  },
+  "documents": {
+    "material_calculus": {
+      "concepts": 21,
+      "questions": 10,
+      "coverage": [
+        {
+          "id": "e0de64d1-c33f-4965-875c-52458be51b5c",
+          "name": "calculus.pdf",
+          "pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "warning": "",
+          "complete": true,
+          "total_chunks": 7,
+          "text_complete": true,
+          "interaction_ids": [
+            "0fca15ef-744a-446e-89ba-cf92bb7a55ae"
+          ],
+          "selected_chunks": 7,
+          "visual_review_pages": []
+        }
+      ],
+      "warnings": [
+        "Não foram reconstruídas nem corrigidas fórmulas corrompidas.",
+        "O material não fornece gabarito nem permite inferir a frequência desses tópicos em avaliações.",
+        "Alguns pré-requisitos foram nomeados pelo modelo sem detalhamento; estão marcados com alta incerteza e complexidade provisória para revisão."
+      ]
+    },
+    "material_physics": {
+      "concepts": 20,
+      "questions": 8,
+      "coverage": [
+        {
+          "id": "1f21fd6e-1dfd-4971-9d9b-3df04b955207",
+          "name": "physics.pdf",
+          "pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "warning": "",
+          "complete": true,
+          "total_chunks": 6,
+          "text_complete": true,
+          "interaction_ids": [
+            "14878065-0d0f-4466-9c75-44c19103e368",
+            "2fbec1b8-cdbf-4fe7-be52-bf17b09cc3f7"
+          ],
+          "selected_chunks": 6,
+          "visual_review_pages": []
+        }
+      ],
+      "warnings": [
+        "Alguns pré-requisitos foram nomeados pelo modelo sem detalhamento; estão marcados com alta incerteza e complexidade provisória para revisão."
+      ]
+    },
+    "material_economics": {
+      "concepts": 25,
+      "questions": 21,
+      "coverage": [
+        {
+          "id": "bf84162d-607f-46bb-be72-b8fe1cea5dca",
+          "name": "economics.pdf",
+          "pages": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "warning": "",
+          "complete": true,
+          "total_chunks": 7,
+          "text_complete": true,
+          "interaction_ids": [
+            "c1c688b2-56bc-45ba-b941-33ac7c7208e3",
+            "9cd10ef8-1ae8-4b97-9047-e36287920bc6",
+            "bcc21efa-7472-428c-ae82-e63b5c9083d0"
+          ],
+          "selected_chunks": 7,
+          "visual_review_pages": []
+        }
+      ],
+      "warnings": [
+        "Os nomes e o vínculo institucional do material aparecem no documento, mas não foram verificados externamente.",
+        "As instruções de entrega foram desconsideradas, pois não são conteúdo acadêmico.",
+        "Alguns pré-requisitos foram nomeados pelo modelo sem detalhamento; estão marcados com alta incerteza e complexidade provisória para revisão.",
+        "A relação entre as letras dos anagramas e a distribuição probabilística pressupõe um modelo de rearranjos aleatórios que não é especificado no enunciado.",
+        "A fórmula geral de contagem de regiões para k eventos foi inferida do objetivo da questão, não declarada no trecho."
+      ]
+    }
+  },
+  "financial": {
+    "authorization_cap_usd": "0.50",
+    "calls": 69,
+    "committed_usd": "0.02468930",
+    "known_cost_usd": "0.02468930",
+    "reserved_unknown_usd": "0",
+    "input_tokens": 126033,
+    "output_tokens": 24172,
+    "unknown_usage_count": 0
+  },
+  "time_to_first_token_ms": null,
+  "time_to_first_token_limitation": "Sem streaming: foram medidos processamento total e componentes; tempo até primeiro token não foi instrumentado.",
+  "negative_results": [
+    "Perguntas redundantes e convenção de dias incorreta no primeiro ensaio, corrigidas.",
+    "Escopo de academia e mapeamento de categoria corrigidos após ensaios reais.",
+    "Uma continuação de economia retornou resposta inválida; retomada posterior concluiu o texto sem reprocessar as seções já em cache.",
+    "Contrato inicial de mudança pontual gerou replanejamento indevido e extração parcial de horários; substituído por operações discriminadas e seleção local de horário.",
+    "Primeiro export da comparação falhou ao serializar Decimal; custos preservados no ledger.",
+    "Primeira comparação tinha rótulos livres de tópicos, incompatíveis com a rubrica; a comparação final usa nomes canônicos no schema."
+  ]
+}

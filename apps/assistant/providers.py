@@ -20,6 +20,11 @@ limites. Nunca afirme ter criado eventos. Só o backend cria propostas e confirm
 ações. Responda em português, sem HTML. Diferencie conhecimento geral de fontes
 verificadas. Se faltarem dados oficiais, peça o edital. Seja conciso.'''
 
+INSTRUCTIONS += ''' Organização pessoal e agenda estão DENTRO do escopo: trabalho,
+academia, alimentação, sono, lazer, deslocamento, férias e compromissos pessoais.
+Pode propor criar, editar ou excluir esses compromissos. Somente o backend os
+executa depois da confirmação. Não exija vínculo acadêmico para organizar a rotina.'''
+
 ANSWER_SCHEMA = {'type': 'object', 'properties': {'text': {'type': 'string'}}, 'required': ['text'], 'additionalProperties': False}
 SCOPE_SCHEMA = {'type': 'object', 'properties': {'scope': {'type': 'string', 'enum': ['academic', 'outside']}}, 'required': ['scope'], 'additionalProperties': False}
 
@@ -36,6 +41,8 @@ def ensure_external_enabled():
         raise ProviderUnavailable('Chamadas pagas desativadas no ambiente. As funcionalidades locais continuam disponíveis.', code='activation_pending')
     if not settings.OPENAI_API_KEY.strip():
         raise ProviderUnavailable('A chave da OpenAI ainda não foi configurada no servidor.', code='missing_key')
+    if not AgentPolicy.current().external_calls_allowed:
+        raise ProviderUnavailable('As consultas externas estão pausadas pela administração. Planejamento e extração local continuam disponíveis.', code='administratively_paused')
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -69,6 +76,11 @@ def _post(payload):
             raise ProviderUnavailable('A conta ou chave não tem permissão para esta operação. Confira as permissões no projeto OpenAI.', code='permission', rejected=True) from None
         if error.code == 404:
             raise ProviderUnavailable('O modelo ou endpoint não está disponível para este projeto OpenAI. Confira o identificador e o acesso ao modelo, sem repetir automaticamente a chamada.', code='model_unavailable', rejected=True) from None
+        if error.code == 400 and code == 'invalid_json_schema':
+            exception = ProviderUnavailable('Não foi possível preparar esta resposta. Tente novamente mais tarde.', code='schema_invalid', rejected=True)
+            diagnostic = str(detail.get('message',''))[:2500]
+            exception.schema_diagnostic = diagnostic.replace(settings.OPENAI_API_KEY,'[redacted]') if settings.OPENAI_API_KEY else diagnostic
+            raise exception from None
         if error.code == 429:
             if kind == 'insufficient_quota' or code in ('insufficient_quota','credit_balance_exhausted','billing_hard_limit_reached','organization_spend_limit_exceeded','project_spend_limit_exceeded','organization_usage_limit_exceeded'):
                 raise ProviderUnavailable('Créditos ou cota insuficientes no fornecedor. Confira o saldo e os limites na OpenAI; não haverá tentativa automática de recarga ou repetição.', code='insufficient_credit', rejected=True) from None
@@ -79,7 +91,10 @@ def _post(payload):
 
 
 @sensitive_variables()
-def complete(interaction, component, context, *, classification=False, tool_continuation=False, max_output_tokens=None, allow_tools=True, structured_schema=None):
+def complete(interaction, component, context, *, classification=False, tool_continuation=False, max_output_tokens=None, allow_tools=True, structured_schema=None, task_instructions=None):
+    from .models import Interaction
+    if Interaction.objects.filter(pk=interaction.pk, status__in=['cancelled', 'failed']).exists():
+        raise ProviderUnavailable('Solicitação interrompida.', code='cancelled')
     provider = settings.AGENT_PROVIDER
     if provider == 'openai':
         ensure_external_enabled()
@@ -88,14 +103,19 @@ def complete(interaction, component, context, *, classification=False, tool_cont
     policy = AgentPolicy.current()
     model = policy.selected_model or settings.AGENT_MODEL
     schema = structured_schema or (SCOPE_SCHEMA if classification else ANSWER_SCHEMA)
-    output_bound = min(150, policy.output_tokens) if classification else policy.output_tokens
+    output_limit = policy.interpretation_output_tokens if component == 'document_interpretation' else policy.output_tokens
+    output_bound = min(150, output_limit) if classification else output_limit
     if max_output_tokens is not None:
         output_bound = min(output_bound, max_output_tokens)
     instructions = INSTRUCTIONS + (' Classifique a finalidade educacional da mensagem e do contexto.' if classification else '')
+    if task_instructions:
+        instructions += '\n' + task_instructions
     # UTF-8 byte count is a deliberately conservative token bound; include schema/envelope.
     tools = [] if classification or tool_continuation or not allow_tools or structured_schema else [CONTEXT_TOOL]
     bound = input_bound(context,schema,tools,instructions)
     call = reserve(interaction, component, model, provider, bound, output_bound)
+    from .diagnostics import record
+    record(interaction,'provider_input',{'call_id':call.pk,'component':component,'model':model,'instructions':instructions,'context':context,'schema':schema})
     start = time.monotonic()
     try:
         if provider == 'mock':
@@ -113,6 +133,7 @@ def complete(interaction, component, context, *, classification=False, tool_cont
         if tools:
             payload.update(tools=tools, parallel_tool_calls=False)
         response = _post(payload)
+        record(interaction,'provider_output',{'call_id':call.pk,'status':response.get('status'),'output':response.get('output'),'incomplete_details':response.get('incomplete_details')})
         usage = response.get('usage') or {}
         settle(call, {'input_tokens': usage.get('input_tokens'), 'output_tokens': usage.get('output_tokens'),
                       'cached_tokens': (usage.get('input_tokens_details') or {}).get('cached_tokens'),
@@ -120,6 +141,8 @@ def complete(interaction, component, context, *, classification=False, tool_cont
                       'cache_write_12h_tokens': ((usage.get('input_tokens_details') or {}).get('cache_write_tokens_details') or {}).get('ttl_12h_tokens'),
                       'reasoning_tokens': (usage.get('output_tokens_details') or {}).get('reasoning_tokens')}, int((time.monotonic()-start)*1000))
         if response.get('status') != 'completed':
+            if (response.get('incomplete_details') or {}).get('reason') == 'max_output_tokens':
+                raise ProviderUnavailable('A resposta atingiu o limite de saída. Confira os limites no painel ou divida o material em seções menores.', code='output_limit')
             raise ProviderUnavailable('A resposta do provedor não foi concluída.')
         requested_tools = [item for item in response.get('output', []) if item.get('type') == 'function_call']
         if requested_tools:
@@ -148,16 +171,21 @@ def complete(interaction, component, context, *, classification=False, tool_cont
             reject_call(call, error.code, elapsed)
         else:
             LLMCall.objects.filter(pk=call.pk, status='reserved').update(status='unknown', error_code=error.code, duration_ms=elapsed)
+            LLMCall.objects.filter(pk=call.pk).update(error_code=error.code)
         safe_messages = {
+            'output_limit': 'A resposta atingiu o limite de saída. Confira os limites no painel ou divida o material em seções menores.',
             'authentication': 'Chave da OpenAI inválida, revogada ou expirada. Atualize a chave no servidor e reabilite o provedor no painel administrativo.',
             'permission': 'A conta ou chave não tem permissão para esta operação. Confira as permissões no projeto OpenAI.',
             'insufficient_credit': 'Créditos ou cota insuficientes no fornecedor. Confira o saldo e os limites na OpenAI; não haverá recarga nem repetição automática.',
             'rate_limit': 'O limite de requisições do fornecedor foi atingido. Aguarde antes de tentar novamente.',
             'model_unavailable': 'O modelo ou endpoint não está disponível para este projeto OpenAI. Confira o identificador e o acesso ao modelo; a chamada não será repetida automaticamente.',
         }
-        raise ProviderUnavailable(safe_messages.get(error.code, 'Não foi possível obter uma resposta válida da IA. Os recursos locais continuam disponíveis.'), code=error.code, rejected=error.rejected) from None
+        exception = ProviderUnavailable(safe_messages.get(error.code, 'Não foi possível obter uma resposta válida da IA. Os recursos locais continuam disponíveis.'), code=error.code, rejected=error.rejected)
+        if hasattr(error,'schema_diagnostic'): exception.schema_diagnostic=error.schema_diagnostic
+        raise exception from None
     except (ValueError, KeyError, TypeError, ValidationError):
         # Do not release uncertain reservations. Successful usage remains recorded
         # even when the returned answer cannot be displayed.
         LLMCall.objects.filter(pk=call.pk, status='reserved').update(status='unknown', error_code='invalid_response', duration_ms=int((time.monotonic()-start)*1000))
-        raise ProviderUnavailable('Não foi possível obter uma resposta válida da IA. Tente uma orientação ou um planejamento local.') from None
+        LLMCall.objects.filter(pk=call.pk).update(error_code='invalid_response')
+        raise ProviderUnavailable('Não foi possível obter uma resposta válida da IA. Tente uma orientação ou um planejamento local.', code='invalid_response') from None

@@ -45,3 +45,14 @@ A regra pode declarar nível **menor** que o permitido, nunca **maior**. O `vali
 1. Baixar o PDF e nomear conforme o guia. 2. Ler o artigo e criar/editar as evidências com página. 3. Marcar `validada`. 4. Ligar a evidência a uma regra (ou criar a regra) e escolher o nível. 5. Rodar `python validar_base.py`; o comando sincroniza e salva os status das regras. 6. Revisar o diff por pull request.
 
 Os textos estão em UTF-8 com acentos, porque aparecem para o aluno. Confirmar com o Codex se o ingestor aceita.
+
+## Rastreabilidade dos PDFs fornecidos
+
+O lote de 29/11/2026 mantém o esquema 2.0 e acrescenta metadados compatíveis com o carregador existente. São 96 registros em 14 artigos, incluindo 57 candidatos novos pendentes de revisão. Não há limite de três evidências por artigo.
+
+- `fonte_documental`, no artigo: entrada no ZIP, hashes SHA-256 do ZIP e do PDF, total de páginas e cobertura da extração.
+- `rastreabilidade`, na evidência: páginas físicas do PDF iniciadas em 1, trecho normalizado, hash do trecho e indicação explícita de que conferência textual não equivale a aprovação científica.
+- `sistema_paginacao`, nos novos registros: `pdf_1_based`. Referências legadas podem usar numeração editorial; localizar os trechos por `rastreabilidade.paginas_pdf`.
+- `temas`, `desfecho`, `lote_extracao` e `revisao`, nos candidatos novos: organização para recuperação e revisão. Não são regras de aplicação.
+
+Execute `python scripts/audit_scientific_bundle.py --archive CAMINHO_DO_ZIP`, a partir da raiz, para comparar documentos e trechos com a fonte. Sem o arquivo original, o auditor verifica apenas integridade interna. Esse comando não altera aprovações nem o banco institucional. O relatório completo está em `docs/SCIENTIFIC_EVIDENCE_AUDIT_2026_11_29.md`.

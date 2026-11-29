@@ -27,7 +27,16 @@
       "limitacoes": "Meta-análise de estudos heterogêneos; associação não prova causalidade nem que uma agenda isolada melhore resultados.",
       "origem_da_informacao": "trecho_do_artigo",
       "referencia_pagina": 1,
-      "status_validacao": "validada"
+      "status_validacao": "validada",
+      "rastreabilidade": {
+        "paginas_pdf": [
+          1
+        ],
+        "trecho_fonte": "Results show that time management is moderately related to job performance, academic achievement, and wellbeing. Time management also shows a moderate, negative relationship with distress. Interestingly, individual differences and contextual factors have a much weaker association with time management, with the notable exception of conscientiousness. The extremely weak correlation with gender was unexpected: women seem to manage time better than men, but the difference is very slight. Further, we found that the link between time management and job performance seems to increase over the years: time management is more likely to get people a positive performance review at work today than in the early 1990s.",
+        "sha256_trecho": "905c461e5e7bb320ad5649277c20696b2129c616f91f1d36d8627b0c8102f8e0",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
     },
     {
       "id_evidencia": "ART-004-E2",
@@ -37,7 +46,16 @@
       "limitacoes": "Associação em grupo.",
       "origem_da_informacao": "resumo_do_artigo",
       "referencia_pagina": null,
-      "status_validacao": "pendente"
+      "status_validacao": "pendente",
+      "rastreabilidade": {
+        "paginas_pdf": [
+          14
+        ],
+        "trecho_fonte": "the substantial magnitude of the effect (r = 0.451). The relationship is not surprising: conscientiousness entails orderliness and organization, which overlap significantly with time management. That time management correlates so strongly with personality (and so little with other individual differences) lends credence to the dispositional view of time management [101–103]. However, this finding should not be taken to mean that time management is a highly inheritable, fixed ability. Having a “you either have it or you don’t” view of time management is not only counterproductive [104] but also runs counter to evidence showing that time management training does, in fact, help people manage their time",
+        "sha256_trecho": "c18e2d38ee766aec0aa9b7ecc23149cc6bb0b2de7b1cd613d80c62084d441c33",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
     },
     {
       "id_evidencia": "ART-004-E3",
@@ -47,7 +65,16 @@
       "limitacoes": "Interpretação dos autores sobre resultados agregados.",
       "origem_da_informacao": "resumo_do_artigo",
       "referencia_pagina": null,
-      "status_validacao": "pendente"
+      "status_validacao": "pendente",
+      "rastreabilidade": {
+        "paginas_pdf": [
+          10
+        ],
+        "trecho_fonte": "On the whole, time management has a slightly stronger impact on wellbeing than on performance. This is unexpected, considering how the dominant discourse points to time management as a skill for professional career development. Of course, the dominant discourse also frames time management as necessary for wellbeing and stress reduction, but to a much lesser extent. Our finding that time management has a stronger influence on wellbeing in no way negates the importance of time management as a work skill. Rather, this finding challenges the intuitive notion that time management is more effective for work than for other life domains. As further evidence, notice how",
+        "sha256_trecho": "1176d29aeed739b75d4ac2ad51402bb5ceeb7dbb5e36168dc4151e2e0990334d",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
     },
     {
       "id_evidencia": "ART-004-E4",
@@ -57,7 +84,149 @@
       "limitacoes": "Resultado específico a testes padronizados; não contradiz as associações com outros resultados acadêmicos. Associação não demonstra causalidade.",
       "origem_da_informacao": "trecho_do_artigo",
       "referencia_pagina": 10,
-      "status_validacao": "validada"
+      "status_validacao": "validada",
+      "rastreabilidade": {
+        "paginas_pdf": [
+          10
+        ],
+        "trecho_fonte": "standardized tests. This is perhaps due to the fact that standardized tests tap more into fluid intelligence, a measure of intelligence independent of acquired knowledge [91]. GPA and regular exam scores, in contrast, tap more into crystallized intelligence, which depends mostly on accumulated knowledge. Time management can thus assist students in organizing their time to acquire the knowledge necessary to ace a regular exam; for standardized exams that depend less on knowledge and more on intelligence, however, time management may be less helpful. Evidence from other studies bears this out: middle school students’ IQ predicts standardized achievement tests scores better than self-control while self-control predicts",
+        "sha256_trecho": "26eef373ff6b51c0bcd334a9135de2235f1d081083f5599662a0673f06d41fd5",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-004-E5",
+      "descricao": "A síntese relaciona gestão do tempo a resultados acadêmicos e a comportamentos como procrastinação e motivação, com magnitudes diferentes entre os desfechos.",
+      "tipo_de_relacao": "associacao",
+      "populacao_ou_contexto": "Estudantes dos estudos de gestão do tempo incluídos na meta-análise.",
+      "limitacoes": "Associações de comportamentos e notas não são intercambiáveis; amostras podem se sobrepor e a heterogeneidade é alta.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 10,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "gestao_do_tempo",
+        "procrastinacao",
+        "motivacao"
+      ],
+      "desfecho": "Distinção entre resultados comportamentais e acadêmicos.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          10
+        ],
+        "trecho_fonte": "Table 5. Time management and performance in academic settings. Variable k N R 95% CI Q(df) τ2 τ2(SE) I2 Academic Achievement (overall) 76 30,605 0.262��� 0.223–0.300 916.31 (75) 0.029 0.007 91.81 Results-based performance (overall) 63 27,225 0.196��� 0.160–0.232 535.28 (62) 0.018 0.005 88.41 GPA 57 24,270 0.213��� 0.178–0.247 384.48 (56) 0.014 0.004 85.43 Standardized Tests 7 6,270 0.011 -0.053–0.094 33.35 (6) 0.007 0.006 82.01 Test Scores 3 603 0.228��� 0.151–0.303 1.21 (2) 0 0.005 0 Behavior-based performance (overall) 28 8,186 0.430��� 0.365–0.490 310.83 (27) 0.037 0.013 91.31 Procrastination (reverse coded) 14 3,558 0.490��� 0.399–0.572 136.62 (13) 0.040 0.020 90.48 Motivation 17 5,805 0.381��� 0.302–0.454 178.85 (16) 0.031 0.013 91.05 � p< .05 �� p< .01 ��� p< .001. k = number of studies related to the variable | N = total sample size related to the variable. r = effect size of the correlation between time management and the variable | 95% CI = confidence interval of the effect size. Q = Cochran’s Q, a measure of between-study heterogeneity | τ2 = measure of between-study variance | I2 = alternative",
+        "sha256_trecho": "700fafcdf3a68b8c09d1307be080e48c9cff16f7b6063819e2623f63aa62063f",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-004-E6",
+      "descricao": "Os autores ressaltam que condições como renda, educação e acesso a recursos afetam a possibilidade de gerir o tempo.",
+      "tipo_de_relacao": "contexto",
+      "populacao_ou_contexto": "Discussão sobre limites sociais e materiais da gestão do tempo.",
+      "limitacoes": "Discussão interpretativa, não estimativa causal de cada condição; evitar atribuir toda dificuldade a disciplina individual.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 15,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "gestao_do_tempo",
+        "restricoes_da_rotina"
+      ],
+      "desfecho": "Condições materiais para aplicar recomendações.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          15
+        ],
+        "trecho_fonte": "being “good” at time management is often a function of income, education, and various types of privilege [42, 43, 46, 109]. The hackneyed maxim that “you have as many hours in a day as Beyonce ́,” for instance, blames people for their “poor” time management in pointing out that successful people have just as much time but still manage to get ahead. Yet this ill-conceived maxim glosses over the fact that Beyonce ́ and her ilk do, in a sense, have more hours in a day than average people who can’t afford a nanny, chauffeur, in-house chefs, and a bevy of personal assistants. Future research should thus look into ways to make time management more accessible. Furthermore, this meta-analysis rests on the assumption that time management training programs do enhance people’s time management skills. Previous reviews have noted the opacity surrounding time management interventions—studies often don’t explain what, exactly, is taught in time management training seminars [18]. As a result, comparing the effect of different interventions might come down to comparing apples and oranges. (This might partly account for the",
+        "sha256_trecho": "d73d4dd53eea297d5c0939287886c6bd5bbb1b2f1abbdf17ee2aca2416cda3a9",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-004-E7",
+      "descricao": "A descrição insuficiente do conteúdo de treinamentos de gestão do tempo dificulta comparar intervenções.",
+      "tipo_de_relacao": "contexto",
+      "populacao_ou_contexto": "Limitações metodológicas discutidas na meta-análise.",
+      "limitacoes": "Não sustenta que qualquer treinamento ou ferramenta digital reproduza os resultados agregados.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 15,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "gestao_do_tempo",
+        "comparacao_de_intervencoes"
+      ],
+      "desfecho": "Reprodutibilidade e comparabilidade das intervenções.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          15
+        ],
+        "trecho_fonte": "studies often don’t explain what, exactly, is taught in time management training seminars [18]. As a result, comparing the effect of different interventions might come down to comparing apples and oranges. (This might partly account for the high heterogeneity between studies.) We hope that our definition of time management will spur future research into crafting more consistent, valid, and generalizable interventions that will allow for more meaningful comparisons. Finally, most time management studies are cross-sectional. Yet it is very likely that the effect of time management compounds over time. If time management can help students get better grades, for instance, those grades can lead to better jobs down the line [110]. Crucially, learning a skill takes time, and if time management helps people make the time to learn a skill, then time management stands to dramatically enrich people’s lives. For this reason, longitudinal studies can track different cohorts to see how time management affects people’s lives over PLOS ONE Does time management work? A meta-analysis PLOS ONE | https://doi.org/10.1371/journal.pone.0245066 January 11, 2021 15 / 20",
+        "sha256_trecho": "b623d64809eb462a48f7d5cb0d7734dd1848d2c80e6f17705504287da42092af",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-004-E8",
+      "descricao": "A maioria dos estudos de gestão do tempo considerada era transversal; os autores pedem pesquisas longitudinais.",
+      "tipo_de_relacao": "contexto",
+      "populacao_ou_contexto": "Desenhos dos estudos incluídos na síntese.",
+      "limitacoes": "Resultados predominantemente correlacionais não estabelecem efeitos causais de mudanças no planejamento.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 15,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "gestao_do_tempo",
+        "causalidade"
+      ],
+      "desfecho": "Limitação de causalidade e evolução temporal.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          15
+        ],
+        "trecho_fonte": "Finally, most time management studies are cross-sectional. Yet it is very likely that the effect of time management compounds over time. If time management can help students get better grades, for instance, those grades can lead to better jobs down the line [110]. Crucially, learning a skill takes time, and if time management helps people make the time to learn a skill, then time management stands to dramatically enrich people’s lives. For this reason, longitudinal studies can track different cohorts to see how time management affects people’s lives over PLOS ONE Does time management work? A meta-analysis PLOS ONE | https://doi.org/10.1371/journal.pone.0245066 January 11, 2021 15 / 20",
+        "sha256_trecho": "09bf9df0a6f2889e6541b1d6131596bca28fc683a224f1d83ea56415eaf66ea2",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
     }
-  ]
+  ],
+  "fonte_documental": {
+    "arquivo_zip": "ARTIGOS.zip",
+    "entrada_zip": "ARTIGOS/004.pdf",
+    "sha256_zip": "6dd8efbfa0abb2447dea3823a0a359b6f148683cebb707a18427ab7189c4bde8",
+    "sha256_pdf": "9e348ddf6c50a82a6aa2f56f53d308c775df69b1d007fd84570cc61056ca581f",
+    "total_paginas_pdf": 20,
+    "paginas_sem_texto": [],
+    "data_extracao": "2026-11-29",
+    "versao_rastreabilidade": "1.0",
+    "paginacao": "rastreabilidade.paginas_pdf usa índice físico iniciado em 1; referencia_pagina legada pode usar paginação editorial ou de manuscrito.",
+    "cobertura": "Texto extraído de todas as páginas; curadoria de achados nas seções selecionadas. Não declara extração exaustiva de todos os resultados ou conferência de referências e suplementos não enviados."
+  }
 }

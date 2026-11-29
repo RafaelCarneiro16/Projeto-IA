@@ -27,7 +27,16 @@
       "limitacoes": "Descrição de hábitos de uma amostra; não mede o desempenho.",
       "origem_da_informacao": "trecho_do_artigo",
       "referencia_pagina": 471,
-      "status_validacao": "validada"
+      "status_validacao": "validada",
+      "rastreabilidade": {
+        "paginas_pdf": [
+          2
+        ],
+        "trecho_fonte": "To investigate students’ real-world study behaviours, we surveyed 177 college students and asked them (1) to list strategies they used when studying (an open-ended, free report question) and (2) to choose whether they would reread or practise recall after studying a textbook chapter (a forced report question). The results of both questions point to the same conclusion: A majority of students repeatedly read their notes or textbook (despite the limited benefits of this strategy), but relatively few engage in self-testing or retrieval practise while studying. We propose that many students experience illusions of competence while studying and that these illusions have significant consequences for the",
+        "sha256_trecho": "bc9defb69ab57bf1f9767db00bc8affb6819980fc96cea2f8b0d73fc3c974173",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
     },
     {
       "id_evidencia": "ART-009-E2",
@@ -37,7 +46,120 @@
       "limitacoes": "Interpretação teórica baseada em um questionário; o estudo não mede diretamente ilusões de competência nem demonstra que elas causem a escolha dessas estratégias.",
       "origem_da_informacao": "trecho_do_artigo",
       "referencia_pagina": 478,
-      "status_validacao": "validada"
+      "status_validacao": "validada",
+      "rastreabilidade": {
+        "paginas_pdf": [
+          9
+        ],
+        "trecho_fonte": "Our results fit with the broad theoretical notion that students experience illusions of competence when monitoring their own learning (Bjork, 1999; Jacoby, Bjork, & Kelley, 1994; Koriat & Bjork, 2005). Koriat and Bjork (2005) argued that illusions of competence tend to occur when students’ judgements of learning are biased by information available during study but not available during testing (see also Jacoby et al., 1994). Several experimental findings are consistent with this view. For example, students’ judgements of learning are less accurate when made in study trials than in test trials (Dunlosky & Nelson, 1992). Students are less accurate at judging the difficulty of anagrams",
+        "sha256_trecho": "e89b5f736d3dbc2d48ab058f47162c92d95e30a5c4cf89c945c36633401ec98f",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-009-E3",
+      "descricao": "Relatar uso de exercícios ou flashcards não assegura prática de recuperação: o estudante pode copiar respostas ou apenas reler cartões.",
+      "tipo_de_relacao": "contexto",
+      "populacao_ou_contexto": "Interpretação metodológica de respostas abertas de 177 universitários.",
+      "limitacoes": "A pesquisa não observou cada sessão; são ambiguidades do instrumento, não classificação de todo usuário de flashcards.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 5,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "questionario",
+        "flashcards",
+        "pratica_de_recuperacao"
+      ],
+      "desfecho": "Ambiguidade entre nome da atividade e ação executada.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          5
+        ],
+        "trecho_fonte": "Each activity could be interpreted as a type of selftesting, but of course there are ways students might use these study methods without engaging in retrieval practice. For example, students may read practice questions and then look up and copy answers from the text. This would qualify as answering practice problems but students who do this would not be practising or even attempting recall of the answers. Likewise, students may write facts on flashcards and repeatedly read them rather than practising recall. A clear limitation of the free response question is that our procedure did not prompt each student to Figure 1. Frequency distribution showing the number of strategies listed by students. 474 KARPICKE, BUTLER, ROEDIGER Downloaded By: [Purdue University] At: 18:51 8 April 2009",
+        "sha256_trecho": "645dc1cfaaed382505bcee39fcf9abc4b1e7cef02f492d9ce6362883ec471b05",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-009-E4",
+      "descricao": "A proporção que escolheu autoteste foi maior no cenário que permitia reestudar depois; as justificativas enfatizaram o feedback para novo estudo.",
+      "tipo_de_relacao": "associacao",
+      "populacao_ou_contexto": "Grupos que responderam a versões diferentes de uma pergunta hipotética.",
+      "limitacoes": "Preferência declarada não é aprendizagem observada; não tratar a diferença como efeito causal de uma recomendação da ELEVA.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 7,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "autoteste",
+        "feedback",
+        "questionario"
+      ],
+      "desfecho": "Escolha declarada conforme possibilidade de reestudo.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          7
+        ],
+        "trecho_fonte": "The percentage of students choosing self-testing increased when students could reread after the test (42% in Question 2 vs 18% in Question 1) and the percentage was about equal to the percentage of students choosing repeated reading (42% vs 41%). Students’ explanations of their choices indicated that the increased likelihood of choosing testing was due to the possibility of restudying after the test. Of the 32 students who chose self-testing, 25 provided unambiguous explanations that we categorised as testing for feedback or testing to practise recall. A total of 23 students (30%) indicated that they would test themselves to generate feedback they could use when restudying whereas only two students (3%) chose testing because they believed the act of practising recall would help them remember in the future. The results of Version 2 of Question 2 expand on the results of Version 1 by showing that students were more likely to select self-testing when they could restudy after testing but that very few students are aware that the act of practising recall itself enhances learning. What is perhaps most striking",
+        "sha256_trecho": "1d9ded59c41d72c82707d4a47aaef3cd5a8e2b359a349b1504fa1d014a538d44",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-009-E5",
+      "descricao": "Os autores discutem que o formato e o enquadramento das perguntas podem explicar diferenças nas frequências de autoteste relatadas entre pesquisas.",
+      "tipo_de_relacao": "contexto",
+      "populacao_ou_contexto": "Comparação de resultados de questionários com formatos abertos e de escolha.",
+      "limitacoes": "Hipótese metodológica dos autores; percentuais de um questionário não podem ser transportados diretamente para outro.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 8,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "questionario",
+        "validade_de_medicao"
+      ],
+      "desfecho": "Sensibilidade do autorrelato à formulação das perguntas.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          8
+        ],
+        "trecho_fonte": "the framing of this question may have influenced students’ responses (see Schuman & Presser, 1996; Schwarz, 1999). It is well known that a single question can be framed in different ways and alter the choices and decisions people make (Tversky & Kahneman, 1981). Nevertheless our results generally agree with those of Kornell and Bjork in showing that few students view retrieval practice as a method of enhancing learning. Further, the differences between the two sets of results highlight potentially important differences between free and forced report methods of questioning. TABLE 3 Version 2 of Question 2 Imagine you are reading a textbook chapter for an upcoming exam. After you have read the chapter one time, would you rather: Overall Test for feedback Test to practise recall A. Go back and restudy either the entire chapter or certain parts of the chapter 40.8 (31) B. T ry to recall material from the chapter (with the possibility of restudying afterward) 42.1 (32) 30.3 (23) 2.6 (2) C. Use some other study technique 17.1 (13) Percent of students who chose to restudy, self-test",
+        "sha256_trecho": "e99cd6ab02f8850e2a2c9ea8cd21c204e0b77f044ca47e64caeda04479fe8c7e",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
     }
-  ]
+  ],
+  "fonte_documental": {
+    "arquivo_zip": "ARTIGOS.zip",
+    "entrada_zip": "ARTIGOS/009.pdf",
+    "sha256_zip": "6dd8efbfa0abb2447dea3823a0a359b6f148683cebb707a18427ab7189c4bde8",
+    "sha256_pdf": "061faee69ffac8e025fa31a9d73ad3126d8f84d69636546181b4db6c32af1bbd",
+    "total_paginas_pdf": 10,
+    "paginas_sem_texto": [],
+    "data_extracao": "2026-11-29",
+    "versao_rastreabilidade": "1.0",
+    "paginacao": "rastreabilidade.paginas_pdf usa índice físico iniciado em 1; referencia_pagina legada pode usar paginação editorial ou de manuscrito.",
+    "cobertura": "Texto extraído de todas as páginas; curadoria de achados nas seções selecionadas. Não declara extração exaustiva de todos os resultados ou conferência de referências e suplementos não enviados."
+  }
 }

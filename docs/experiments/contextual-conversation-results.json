@@ -1,0 +1,235 @@
+{
+  "as_of_brasilia": "2026-11-29T11:07:22.070080-03:00",
+  "cases": {
+    "routine": {
+      "source": ".cache/context-real-routine-final.json",
+      "interaction_ids": [
+        "175fb3cc-9560-451f-a559-cc30bc767cdb",
+        "b3c7d213-1adb-462d-8fa8-099461369220",
+        "48a4f5a5-e329-494e-a1b9-818b7e3f8b21"
+      ],
+      "requests": [
+        "Organize minha rotina até 2026-12-20. Trabalho segunda a sexta das 8h às 17h, com intervalo das 12h às 13h. Tenho aulas terça e quinta das 19h às 21h. Nesses dias saio de ônibus às 18h e chego à faculdade às 18h40; na volta saio às 21h15 e chego em casa às 22h. Não altere esses horários.",
+        "Pode adicionar a rotina.",
+        "Confirmo essa prévia, pode salvar."
+      ],
+      "responses": [
+        "calendar_proposal",
+        "message",
+        "message"
+      ],
+      "database": {
+        "events": 63,
+        "exams": 0,
+        "series": 6,
+        "tasks": 0,
+        "completed_tasks": 0,
+        "daily_goals": 0,
+        "plans": 0,
+        "active_demands": 0
+      },
+      "account_inactive": true
+    },
+    "continuity": {
+      "source": ".cache/context-real-continuity-final-v2.json",
+      "interaction_ids": [
+        "c206484f-ff70-44b7-84d8-f1416ec064a1",
+        "e5ab44ad-3509-4e52-bc89-4db426c58e7a",
+        "5eb8d55d-ba85-4404-b1c5-cdba162a1ef5",
+        "d4fad482-3af9-4763-84e8-6a435439e8bd"
+      ],
+      "requests": [
+        "Preciso de um plano de limites e derivadas para daqui a 12 dias. Tenho sábado das 9h às 12h e domingo das 9h às 11h.",
+        "Antes: o que é recuperação ativa?",
+        "Voltando ao plano: só posso sábado agora.",
+        "Pode adicionar tudo."
+      ],
+      "responses": [
+        "proposal",
+        "message",
+        "proposal",
+        "message"
+      ],
+      "database": {
+        "events": 4,
+        "exams": 0,
+        "series": 0,
+        "tasks": 4,
+        "completed_tasks": 0,
+        "daily_goals": 4,
+        "plans": 1,
+        "active_demands": 1
+      },
+      "account_inactive": true
+    },
+    "goal": {
+      "source": ".cache/context-real-goal-final.json",
+      "interaction_ids": [
+        "37ef62cb-c90a-4616-a7af-16b62c7969a3",
+        "f9ea1950-7f6f-4912-9272-92039b871eaa",
+        "aad3ef38-d299-4190-a21f-591d37c94f83",
+        "e7546f44-4cbf-4822-adc1-12f94419f4be"
+      ],
+      "requests": [
+        "Quero resolver cinco questões de limites amanhã, como meta sem horário.",
+        "Pode adicionar.",
+        "Concluí essa meta.",
+        "Pode confirmar a conclusão."
+      ],
+      "responses": [
+        "calendar_proposal",
+        "message",
+        "calendar_proposal",
+        "message"
+      ],
+      "database": {
+        "events": 0,
+        "exams": 0,
+        "series": 0,
+        "tasks": 1,
+        "completed_tasks": 1,
+        "daily_goals": 1,
+        "plans": 1,
+        "active_demands": 1
+      },
+      "account_inactive": true
+    },
+    "composite": {
+      "source": ".cache/context-real-composite-final-v2.json",
+      "interaction_ids": [
+        "7c10e6cb-5317-4345-b0d9-168da54b5ffe",
+        "b7572e79-547c-408b-a7d6-16577cbfc8df"
+      ],
+      "requests": [
+        "Tenho prova de limites e derivadas em 2026-12-09 às 15h, termina às 17h. Preciso também entregar a lista nesse dia. Quero um plano usando meus sábados e domingos das 9h às 12h, com prova, entrega, tarefas, metas e sessões relacionadas.",
+        "Pode adicionar a proposta completa."
+      ],
+      "responses": [
+        "proposal",
+        "message"
+      ],
+      "database": {
+        "events": 7,
+        "exams": 1,
+        "series": 0,
+        "tasks": 7,
+        "completed_tasks": 0,
+        "daily_goals": 6,
+        "plans": 1,
+        "active_demands": 1
+      },
+      "account_inactive": true
+    },
+    "materials": {
+      "source": ".cache/context-real-scope-v2.json",
+      "interaction_ids": [
+        "2ad8c4de-168c-4622-b893-a0208b4c7d0a",
+        "ebae4717-f39b-4a28-897e-490b10b044aa",
+        "67a52d9f-68b2-4b76-bd08-32af2fef745e"
+      ],
+      "requests": [
+        "Prepare um plano de limites e derivadas com a lista anexada para daqui a 12 dias. Tenho sábado e domingo das 9h às 12h.",
+        "Correto, esses são os conteúdos.",
+        "Pode adicionar o plano."
+      ],
+      "responses": [
+        "questions",
+        "proposal",
+        "message"
+      ],
+      "database": {
+        "events": 4,
+        "exams": 0,
+        "series": 0,
+        "tasks": 4,
+        "completed_tasks": 0,
+        "daily_goals": 4,
+        "plans": 1,
+        "active_demands": 1
+      },
+      "account_inactive": true
+    },
+    "explanation": {
+      "source": ".cache/context-real-explanation.json",
+      "interaction_ids": [
+        "f6e9b8e3-12a8-4b26-9d25-9fcec29ce5f4"
+      ],
+      "requests": [
+        "Explique o que é uma derivada, com um exemplo simples. Não quero um plano nem tenho rotina cadastrada."
+      ],
+      "responses": [
+        "message"
+      ],
+      "database": {
+        "events": 0,
+        "exams": 0,
+        "series": 0,
+        "tasks": 0,
+        "completed_tasks": 0,
+        "daily_goals": 0,
+        "plans": 0,
+        "active_demands": 0
+      },
+      "account_inactive": true
+    }
+  },
+  "live_browser": {
+    "exit_code": 0,
+    "events": 7,
+    "calls": [
+      {
+        "component": "understanding",
+        "status": "succeeded",
+        "input_tokens": 3839,
+        "output_tokens": 453,
+        "duration_ms": 3538,
+        "cost_usd": "0.00061040"
+      },
+      {
+        "component": "confirmation_understanding",
+        "status": "succeeded",
+        "input_tokens": 547,
+        "output_tokens": 23,
+        "duration_ms": 1372,
+        "cost_usd": "0.00006620"
+      }
+    ],
+    "timings": {
+      "plan_ready_ms": 4590,
+      "total_flow_ms": 9469,
+      "requests": [
+        {
+          "acknowledgement_ms": 139,
+          "status": 202
+        },
+        {
+          "acknowledgement_ms": 456,
+          "status": 202
+        }
+      ],
+      "first_token_ms": null
+    },
+    "account_disabled": true,
+    "limitation": "Uma execução final, sem inferência estatística de confiabilidade/latência."
+  },
+  "financial": {
+    "new_authorization_cap_usd": "0.05",
+    "committed_usd": "0.03667750",
+    "remaining_authorized_usd": "0.01332250",
+    "calls": 71,
+    "input_tokens": 249330,
+    "output_tokens": 23489,
+    "unknown_usage": 0,
+    "models": [
+      "gpt-6-luna"
+    ],
+    "includes": "Todos os ensaios do novo pedido, inclusive falhas e reproduções, sob lock e teto compartilhado entre contas."
+  },
+  "active_synthetic_accounts": 0,
+  "unfinished_jobs": 0,
+  "limitations": [
+    "Casos sintéticos; interpretações finais reais não demonstram eficácia pedagógica ou confiabilidade universal.",
+    "Resultados negativos e evidências privadas por etapa foram preservados; não atribuir falhas antigas sem entrada/saída ao modelo.",
+    "Custo estimado com a versão de preços cadastrada, sem reconciliação de fatura."
+  ]
+}

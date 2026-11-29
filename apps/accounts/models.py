@@ -10,6 +10,30 @@ class User(AbstractUser):
 
     email = models.EmailField("e-mail", unique=True)
 
+    def save(self, *args, **kwargs):
+        from django.core.exceptions import ValidationError
+        from django.db import transaction
+        from apps.assistant.models import AgentPolicy
+        with transaction.atomic():
+            updated = kwargs.get('update_fields')
+            changes_access = updated is None or bool({'is_active', 'is_superuser'} & set(updated))
+            if self.pk and changes_access and (not self.is_active or not self.is_superuser):
+                AgentPolicy.current(); AgentPolicy.objects.select_for_update().get(pk=1)
+                previous = type(self).objects.filter(pk=self.pk, is_active=True, is_superuser=True).exists()
+                if previous and not type(self).objects.filter(is_active=True, is_superuser=True).exclude(pk=self.pk).exists():
+                    raise ValidationError('O último superadministrador ativo precisa ser preservado.')
+            return super().save(*args, **kwargs)
+
+    def delete(self, *args, **kwargs):
+        from django.core.exceptions import ValidationError
+        from django.db import transaction
+        from apps.assistant.models import AgentPolicy
+        with transaction.atomic():
+            AgentPolicy.current(); AgentPolicy.objects.select_for_update().get(pk=1)
+            if type(self).objects.filter(pk=self.pk, is_active=True, is_superuser=True).exists() and not type(self).objects.filter(is_active=True, is_superuser=True).exclude(pk=self.pk).exists():
+                raise ValidationError('O último superadministrador ativo precisa ser preservado.')
+            return super().delete(*args, **kwargs)
+
     class Meta(AbstractUser.Meta):
         verbose_name = "usuário"
         verbose_name_plural = "usuários"
@@ -24,6 +48,7 @@ class StudentProfile(models.Model):
         PRIMARY = "primary", "Ensino fundamental"
         SECONDARY = "secondary", "Ensino médio"
         HIGHER = "higher", "Ensino superior"
+        HIGHER_ONGOING = 'higher_ongoing', 'Graduação em andamento'
         POSTGRADUATE = "postgraduate", "Pós-graduação"
         INDEPENDENT = "independent", "Estudo independente"
 
@@ -82,6 +107,11 @@ class StudentProfile(models.Model):
         help_text="Opcional. Permite usar seus registros, sem identificação pessoal, para treinar e avaliar o modelo do projeto. Você pode desfazer isto aqui a qualquer momento.",
     )
     data_consent_at = models.DateTimeField("consentimento registrado em", blank=True, null=True)
+    habits = models.JSONField("hábitos declarados", default=dict, blank=True)
+    routine_description = models.TextField("descrição autorizada da rotina", max_length=4000, blank=True)
+    routine_context = models.CharField("condições e dificuldades da rotina", max_length=1000, blank=True)
+    routine_reviewed_at = models.DateTimeField(null=True, blank=True)
+    setup_dismissed_until = models.DateTimeField(null=True, blank=True)
 
     class Meta:
         verbose_name = "perfil do estudante"
@@ -109,7 +139,7 @@ class StudentProfile(models.Model):
             ),
             models.CheckConstraint(
                 condition=models.Q(education_level__in=[
-                    "unspecified", "primary", "secondary", "higher", "postgraduate", "independent",
+                    "unspecified", "primary", "secondary", "higher", "higher_ongoing", "postgraduate", "independent",
                 ]),
                 name="accounts_profile_valid_education",
             ),
@@ -117,3 +147,26 @@ class StudentProfile(models.Model):
 
     def __str__(self):
         return f"Perfil de {self.user.username}"
+
+
+class BehavioralAnswer(models.Model):
+    """Original ELEVA items only. Existing scientific-base answers stay in planner."""
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    question_key = models.CharField(max_length=30)
+    value = models.PositiveSmallIntegerField(validators=[MinValueValidator(1), MaxValueValidator(5)])
+    version = models.CharField(max_length=20, default="eleva-profile-v1")
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['user', 'question_key'], name='profile_behavior_unique'),
+                       models.CheckConstraint(condition=models.Q(value__gte=1, value__lte=5), name='profile_behavior_range')]
+
+
+class ProfileObservation(models.Model):
+    """Versioned user declarations; never silently classified as observed behavior."""
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    section = models.CharField(max_length=30)
+    provenance = models.CharField(max_length=20, default="declared")
+    version = models.CharField(max_length=30, default="eleva-profile-v1")
+    data = models.JSONField(default=dict)
+    created_at = models.DateTimeField(auto_now_add=True)

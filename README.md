@@ -213,3 +213,50 @@ Documentação: [arquitetura](docs/architecture.md), [estado e validação](docs
 ## Licença
 
 MIT, preservada no arquivo `LICENSE`. Não foram feitos commits, pushes ou deploys.
+
+## Evolução local de 28/11/2026
+
+A página inicial fica em `/`, com o slogan oficial e os quatro acessos rápidos.
+O assistente permanece em `/assistente/`, com histórico, anexos e exclusão de conversas.
+O painel próprio está em `/administracao/`, preservando `/admin/`.
+
+Consulte [administração e primeiro superadministrador](docs/ADMINISTRACAO.md),
+[interpretação pedagógica e limites](docs/PEDAGOGICAL_INTERPRETATION.md),
+[avaliação real exploratória](docs/experiments/README.md) e
+[o checkpoint de continuidade](docs/AGENT_PROGRESS.md).
+
+O artigo de Dunlosky et al. (2013) foi importado e processado com 150 candidatos
+à revisão. Nenhuma dessas novas evidências foi aprovada automaticamente.
+A interpretação estruturada alimenta o planejador; validade pedagógica, calibração
+de esforço e novos usos científicos continuam sujeitos à revisão independente.
+
+## Perfil progressivo e rotina
+
+O perfil em `/contas/perfil/` reúne informações pessoais, avaliação de autorrelato,
+hábitos, rotina, objetivos e evolução. A página Início permite completar os dados
+progressivamente. Novas contas acessam a plataforma sem questionário obrigatório.
+Configure compromissos recorrentes manualmente ou pela conversa em
+`/assistente/?entry=routine`, sempre com revisão e confirmação antes de registrar
+na agenda existente. Consulte [uso, arquitetura e limites científicos](docs/PERFIL_INTELIGENTE.md).
+A continuidade da agenda foi autorizada no pedido complementar. Consulte
+[nova agenda e central de execução](docs/AGENDA.md) e [questionários independentes](docs/QUESTIONARIOS_V2.md).
+
+## Inteligência híbrida e acompanhamento — 29/11/2026
+
+A atualização de conversa contextual acrescenta cartões versionados, confirmação
+separada de conteúdos, metas ligadas às tarefas, proposta conjunta e evidências de
+diagnóstico por etapa. Consulte [entrega, ensaios reais e causas corrigidas](docs/CONTEXTUAL_CONVERSATION_REPORT.md).
+
+A LLM interpreta intenções e materiais; os motores locais escolhem estratégias,
+esforço e horários; o backend valida e executa propostas confirmadas. Minha Agenda
+centraliza a rotina e a disponibilidade. Aulas têm acompanhamento opcional e revisões
+com confirmação. Meu Semestre reúne os registros da semana; Minha evolução distingue
+cadastro, conhecimento da demanda, início registrado e tempo realizado informado.
+
+Consulte [validação da inteligência híbrida](docs/HYBRID_STAGE1_REPORT.md),
+[acompanhamento e limites dos indicadores](docs/LEARNING_OBSERVATIONS.md) e
+[entrega das duas etapas](docs/HYBRID_FINAL_REPORT.md).
+Para iniciar servidor e worker localmente: `powershell -File scripts/run-eleva.ps1`.
+Para reiniciar apenas os processos Python deste projeto:
+`powershell -File scripts/restart-eleva.ps1`. Ambos usam janela oculta para o worker;
+os logs ficam em `.cache/`. O worker acompanha alterações de código em desenvolvimento.

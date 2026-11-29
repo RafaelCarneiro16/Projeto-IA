@@ -1,0 +1,1 @@
+{% if agenda_deadlines %}<section class="agenda-next-deadlines"><h2 class="eyebrow">Próximos prazos</h2>{% for deadline in agenda_deadlines %}<a class="link" href="{% url 'calendar_app:detail' deadline.pk %}">{{ deadline.title }}<small>{{ deadline.start|date:'d/m H:i' }}</small></a>{% endfor %}</section>{% endif %}

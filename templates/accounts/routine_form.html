@@ -1,0 +1,7 @@
+{% extends "calendar/base.html" %}
+{% block agenda_content %}
+<h3>{% if editing %}Editar toda a série{% else %}Novo compromisso recorrente{% endif %}</h3><p class="muted profile-intro">Escolha os dias e a vigência. Se o término for antes do início, o compromisso termina no dia seguinte.</p>
+<p class="profile-notice">Esta ação {% if editing %}altera a série inteira, preservando ocorrências editadas individualmente{% else %}registra os compromissos na agenda{% endif %}. Para alterar apenas uma ocorrência, abra o evento na Minha Agenda.</p>
+<form method="post" class="form-fields profile-form" data-submit-once>{% csrf_token %}<div class="weekday-shortcuts"><button type="button" class="btn btn-secondary" data-days="0,1,2,3,4">Dias úteis</button><button type="button" class="btn btn-secondary" data-days="5,6">Fim de semana</button><button type="button" class="btn btn-secondary" data-days="0,1,2,3,4,5,6">Todos os dias</button></div>{% include "components/form_fields.html" %}<div class="profile-actions"><button class="btn btn-primary">{% if editing %}Confirmar alterações da série{% else %}Confirmar e adicionar à agenda{% endif %}</button><a class="btn btn-secondary" href="{% url 'accounts:routine' %}">Cancelar</a></div></form>
+{% endblock %}
+{% block scripts %}<script>document.querySelectorAll('[data-days]').forEach(b=>b.addEventListener('click',()=>document.querySelectorAll('[name=weekdays]').forEach(n=>n.checked=b.dataset.days.split(',').includes(n.value))));</script>{% endblock %}

@@ -21,9 +21,9 @@ def classify(text, context=None):
         return 'outside'
     if re.search(r'\b(replanej|remarc|reorganiz)', value):
         return 'replan'
-    if re.search(r'\b(planej|cronograma|organizar.{0,25}(estud|semana)|distribu.{0,20}estud)', value):
+    if re.search(r'\b(planej|cronograma|organiz\w*.{0,25}(estud|semana)|(?:distribu|divid)\w*.{0,25}estud)', value):
         return 'planning'
-    if re.search(r'\b(pdf|document|arquivo|material|edital|resum)', value):
+    if re.search(r'\b(pdf|document|arquivo|material|edital|resum|exercicios?\b|lista de questoes)', value):
         return 'documents'
     if re.search(r'\b(estud|aprend|enem|vestibular|concurs|prova|avaliac|matemat|histori|fisica|quimica|biologia|programac|algoritm|geograf|filosof|literat|equac|derivad|integral|fotossint|revoluc|teorema|portugues|ingles|direito|economia|revisa|memoriz|produtiv|rotina|tempo)', value):
         return 'academic'

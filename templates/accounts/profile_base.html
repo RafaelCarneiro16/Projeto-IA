@@ -1,0 +1,17 @@
+{% extends "layouts/base.html" %}
+{% load appearance %}
+{% block title %}{{ section_title }} — ELEVA{% endblock %}
+{% block body_class %}profile-page{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% versioned_static 'css/profile.css' %}"><link rel="stylesheet" href="{% versioned_static 'css/questionnaire.css' %}">{% endblock %}
+{% block content %}
+<header class="profile-heading"><div><p class="eyebrow">Seu espaço, no seu ritmo</p><h1>Meu perfil</h1><p class="muted">Uma base para planejar de um jeito que faça sentido para você.</p></div><a class="btn btn-secondary" href="{% url 'accounts:settings' %}">{% include "components/icon.html" with name="settings" %}Configurações</a></header>
+<div class="profile-layout">
+  <aside class="profile-nav"><div class="profile-identity"><div class="avatar">{{ student.first_name|default:student.username|slice:':1'|upper }}</div><div><strong>{{ student.first_name|default:student.username }}</strong><span>{{ setup.progress }}% do perfil preenchido</span></div></div><progress value="{{ setup.progress }}" max="100" aria-label="Preenchimento do perfil">{{ setup.progress }}%</progress>
+    <nav aria-label="Seções do perfil">{% for key,title,icon in sections %}<a href="{% url 'accounts:profile_section' key %}" {% if section == key %}aria-current="page"{% endif %}>{% include "components/icon.html" with name=icon %}<span>{{ title }}</span></a>{% endfor %}</nav>
+    <a class="profile-academic-link" href="{% url 'academics:index' %}">Abrir Meu Semestre</a>
+    {% if setup.dismissed %}<form action="{% url 'accounts:setup_visibility' %}" method="post">{% csrf_token %}<button class="link" name="action" value="resume">Retomar configuração no Início</button></form>{% endif %}
+    <p class="field-help">Preencha aos poucos. Seus dados ficam na sua conta; participação em pesquisa é opcional.</p>
+  </aside>
+  <section class="profile-content" aria-labelledby="profile-section-title"><div class="profile-section-heading"><h2 id="profile-section-title">{{ section_title }}</h2>{% for step in setup.steps %}{% if step.key == section %}<span class="setup-status">{{ step.state }}</span>{% endif %}{% endfor %}</div>{% block profile_content %}{% endblock %}</section>
+</div>
+{% endblock %}

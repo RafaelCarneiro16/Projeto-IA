@@ -1,5 +1,9 @@
 # Conclusão técnica do agente ELEVA
 
+**Entrega posterior, 29/11/2026:** consulte o [relatório das duas etapas híbridas](HYBRID_FINAL_REPORT.md)
+e o [progresso vigente](AGENT_PROGRESS.md). As seções abaixo preservam o resultado
+histórico de 26/11, inclusive suas autorizações e métricas daquele momento.
+
 Execução local de continuidade em 26/11/2026. Sem commit, push ou deploy.
 
 ## Resultado real da API

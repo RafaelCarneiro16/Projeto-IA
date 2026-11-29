@@ -12,6 +12,8 @@ from apps.calendar_app.models import Event
 def index(request):
     context = {"semesters": [], "subjects": [], "assessments": [], "subject_count": 0, "semester_count": 0}
     if request.user.is_authenticated:
+        from .followup import weekly_followup
+        context['followup'] = weekly_followup(request.user)
         semesters = Semester.objects.filter(user=request.user).prefetch_related(Prefetch("subjects", queryset=Subject.objects.filter(user=request.user)))
         subjects = Subject.objects.filter(user=request.user).select_related("semester")
         context.update(semesters=semesters, subjects=subjects, assessments=Event.objects.filter(user=request.user, category__in=["exam", "assignment"]).select_related("subject"), subject_count=subjects.count(), semester_count=semesters.count())

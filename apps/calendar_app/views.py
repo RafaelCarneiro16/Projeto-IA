@@ -15,6 +15,9 @@ from .models import Event
 @never_cache
 @require_safe
 def index(request):
+    if request.user.is_authenticated:
+        from .agenda import index as agenda_index
+        return agenda_index(request)
     upcoming = []
     if request.user.is_authenticated:
         upcoming = Event.objects.filter(user=request.user, end__gte=timezone.now()).select_related("subject")[:6]
@@ -35,11 +38,23 @@ def events(request):
         if not timedelta(0) < end - start <= timedelta(days=370): raise ValueError
     except (ValueError, TypeError, OverflowError):
         return JsonResponse({"detail": "Informe um intervalo válido de até 370 dias."}, status=400)
-    records = Event.objects.filter(user=request.user, start__lt=end, end__gt=start)[:1000]
-    return JsonResponse([{
+    records=Event.objects.filter(user=request.user,start__lt=end,end__gt=start).select_related('routine_series')
+    if request.GET.get('compact_month')=='1':records=records.filter(routine_series__isnull=True)
+    data=[{
         "id": str(event.pk), "title": event.title, "start": event.start.isoformat(),
         "end": event.end.isoformat(), "allDay": event.all_day,
-        "url": reverse("calendar_app:event_edit", args=[event.pk]),
-        "classNames": [f"event-{event.category}"],
-        "extendedProps": {"category": event.get_category_display()},
-    } for event in records], safe=False)
+        "url": reverse("calendar_app:detail", args=[event.pk]),
+        'editable':event.flexible and not event.routine_series_id and event.source!='planner' and event.status!='done',
+        'durationEditable':False,
+        "classNames": [f"event-{event.routine_series.kind if event.routine_series_id else event.category}",f'status-{event.status}'],
+        "extendedProps": {"category": event.display_category,'version':event.updated_at.isoformat(),'moveUrl':reverse('calendar_app:move',args=[event.pk])},
+    } for event in records[:1000]]
+    if request.GET.get('availability')=='1' and (end-start).days<=8:
+        from .execution import available_intervals
+        day=timezone.localdate(start)
+        while day<timezone.localdate(end):
+            for left,right in available_intervals(request.user,day):data.append({'start':left.isoformat(),'end':right.isoformat(),'display':'background','classNames':['declared-availability']})
+            day+=timedelta(days=1)
+    response=JsonResponse(data,safe=False)
+    if records.count()>1000:response['X-Results-Truncated']='1'
+    return response

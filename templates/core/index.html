@@ -1,9 +1,31 @@
 {% extends "layouts/base.html" %}
-
-{% block title %}ELEVA — Organização acadêmica{% endblock %}
-
+{% load appearance %}
+{% block title %}Início — ELEVA{% endblock %}
+{% block body_class %}home-page{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% versioned_static 'css/home.css' %}"><link rel="stylesheet" href="{% versioned_static 'css/profile.css' %}">{% endblock %}
 {% block content %}
-  <section class="brand-hero">{% include "components/brand_logo.html" %}<div class="mt-6">{% include "components/page_heading.html" with eyebrow="Bem-vindo ao seu espaço" title="Mais clareza. Um estudo de cada vez." description="Organize compromissos, conecte suas disciplinas e transforme objetivos em pequenas ações." %}</div></section>
-  <div class="grid-cards">{% for item in navigation_items %}<a class="card stack" href="{{ item.url }}"><div class="empty-icon">{% include "components/icon.html" with name=item.icon %}</div><h2 class="section-title">{{ item.label }}</h2><p class="small muted">{% if forloop.first %}Conheça o espaço do assistente. A integração com IA está em preparação.{% elif forloop.counter == 2 %}Veja compromissos, provas e sessões de estudo no calendário.{% elif forloop.counter == 3 %}Mantenha períodos, disciplinas e avaliações organizados.{% else %}Defina um objetivo e acompanhe cada atividade até chegar lá.{% endif %}</p><span class="actions small link">Abrir espaço {% include "components/icon.html" with name="arrow" %}</span></a>{% endfor %}</div>
-  {% if not request.user.is_authenticated %}<div class="alert mt-6">Explore sem conta. Seus rascunhos ficam neste navegador; entre para salvar dados e acessá-los pela sua conta.</div>{% endif %}
+<section class="home-hero" aria-labelledby="home-title">
+  <div class="home-hero-content">
+    {% include "components/brand_logo.html" %}
+    <p class="home-eyebrow">Bem-vindo ao seu próximo passo</p>
+    <h1 id="home-title">Uma inteligência que conecta você com o <span>futuro que você deseja.</span></h1>
+    <p class="home-description">Organize seu presente, transforme seus hábitos e avance em direção aos seus objetivos.</p>
+    <a class="btn btn-primary home-cta" href="{% url 'assistant:index' %}">{% include "components/icon.html" with name="sparkles" %}Começar com a ELEVA</a>
+  </div>
+  <div class="home-horizon" aria-hidden="true">
+    <div class="horizon-glow"></div>
+    <svg viewBox="0 0 500 600" fill="none" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="horizon-path" x1="40" y1="550" x2="440" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#FBBF24"/><stop offset=".5" stop-color="#F97316"/><stop offset="1" stop-color="#F43F5E"/></linearGradient></defs><path d="M-80 610C190 570 30 370 210 310S300 170 520 30" stroke="url(#horizon-path)" stroke-width="80" opacity=".09"/><path d="M-40 610C230 570 70 370 250 310S340 170 560 30" stroke="url(#horizon-path)" stroke-width="2" opacity=".65"/><path d="M-10 650C260 610 100 410 280 350S370 210 590 70" stroke="url(#horizon-path)" stroke-width="2" opacity=".3"/><path d="M-80 550C190 510 30 310 210 250S300 110 520-30" stroke="url(#horizon-path)" stroke-width="1.5" opacity=".3"/><circle cx="245" cy="313" r="9" fill="#F97316"/><circle cx="245" cy="313" r="23" stroke="#F97316" opacity=".25"/></svg>
+    <div class="horizon-mark"><span class="brand-symbol"></span><span>Seu futuro.<br>Em movimento.</span></div>
+  </div>
+</section>
+{% include "accounts/setup_home.html" %}
+<section class="home-shortcuts" aria-labelledby="home-shortcuts-title">
+  <div class="home-section-heading"><div><p class="eyebrow">Tudo se conecta</p><h2 id="home-shortcuts-title">O seu espaço para evoluir.</h2></div><p>Um caminho mais claro, a cada dia.</p></div>
+  <div class="home-cards">
+  {% for item in navigation_items %}{% if item.section != 'core' %}
+    <a class="card home-card" href="{{ item.url }}"><div class="empty-icon">{% include "components/icon.html" with name=item.icon %}</div><h3>{{ item.label }}</h3><p>{% if item.section == 'assistant' %}Receba orientações inteligentes, analise materiais acadêmicos e organize seus estudos de forma personalizada.{% elif item.section == 'calendar_app' %}Veja compromissos, provas e sessões de estudo no calendário.{% elif item.section == 'academics' %}Mantenha períodos, disciplinas e avaliações organizados.{% else %}Defina um objetivo e acompanhe cada atividade até chegar lá.{% endif %}</p><span class="home-card-link">{% if item.section == 'assistant' %}Conversar com a ELEVA{% elif item.section == 'calendar_app' %}Ver minha agenda{% elif item.section == 'academics' %}Organizar meu semestre{% else %}Explorar meus planos{% endif %}</span></a>
+  {% endif %}{% endfor %}
+  </div>
+</section>
+{% if not request.user.is_authenticated %}<div class="home-guest"><span>{% include "components/icon.html" with name="lock" %}Explore no seu ritmo. Entre para salvar seu planejamento na conta.</span><a class="link" href="{% url 'accounts:login' %}">Entrar na ELEVA</a></div>{% endif %}
 {% endblock %}

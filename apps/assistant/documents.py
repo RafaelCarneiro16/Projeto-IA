@@ -83,7 +83,7 @@ def process_document(document, *, force=False):
         return
     Document.objects.filter(pk=document.pk).update(status='processing',phase='extracting',progress=1)
     # Reuse processed content only within this user's private boundary.
-    cached=None if force else Document.objects.filter(conversation__user_id=document.conversation.user_id,sha256=document.sha256,status__in=['ready','partial'],analysis__engine_version='pdf-local-v2').exclude(pk=document.pk).first()
+    cached=None if force else Document.objects.filter(conversation__user_id=document.conversation.user_id,sha256=document.sha256,status__in=['ready','partial'],analysis__engine_version='pdf-local-v3').exclude(pk=document.pk).first()
     parsed=None
     if cached:
         parsed={'pages':cached.pages,'analysis':cached.analysis,'chunks':list(cached.chunks.values('page','text','fingerprint','embedding','embedding_version'))}
@@ -99,7 +99,7 @@ def process_document(document, *, force=False):
         document.chunks.all().delete()
         DocumentChunk.objects.bulk_create([DocumentChunk(document=document, **chunk) for chunk in parsed['chunks']])
         document.pages, document.analysis = parsed['pages'], parsed['analysis']
-        document.analysis['engine_version']='pdf-local-v2'
+        document.analysis['engine_version']='pdf-local-v3'
         document.analysis['cache_reused']=bool(cached)
         document.status = 'partial' if parsed['analysis']['ocr_pages'] or parsed['analysis'].get('visual_review_pages') else 'ready'
         document.warning = 'Algumas páginas continuam ilegíveis após a tentativa local de OCR; revise a cobertura.' if document.status == 'partial' else ''
@@ -125,6 +125,29 @@ def process_document(document, *, force=False):
 
 def tokenize(text):
     return {word for word in re.findall(r'[a-z0-9]{3,}', normalize(text)) if word not in {'para', 'como', 'uma', 'dos', 'das', 'que', 'com', 'por', 'meu', 'minha', 'sobre', 'estudo'}}
+
+
+def material_context(conversation):
+    """Read private exercise sheets in page order, even for generic follow-ups."""
+    from django.db.models import Sum
+    from django.db.models.functions import Length
+
+    documents = list(conversation.documents.order_by('created_at', 'pk'))
+    coverage = []
+    sources = []
+    for document in documents:
+        chunks = document.chunks.order_by('page', 'pk')
+        total = chunks.aggregate(chars=Sum(Length('text')))['chars'] or 0
+        coverage.append({'document_id': str(document.pk), 'source': document.name,
+                         'pages': document.pages, 'status': document.status,
+                         'warning': document.warning, 'extracted_chars': total})
+        if document.status not in ('ready', 'partial'):
+            continue
+        for chunk in chunks[:200]:
+            sources.append({'source': document.name, 'document_id': str(document.pk),
+                            'page': chunk.page, 'text': chunk.text, 'kind': 'private',
+                            'retrieval': 'document_order'})
+    return sources, coverage
 
 
 def retrieve(conversation, query, *, limit=6):

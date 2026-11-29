@@ -27,10 +27,10 @@ class PublicInterfaceTests(SimpleTestCase):
         self.assertIn(versioned_static(asset), text)
         self.assertIn(f"{asset}?v=", text)
 
-    def test_sidebar_contains_exactly_four_primary_destinations(self):
+    def test_sidebar_contains_five_primary_destinations_with_home_first(self):
         response = self.client.get(reverse("assistant:index"))
         items = response.context["navigation_items"]
-        self.assertEqual([item["label"] for item in items], ["Assistente IA", "Minha Agenda", "Meu Semestre", "Planos de Estudo"])
+        self.assertEqual([item["label"] for item in items], ["Início", "Assistente IA", "Minha Agenda", "Meu Semestre", "Planos de Estudo"])
         self.assertEqual(sum(item["active"] for item in items), 1)
 
     def test_theme_initialization_precedes_stylesheet(self):

@@ -30,7 +30,16 @@
       "limitacoes": "Caracterização do estado da arte pelos autores em 2019; não é um inventário atual nem demonstra que todo algoritmo existente ignore dados de desempenho.",
       "origem_da_informacao": "trecho_do_artigo",
       "referencia_pagina": 3988,
-      "status_validacao": "validada"
+      "status_validacao": "validada",
+      "rastreabilidade": {
+        "paginas_pdf": [
+          1
+        ],
+        "trecho_fonte": "However, current spaced repetition algorithms are simple rule-based heuristics with a few hard-coded parameters. Here, we introduce a flexible representation of spaced repetition using the framework of marked temporal point processes and then address the design of spaced repetition algorithms with provable guarantees as an optimal control problem for stochastic differential equations with jumps. For two well-known human memory models, we show that, if the learner aims to maximize recall probability of the content to be learned subject to a cost on the reviewing frequency, the optimal reviewing schedule is given by the recall probability itself. As a result, we can then develop a simple,",
+        "sha256_trecho": "76ee30c029c39910f0f78d1d8f0978cbde1c4cd94d1e381ab3e213006bcb0030",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
     },
     {
       "id_evidencia": "ART-007-E2",
@@ -40,7 +49,148 @@
       "limitacoes": "Estudo natural sem intervenção real ou randomização; resultados associados à aderência às agendas, com dados do Duolingo coletados por duas semanas e comparações específicas ao MEMORIZE e aos baselines avaliados. Não demonstra o mesmo efeito em outras matérias, plataformas ou em cada indivíduo; exige dados de recordação por item.",
       "origem_da_informacao": "trecho_do_artigo",
       "referencia_pagina": 3992,
-      "status_validacao": "validada"
+      "status_validacao": "validada",
+      "rastreabilidade": {
+        "paginas_pdf": [
+          5
+        ],
+        "trecho_fonte": "The results show that MEMORIZE offers a competitive advantage with respect to the uniform- and threshold-based baselines and, as the training period increases, the number of reviews under which MEMORIZE achieves the greatest competitive advantage increases. Here, we can rule out that this advantage is a consequence of selection bias due to the item difficulty (SI Appendix, section 13). Next, we go a step farther and verify that, whenever a specific learner follows MEMORIZE more closely, her performance is superior. More specifically, for each learner with at least 70 reviewing sequences with a training period T = 8± 3.2 d, we select the top and",
+        "sha256_trecho": "3f14a31173e0ed1297d4ab38a1ffaae74c6a17bf5528226d927839c96b65a91b",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-007-E3",
+      "descricao": "A avaliação do MEMORIZE utilizou proximidade entre agendas observadas e algoritmos; os autores não realizaram intervenções reais nessa avaliação.",
+      "tipo_de_relacao": "contexto",
+      "populacao_ou_contexto": "Experimento natural com registros de aprendizagem de idiomas no Duolingo.",
+      "limitacoes": "Atribuição retrospectiva de grupos não equivale à randomização de uma intervenção; não inferir eficácia individual na ELEVA.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 4,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "repeticao_adaptativa",
+        "causalidade"
+      ],
+      "desfecho": "Desenho observacional da avaliação do algoritmo.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          4
+        ],
+        "trecho_fonte": "Although we cannot make actual interventions to evaluate the performance of each method, the following insight allows for a large-scale natural experiment: Duolingo uses hand-tuned spaced repetition algorithms, which propose reviewing times to the users; however, users often do not perform reviews exactly at the recommended times, and thus schedules for some (user, item) pairs will be closer to uniform than threshold or MEMORIZE and vice versa, as shown in Fig. 1. As a consequence, we are able to assign each (user, item) pair to a treatment group (i.e., MEMORIZE) or a control group (i.e., uniform or threshold). More in detail, we leverage this insight to design a robust evaluation procedure which relies on ( i) likelihood comparisons to determine how closely a user followed a particular reviewing schedule during all reviews but the last in a reviewing sequence, i.e., e1,... , en−1 in a sequence with n reviews, and ( ii) a quality metric, empirical forgetting rate ˆn, which can be estimated using only the last review en (and the retention interval tn− tn−1) of each reviewing sequence and",
+        "sha256_trecho": "ea462f104c3daa9a432ef52561e8b6e40a2fe314c16e8ad970b8cc74047895f9",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-007-E4",
+      "descricao": "A análise restringiu usuários e palavras aos que tinham pelo menos 30 eventos de revisão para estimar parâmetros com dados suficientes.",
+      "tipo_de_relacao": "contexto",
+      "populacao_ou_contexto": "Pré-processamento do conjunto de dados do Duolingo.",
+      "limitacoes": "Critério daquele experimento, não mínimo universal para personalização; não transplantar o valor como regra do produto.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 4,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "repeticao_adaptativa",
+        "historico_de_desempenho"
+      ],
+      "desfecho": "Dependência de dados suficientes por usuário e item.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          4
+        ],
+        "trecho_fonte": "Since we can expect the estimation of the model parameters to be accurate only for users and items with enough numbers of reviewing events, we consider only users with at least 30 reviewing events and words that were reviewed at least 30 times. After this preprocessing step, our dataset consists of∼5.2 million unique (user, word) pairs. We compare the performance of our method with two baselines: (i) a uniform reviewing schedule, which sends item(s) for review at a constant rate μ, and (ii) a threshold-based reviewing schedule, which increases the reviewing intensity of an item by c exp ((t− s)/ζ) at time s, when its recall probability reaches a threshold m th. The threshold baseline is similar to the heuristics proposed by previous work (10, 11, 30), which schedule reviews just as the learner is about to forget an item. We do not compare with the algorithm proposed by Reddy et al. (15) because, as it is specially designed for the Leitner system, it assumes a discrete set of forgetting rate values and, as a consequence, is not applicable to",
+        "sha256_trecho": "95f3b2b80b935f7db6c31be8d20aa17e11b745d94b0a509d5b26815d5bb876e9",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-007-E5",
+      "descricao": "O conjunto de dados cobriu apenas duas semanas, limitando os intervalos entre revisões e retenções que puderam ser avaliados.",
+      "tipo_de_relacao": "contexto",
+      "populacao_ou_contexto": "Registros do Duolingo utilizados na avaliação natural.",
+      "limitacoes": "Não comprova retenção por meses nem generalização a qualquer disciplina.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 5,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "repeticao_adaptativa",
+        "retencao"
+      ],
+      "desfecho": "Limitação do horizonte temporal observado.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          5
+        ],
+        "trecho_fonte": "The dataset we used spans only 2 wk and that places a limitation on the range of time intervals between reviews and retention intervals we can study. It would be very interesting to evaluate our framework in datasets spanning longer periods of time. Finally, we believe that the mathematical techniques underpinning our algorithm, i.e., stochastic optimal control of SDEs with jumps, have the potential to drive the design of control algorithms in a wide range of applications. Fig. 3. Pearson correlation coefficient between the log-likelihood of the top and bottom 50% of reviewing sequences of a learner under MEMORIZE and its associated empirical forgetting rate. The circles indicate median values and the bars indicate standard error. Lower correlation values correspond to greater gains due to MEMORIZE. To ensure reliable estimation, we considered learners with at least 70 reviewing sequences with a training period T = 8± 3.2 d. There were 322 of such learners. 3992 | www.pnas.org/cgi/doi/10.1073/pnas.1815156116 Tabibian et al.",
+        "sha256_trecho": "3821c910276058560cdf3bbc32e427b747c1f514bea9b1f10170df561095d44f",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
+    },
+    {
+      "id_evidencia": "ART-007-E6",
+      "descricao": "O modelo assumiu que revisar um item modifica apenas sua própria probabilidade de recordação e taxa de esquecimento; dependências entre itens foram indicadas para trabalhos futuros.",
+      "tipo_de_relacao": "contexto",
+      "populacao_ou_contexto": "Hipóteses do modelo computacional de repetição espaçada.",
+      "limitacoes": "A hipótese pode ser inadequada para conteúdos acadêmicos com pré-requisitos e transferência entre conceitos.",
+      "origem_da_informacao": "trecho_do_artigo",
+      "referencia_pagina": 5,
+      "sistema_paginacao": "pdf_1_based",
+      "status_validacao": "pendente",
+      "lote_extracao": "artigos-2026-11-29",
+      "temas": [
+        "repeticao_adaptativa",
+        "prerequisitos"
+      ],
+      "desfecho": "Limitação da independência entre itens.",
+      "revisao": {
+        "estado": "aguarda_revisao_cientifica",
+        "observacao": "Paráfrase preparada com assistência de IA e trecho verificável. A correspondência textual não valida a interpretação nem sua aplicação individual."
+      },
+      "rastreabilidade": {
+        "paginas_pdf": [
+          5
+        ],
+        "trecho_fonte": "We assumed that, by reviewing an item, one can influence only its recall probability and forgetting rate. However, items may be dependent and, by reviewing an item, one can influence the recall probabilities and forgetting rates of several items. The dataset we used spans only 2 wk and that places a limitation on the range of time intervals between reviews and retention intervals we can study. It would be very interesting to evaluate our framework in datasets spanning longer periods of time. Finally, we believe that the mathematical techniques underpinning our algorithm, i.e., stochastic optimal control of SDEs with jumps, have the potential to drive the design of control algorithms in a wide range of applications. Fig. 3. Pearson correlation coefficient between the log-likelihood of the top and bottom 50% of reviewing sequences of a learner under MEMORIZE and its associated empirical forgetting rate. The circles indicate median values and the bars indicate standard error. Lower correlation values correspond to greater gains due to MEMORIZE. To ensure reliable estimation, we considered learners with at least 70 reviewing sequences with a",
+        "sha256_trecho": "1474bd81e86b2765ecc27781e487880ee80a072fa931194d37f6956f7bf87a12",
+        "metodo": "extracao_pypdf_normalizacao_nfkc_e_conferencia_do_trecho",
+        "conferencia_textual_nao_equivale_aprovacao": true
+      }
     }
-  ]
+  ],
+  "fonte_documental": {
+    "arquivo_zip": "ARTIGOS.zip",
+    "entrada_zip": "ARTIGOS/007.pdf",
+    "sha256_zip": "6dd8efbfa0abb2447dea3823a0a359b6f148683cebb707a18427ab7189c4bde8",
+    "sha256_pdf": "09d384c552eabf8107357fd4f14e0a2aea996a976f779ac940b309c35847d7cc",
+    "total_paginas_pdf": 6,
+    "paginas_sem_texto": [],
+    "data_extracao": "2026-11-29",
+    "versao_rastreabilidade": "1.0",
+    "paginacao": "rastreabilidade.paginas_pdf usa índice físico iniciado em 1; referencia_pagina legada pode usar paginação editorial ou de manuscrito.",
+    "cobertura": "Texto extraído de todas as páginas; curadoria de achados nas seções selecionadas. Não declara extração exaustiva de todos os resultados ou conferência de referências e suplementos não enviados."
+  }
 }

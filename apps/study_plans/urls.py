@@ -7,6 +7,8 @@ from .models import StudyPlan, StudyTask
 
 app_name = "study_plans"
 urlpatterns = [
+    path('<int:pk>/',views.detail,name='detail'),
+    path('<int:pk>/conhecimento/',views.awareness,name='awareness'),
     path("", views.index, name="index"),
     path("novo/", edit_record, {"model": StudyPlan, "form_class": StudyPlanForm, "title": "Novo plano de estudo", "return_name": "study_plans:index"}, name="plan_create"),
     path("<int:pk>/editar/", edit_record, {"model": StudyPlan, "form_class": StudyPlanForm, "title": "Editar plano", "return_name": "study_plans:index"}, name="plan_edit"),

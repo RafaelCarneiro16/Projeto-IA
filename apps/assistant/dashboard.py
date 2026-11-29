@@ -20,12 +20,7 @@ from .finance import financial_snapshot
 from django.conf import settings
 
 
-@never_cache
-@staff_member_required
-@require_safe
-def dashboard(request):
-    if not request.user.has_perms(['assistant.view_interaction', 'assistant.view_llmcall']):
-        raise PermissionDenied
+def monitoring_context(request):
     policy = AgentPolicy.current()
     interactions = Interaction.objects.all()
     for field, lookup in [('user', 'message__conversation__user_id'), ('conversation', 'message__conversation_id'), ('status', 'status'), ('intent', 'intent')]:
@@ -69,6 +64,9 @@ def dashboard(request):
         'duration': interactions.aggregate(value=Avg('duration_ms'))['value'] or 0,
         'documents': Document.objects.filter(status__in=['ready', 'partial'], conversation__messages__interaction__in=interactions).distinct().count()}
     totals['tokens'] = totals['input'] + totals['output']
+    totals['cached'] = sum(c.cached_tokens or 0 for c in calls)
+    totals['cache_unknown'] = sum(c.cached_tokens is None for c in calls)
+    totals['average_cost'] = totals['cost'] / max(1, totals['interactions'])
     totals['real_calls']=sum(c.provider=='openai' for c in calls)
     totals['simulated_calls']=sum(c.provider=='mock' for c in calls)
     totals['average'] = round(totals['tokens'] / max(1, totals['interactions']), 1)
@@ -85,7 +83,7 @@ def dashboard(request):
     daily = defaultdict(lambda: {'tokens': 0, 'cost': Decimal(0), 'interactions': 0})
     for row in interactions.annotate(day=TruncDate('created_at')).values('day').annotate(count=Count('pk')):
         daily[str(row['day'])]['interactions'] = row['count']
-    components = defaultdict(lambda: {'calls': 0, 'tokens': 0, 'cost': Decimal(0)})
+    components = defaultdict(lambda: {'calls': 0, 'tokens': 0, 'cost': Decimal(0), 'unknown': 0})
     user_usage=defaultdict(lambda:{'calls':0,'tokens':0,'cost':Decimal(0),'unknown':0})
     interaction_usage=defaultdict(lambda:{'calls':0,'tokens':0,'cost':Decimal(0)})
     for call in calls:
@@ -96,6 +94,7 @@ def dashboard(request):
         components[call.component]['calls'] += 1
         components[call.component]['tokens'] += count
         components[call.component]['cost'] += call.cost_usd or Decimal(0)
+        components[call.component]['unknown'] += call.input_tokens is None or call.output_tokens is None
         uid=call.interaction.message.conversation.user_id
         user_usage[uid]['calls']+=1; user_usage[uid]['tokens']+=count; user_usage[uid]['cost']+=call.cost_usd or Decimal(0); user_usage[uid]['unknown']+=call.input_tokens is None
         iid=str(call.interaction_id)
@@ -105,10 +104,30 @@ def dashboard(request):
     cost_peak = max([v['cost'] for v in daily.values()] or [1]) or 1
     interaction_peak = max([v['interactions'] for v in daily.values()] or [1]) or 1
     chart = [{'day': d, **v, 'width': round(v['tokens']/peak*100), 'cost_width': round(v['cost']/cost_peak*100), 'interaction_width': round(v['interactions']/interaction_peak*100)} for d,v in sorted(daily.items())]
-    return render(request, 'assistant/dashboard.html', {'totals': totals, 'budget': budget, 'chart': chart,
+    by_model = defaultdict(lambda: {'calls': 0, 'tokens': 0, 'cost': Decimal(0), 'unknown': 0})
+    by_intent = defaultdict(lambda: {'calls': 0, 'tokens': 0, 'cost': Decimal(0), 'unknown': 0})
+    for call in calls:
+        for group, key in [(by_model, call.model), (by_intent, call.interaction.intent or 'não classificada')]:
+            group[key]['calls'] += 1
+            group[key]['tokens'] += (call.input_tokens or 0) + (call.output_tokens or 0)
+            group[key]['cost'] += call.cost_usd or Decimal(0)
+            group[key]['unknown'] += call.input_tokens is None or call.output_tokens is None
+    for group in (by_model, by_intent, user_usage, components):
+        peak = max([v['tokens'] for v in group.values()] or [1]) or 1
+        for value in group.values(): value['width'] = round(value['tokens'] / peak * 100)
+    return {'totals': totals, 'budget': budget, 'chart': chart, 'interaction_queryset': interactions.select_related('message__conversation').order_by('-created_at'), 'by_model': dict(by_model), 'by_intent': dict(by_intent),
         'finance': finance, 'financial_alerts': financial_alerts, 'alert_history': BudgetAlert.objects.order_by('-created_at')[:20],
         'science':science,'selected_model':policy.selected_model or settings.AGENT_MODEL,
         'external_enabled': settings.AGENT_EXTERNAL_CALLS_ENABLED,
         'user_usage':dict(user_usage),'interaction_usage':dict(interaction_usage),'local_steps':local_steps,
         'components': dict(components), 'interactions': interactions.select_related('message__conversation').order_by('-created_at')[:100],
-        'filters': request.GET, 'query': request.GET.urlencode()})
+        'filters': request.GET, 'query': request.GET.urlencode()}
+
+
+@never_cache
+@staff_member_required
+@require_safe
+def dashboard(request):
+    if not request.user.has_perms(['assistant.view_interaction', 'assistant.view_llmcall']):
+        raise PermissionDenied
+    return render(request, 'assistant/dashboard.html', monitoring_context(request))

@@ -5,7 +5,7 @@ from .models import StudyPlan, StudyTask
 class StudyPlanForm(OwnedModelForm):
     class Meta:
         model = StudyPlan
-        fields = ("name", "objective", "goal_type", "start_date", "deadline", "status")
+        fields = ("name", "objective", "goal_type", "education", "start_date", "deadline", "status")
 
 
 class StudyTaskForm(OwnedModelForm):
