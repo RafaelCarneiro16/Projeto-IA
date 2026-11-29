@@ -5,6 +5,7 @@ from django.core.exceptions import ValidationError
 from django.db import IntegrityError, transaction
 from django.shortcuts import render, redirect, get_object_or_404
 from django.urls import reverse
+from django.http import Http404
 from django.utils import timezone
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods
@@ -48,7 +49,12 @@ def routine(request):
 @require_http_methods(['GET', 'POST'])
 def routine_edit(request, pk=None):
     series = get_object_or_404(RoutineCommitment, pk=pk, user=request.user, active=True) if pk else RoutineCommitment(user=request.user)
-    form = RoutineForm(request.POST if request.method == 'POST' else None, instance=series)
+    initial={}
+    if not pk and request.GET.get('copy'):
+        if not request.GET['copy'].isdecimal():raise Http404
+        source=get_object_or_404(RoutineCommitment,user=request.user,pk=request.GET['copy'],active=True)
+        initial={name:getattr(source,name) for name in ('title','kind','weekdays','start_time','end_time','start_date','end_date')}
+    form = RoutineForm(request.POST if request.method == 'POST' else None, instance=series,initial=initial)
     if request.method == 'POST' and form.is_valid():
         try:
             with transaction.atomic():

@@ -52,8 +52,10 @@ try {
       check(await evaluate(`document.documentElement.dataset.themePreference === '${theme}'`),'Theme changed across routes');
       check(!await evaluate('document.documentElement.scrollWidth > innerWidth + 2'),'Desktop overflow: '+path);
       const colors=await evaluate(`(() => {const style=s=>getComputedStyle(document.querySelector(s));return [style('body').backgroundColor,style('.app-sidebar').backgroundColor,style('.nav-item').color,style('.app-sidebar .brand-logo').backgroundImage,style('.app-footer .brand-logo').backgroundImage]})()`);
+      // The existing assistant workspace uses surface; other pages use canvas.
+      const assistantSurface=await evaluate("document.body.classList.contains('assistant-page')");
       if(theme === 'new-horizon') {
-        check(colors[0]==='rgb(244, 245, 247)' && colors[1]==='rgb(16, 17, 20)','Incorrect New Horizon surfaces');
+        check(colors[0]===(assistantSurface?'rgb(255, 255, 255)':'rgb(244, 245, 247)') && colors[1]==='rgb(16, 17, 20)','Incorrect New Horizon surfaces');
         check(colors[3].includes('new-horizon/logo_horizontal_transparente_branco.svg'),'Dark sidebar logo missing');
         check(colors[4].includes('new-horizon/logo_horizontal_transparente.svg'),'Light surface logo missing');
         check(await evaluate("document.querySelector('link[rel=icon]').href.includes('new-horizon/favicon.svg')"),'Themed favicon missing');
@@ -63,8 +65,8 @@ try {
         const screenshot=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:true});
         await writeFile(`.cache/theme-page-${path.replace(/[^a-z0-9]/gi,'_')}.png`,Buffer.from(screenshot.data,'base64'));
       }
-      if(theme === 'light') check(colors[0]==='rgb(245, 247, 251)' && colors[1]==='rgb(255, 255, 255)','Original light palette changed');
-      if(theme === 'dark') check(colors[0]==='rgb(8, 31, 64)' && colors[1]==='rgb(8, 31, 64)','Original dark palette changed');
+      if(theme === 'light') check(colors[0]===(assistantSurface?'rgb(255, 255, 255)':'rgb(245, 247, 251)') && colors[1]==='rgb(255, 255, 255)','Original light palette changed: '+path+' '+JSON.stringify(colors));
+      if(theme === 'dark') check(colors[0]===(assistantSurface?'rgb(16, 43, 77)':'rgb(8, 31, 64)') && colors[1]==='rgb(8, 31, 64)','Original dark palette changed: '+path+' '+JSON.stringify(colors));
     }
   }
   await navigate(routes.settings);

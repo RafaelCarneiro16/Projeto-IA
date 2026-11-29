@@ -1,0 +1,392 @@
+[
+  {
+    "view": "day",
+    "zoom": 0.75,
+    "metrics": {
+      "innerWidth": 1898,
+      "outerWidth": 1440,
+      "dpr": 0.75,
+      "pinch": 1,
+      "cssZoom": "1",
+      "overflow": false,
+      "contextLinks": true
+    }
+  },
+  {
+    "view": "week",
+    "zoom": 0.75,
+    "metrics": {
+      "innerWidth": 1898,
+      "outerWidth": 1440,
+      "dpr": 0.75,
+      "pinch": 1,
+      "cssZoom": "1",
+      "overflow": false,
+      "contextLinks": true
+    }
+  },
+  {
+    "view": "month",
+    "zoom": 0.75,
+    "metrics": {
+      "innerWidth": 1898,
+      "outerWidth": 1440,
+      "dpr": 0.75,
+      "pinch": 1,
+      "cssZoom": "1",
+      "overflow": false,
+      "contextLinks": true
+    }
+  },
+  {
+    "view": "commitments",
+    "zoom": 0.75,
+    "metrics": {
+      "innerWidth": 1898,
+      "outerWidth": 1440,
+      "dpr": 0.75,
+      "pinch": 1,
+      "cssZoom": "1",
+      "overflow": false,
+      "contextLinks": true
+    }
+  },
+  {
+    "view": "routine",
+    "zoom": 0.75,
+    "metrics": {
+      "innerWidth": 1898,
+      "outerWidth": 1440,
+      "dpr": 0.75,
+      "pinch": 1,
+      "cssZoom": "1",
+      "overflow": false,
+      "contextLinks": true
+    }
+  },
+  {
+    "view": "day",
+    "zoom": 0.9,
+    "metrics": {
+      "innerWidth": 1582,
+      "outerWidth": 1440,
+      "dpr": 0.8999999761581421,
+      "pinch": 1,
+      "cssZoom": "1",
+      "overflow": false,
+      "contextLinks": true
+    }
+  },
+  {
+    "view": "week",
+    "zoom": 0.9,
+    "metrics": {
+      "innerWidth": 1582,
+      "outerWidth": 1440,
+      "dpr": 0.8999999761581421,
+      "pinch": 1,
+      "cssZoom": "1",
+      "overflow": false,
+      "contextLinks": true
+    }
+  },
+  {
+    "view": "month",
+    "zoom": 0.9,
+    "metrics": {
+      "innerWidth": 1582,
+      "outerWidth": 1440,
+      "dpr": 0.8999999761581421,
+      "pinch": 1,
+      "cssZoom": "1",
+      "overflow": false,
+      "contextLinks": true
+    }
+  },
+  {
+    "view": "commitments",
+    "zoom": 0.9,
+    "metrics": {
+      "innerWidth": 1582,
+      "outerWidth": 1440,
+      "dpr": 0.8999999761581421,
+      "pinch": 1,
+      "cssZoom": "1",
+      "overflow": false,
+      "contextLinks": true
+    }
+  },
+  {
+    "view": "routine",
+    "zoom": 0.9,
+    "metrics": {
+      "innerWidth": 1582,
+      "outerWidth": 1440,
+      "dpr": 0.8999999761581421,
+      "pinch": 1,
+      "cssZoom": "1",
+      "overflow": false,
+      "contextLinks": true
+    }
+  },
+  {
+    "view": "day",
+    "zoom": 1,
+    "metrics": {
+      "innerWidth": 1424,
+      "outerWidth": 1440,
+      "dpr": 1,
+      "pinch": 1,
+      "cssZoom": "1",
+      "overflow": false,
+      "contextLinks": true
+    }
+  },
+  {
+    "view": "week",
+    "zoom": 1,
+    "metrics": {
+      "innerWidth": 1424,
+      "outerWidth": 1440,
+      "dpr": 1,
+      "pinch": 1,
+      "cssZoom": "1",
+      "overflow": false,
+      "contextLinks": true
+    }
+  },
+  {
+    "view": "month",
+    "zoom": 1,
+    "metrics": {
+      "innerWidth": 1424,
+      "outerWidth": 1440,
+      "dpr": 1,
+      "pinch": 1,
+      "cssZoom": "1",
+      "overflow": false,
+      "contextLinks": true
+    }
+  },
+  {
+    "view": "commitments",
+    "zoom": 1,
+    "metrics": {
+      "innerWidth": 1424,
+      "outerWidth": 1440,
+      "dpr": 1,
+      "pinch": 1,
+      "cssZoom": "1",
+      "overflow": false,
+      "contextLinks": true
+    }
+  },
+  {
+    "view": "routine",
+    "zoom": 1,
+    "metrics": {
+      "innerWidth": 1424,
+      "outerWidth": 1440,
+      "dpr": 1,
+      "pinch": 1,
+      "cssZoom": "1",
+      "overflow": false,
+      "contextLinks": true
+    }
+  },
+  {
+    "view": "day",
+    "zoom": 1.1,
+    "metrics": {
+      "innerWidth": 1295,
+      "outerWidth": 1440,
+      "dpr": 1.100000023841858,
+      "pinch": 1,
+      "cssZoom": "1",
+      "overflow": false,
+      "contextLinks": true
+    }
+  },
+  {
+    "view": "week",
+    "zoom": 1.1,
+    "metrics": {
+      "innerWidth": 1295,
+      "outerWidth": 1440,
+      "dpr": 1.100000023841858,
+      "pinch": 1,
+      "cssZoom": "1",
+      "overflow": false,
+      "contextLinks": true
+    }
+  },
+  {
+    "view": "month",
+    "zoom": 1.1,
+    "metrics": {
+      "innerWidth": 1295,
+      "outerWidth": 1440,
+      "dpr": 1.100000023841858,
+      "pinch": 1,
+      "cssZoom": "1",
+      "overflow": false,
+      "contextLinks": true
+    }
+  },
+  {
+    "view": "commitments",
+    "zoom": 1.1,
+    "metrics": {
+      "innerWidth": 1295,
+      "outerWidth": 1440,
+      "dpr": 1.100000023841858,
+      "pinch": 1,
+      "cssZoom": "1",
+      "overflow": false,
+      "contextLinks": true
+    }
+  },
+  {
+    "view": "routine",
+    "zoom": 1.1,
+    "metrics": {
+      "innerWidth": 1295,
+      "outerWidth": 1440,
+      "dpr": 1.100000023841858,
+      "pinch": 1,
+      "cssZoom": "1",
+      "overflow": false,
+      "contextLinks": true
+    }
+  },
+  {
+    "view": "day",
+    "zoom": 1.25,
+    "metrics": {
+      "innerWidth": 1139,
+      "outerWidth": 1440,
+      "dpr": 1.25,
+      "pinch": 1,
+      "cssZoom": "1",
+      "overflow": false,
+      "contextLinks": true
+    }
+  },
+  {
+    "view": "week",
+    "zoom": 1.25,
+    "metrics": {
+      "innerWidth": 1139,
+      "outerWidth": 1440,
+      "dpr": 1.25,
+      "pinch": 1,
+      "cssZoom": "1",
+      "overflow": false,
+      "contextLinks": true
+    }
+  },
+  {
+    "view": "month",
+    "zoom": 1.25,
+    "metrics": {
+      "innerWidth": 1139,
+      "outerWidth": 1440,
+      "dpr": 1.25,
+      "pinch": 1,
+      "cssZoom": "1",
+      "overflow": false,
+      "contextLinks": true
+    }
+  },
+  {
+    "view": "commitments",
+    "zoom": 1.25,
+    "metrics": {
+      "innerWidth": 1139,
+      "outerWidth": 1440,
+      "dpr": 1.25,
+      "pinch": 1,
+      "cssZoom": "1",
+      "overflow": false,
+      "contextLinks": true
+    }
+  },
+  {
+    "view": "routine",
+    "zoom": 1.25,
+    "metrics": {
+      "innerWidth": 1139,
+      "outerWidth": 1440,
+      "dpr": 1.25,
+      "pinch": 1,
+      "cssZoom": "1",
+      "overflow": false,
+      "contextLinks": true
+    }
+  },
+  {
+    "view": "day",
+    "zoom": 1.5,
+    "metrics": {
+      "innerWidth": 949,
+      "outerWidth": 1440,
+      "dpr": 1.5,
+      "pinch": 1,
+      "cssZoom": "1",
+      "overflow": false,
+      "contextLinks": true
+    }
+  },
+  {
+    "view": "week",
+    "zoom": 1.5,
+    "metrics": {
+      "innerWidth": 949,
+      "outerWidth": 1440,
+      "dpr": 1.5,
+      "pinch": 1,
+      "cssZoom": "1",
+      "overflow": false,
+      "contextLinks": true
+    }
+  },
+  {
+    "view": "month",
+    "zoom": 1.5,
+    "metrics": {
+      "innerWidth": 949,
+      "outerWidth": 1440,
+      "dpr": 1.5,
+      "pinch": 1,
+      "cssZoom": "1",
+      "overflow": false,
+      "contextLinks": true
+    }
+  },
+  {
+    "view": "commitments",
+    "zoom": 1.5,
+    "metrics": {
+      "innerWidth": 949,
+      "outerWidth": 1440,
+      "dpr": 1.5,
+      "pinch": 1,
+      "cssZoom": "1",
+      "overflow": false,
+      "contextLinks": true
+    }
+  },
+  {
+    "view": "routine",
+    "zoom": 1.5,
+    "metrics": {
+      "innerWidth": 949,
+      "outerWidth": 1440,
+      "dpr": 1.5,
+      "pinch": 1,
+      "cssZoom": "1",
+      "overflow": false,
+      "contextLinks": true
+    }
+  }
+]

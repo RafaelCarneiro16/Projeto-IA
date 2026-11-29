@@ -1,15 +1,15 @@
 document.addEventListener("alpine:init", () => {
   Alpine.data("appShell", () => ({
-    mobileOpen: false, collapsed: false, profileOpen: false, compact: document.body.matches('.assistant-page,.agenda-page'), small: innerWidth < 768, preference: null,
+    mobileOpen: false, collapsed: false, profileOpen: false, compact: document.body.matches('.assistant-page,.agenda-page'), small: innerWidth < 768, preference: null, manualCollapsed: null,
     init() {
       try { this.preference=localStorage.getItem('studyagent:sidebar'); } catch {}
       this.collapsed=this.compact || innerWidth<1440 || this.preference==='collapsed';
       document.body.classList.add('shell-ready');
-      window.addEventListener('resize',()=>{this.small=innerWidth<768;this.mobileOpen=false;this.collapsed=this.compact || innerWidth<1440 || this.preference==='collapsed';});
+      window.addEventListener('resize',()=>{this.small=innerWidth<768;this.mobileOpen=false;this.collapsed=innerWidth<1440 || (this.manualCollapsed ?? (this.compact || this.preference==='collapsed'));});
     },
     toggleSidebar() {
       if (innerWidth<1440) {this.mobileOpen=!this.mobileOpen;if(this.mobileOpen)this.$nextTick(()=>document.querySelector('#sidebar a')?.focus());}
-      else {this.collapsed=!this.collapsed;if(!this.compact){this.preference=this.collapsed?'collapsed':'expanded';try{localStorage.setItem('studyagent:sidebar',this.preference);}catch{}}}
+      else {this.collapsed=!this.collapsed;this.manualCollapsed=this.collapsed;if(!this.compact){this.preference=this.collapsed?'collapsed':'expanded';try{localStorage.setItem('studyagent:sidebar',this.preference);}catch{}}}
     },
     closeMenus() { const open = this.mobileOpen; this.mobileOpen = false; this.profileOpen = false; if (open) this.$nextTick(() => document.querySelector("[data-sidebar-toggle]")?.focus()); },
     trapMenu(event) {

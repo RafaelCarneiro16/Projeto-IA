@@ -26,7 +26,7 @@ def category(kind):
 def preserve_observations(series):
     if not series.pk:return
     Event.objects.filter(user_id=series.user_id,routine_series=series,routine_override=False).filter(
-        Q(class_reflection__isnull=False)|Q(actual_started_at__isnull=False)|Q(status__in=['done','partial','missed'])
+        Q(start__lt=timezone.now())|Q(class_reflection__isnull=False)|Q(actual_started_at__isnull=False)|Q(status__in=['done','partial','missed'])
     ).update(routine_override=True,updated_at=timezone.now())
 
 

@@ -261,7 +261,8 @@ class LearningFollowupTests(TestCase):
         self.assertRedirects(self.client.get(reverse('accounts:routine')),reverse('calendar_app:index')+'?view=routine')
         self.assertRedirects(self.client.get(reverse('accounts:routine_assistant')),reverse('assistant:index')+'?entry=routine')
         response=self.client.get(reverse('calendar_app:index')+'?view=routine')
-        self.assertContains(response,'routine-configuration');self.assertContains(response,'Organizar minha rotina com a ELEVA')
+        self.assertContains(response,'routine-configuration');self.assertContains(response,'Organizar minha rotina com IA')
+        self.assertContains(response,'href="/assistente/?entry=routine"')
 
     def test_deleting_scheduled_review_dismisses_recommendation_without_duplicate(self):
         review,event=self.confirmed();event.delete();review.refresh_from_db()

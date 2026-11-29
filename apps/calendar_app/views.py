@@ -39,16 +39,30 @@ def events(request):
     except (ValueError, TypeError, OverflowError):
         return JsonResponse({"detail": "Informe um intervalo válido de até 370 dias."}, status=400)
     records=Event.objects.filter(user=request.user,start__lt=end,end__gt=start).select_related('routine_series')
-    if request.GET.get('compact_month')=='1':records=records.filter(routine_series__isnull=True)
+    scope=request.GET.get('scope','')
+    if scope in ('relevant','assessments'):
+        from django.db.models import Q
+        selected=Q(category__in=['exam','assignment'])
+        if scope=='relevant':selected|=Q(review_recommendation__isnull=False)
+        records=records.filter(selected)
+    elif scope=='reviews':records=records.filter(review_recommendation__isnull=False)
+    elif scope=='tasks':records=records.none()
+    elif scope=='routine':records=records.filter(routine_series__isnull=False)
+    elif request.GET.get('compact_month')=='1' and scope!='all':records=records.filter(routine_series__isnull=True)
     data=[{
         "id": str(event.pk), "title": event.title, "start": event.start.isoformat(),
         "end": event.end.isoformat(), "allDay": event.all_day,
         "url": reverse("calendar_app:detail", args=[event.pk]),
         'editable':event.flexible and not event.routine_series_id and event.source!='planner' and event.status!='done',
-        'durationEditable':False,
+        'durationEditable':event.flexible and not event.routine_series_id and event.source!='planner' and event.status!='done',
         "classNames": [f"event-{event.routine_series.kind if event.routine_series_id else event.category}",f'status-{event.status}'],
         "extendedProps": {"category": event.display_category,'version':event.updated_at.isoformat(),'moveUrl':reverse('calendar_app:move',args=[event.pk])},
     } for event in records[:1000]]
+    if request.GET.get('markers')=='1':
+        from .presentation import deadline_markers
+        data.extend(deadline_markers(request.user,start,end,scope or 'all'))
+    truncated=records.count()>1000 or len(data)>1000
+    data=data[:1000]
     if request.GET.get('availability')=='1' and (end-start).days<=8:
         from .execution import available_intervals
         day=timezone.localdate(start)
@@ -56,5 +70,5 @@ def events(request):
             for left,right in available_intervals(request.user,day):data.append({'start':left.isoformat(),'end':right.isoformat(),'display':'background','classNames':['declared-availability']})
             day+=timedelta(days=1)
     response=JsonResponse(data,safe=False)
-    if records.count()>1000:response['X-Results-Truncated']='1'
+    if truncated:response['X-Results-Truncated']='1'
     return response

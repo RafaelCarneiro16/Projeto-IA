@@ -1,13 +1,18 @@
 // Headless test against Django's isolated live test server, never the user's browser.
 import { spawn } from 'node:child_process';
-import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, rm, writeFile, mkdir } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { setTimeout as pause } from 'node:timers/promises';
 
 const base = process.env.AGENT_TEST_BASE;
 if (!base || !process.env.AGENT_TEST_SESSION || !process.env.AGENT_TEST_CHROME) throw new Error('Use through tests.test_agent_browser.');
 const profile = await mkdtemp(resolve('.cache/agent-chrome-'));
-const chrome = spawn(process.env.AGENT_TEST_CHROME, ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--disable-background-networking', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { windowsHide: true, stdio: 'ignore' });
+const zoom=Number(process.env.AGENDA_BROWSER_ZOOM||1);
+if(process.env.AGENDA_BROWSER_ZOOM){
+  await mkdir(join(profile,'Default'),{recursive:true});
+  await writeFile(join(profile,'Default','Preferences'),JSON.stringify({partition:{default_zoom_level:{x:Math.log(zoom)/Math.log(1.2)}}}));
+}
+const chrome = spawn(process.env.AGENT_TEST_CHROME, ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--disable-background-networking', '--window-size=1440,1000','--force-device-scale-factor=1','--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { windowsHide: true, stdio: 'ignore' });
 let socket;
 try {
   const { readFile } = await import('node:fs/promises');
@@ -33,12 +38,18 @@ try {
   socket.addEventListener('message',event=>{const msg=JSON.parse(event.data);if(msg.sessionId===sessionId && msg.method==='Runtime.exceptionThrown')exceptions.push(msg.params.exceptionDetails.text);});
   await call('Page.enable'); await call('Network.enable'); await call('Runtime.enable');
   await call('Network.setCookie',{name:'sessionid',value:process.env.AGENT_TEST_SESSION,url:base,httpOnly:true,sameSite:'Lax'});
-  await call('Emulation.setDeviceMetricsOverride',{width:1440,height:1100,deviceScaleFactor:1,mobile:false});
+  if(!process.env.AGENDA_BROWSER_ZOOM)await call('Emulation.setDeviceMetricsOverride',{width:1440,height:1100,deviceScaleFactor:1,mobile:false});
   await call('Page.navigate',{url:`${base}/assistente/`});
   async function evaluate(expression){const value=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(value.exceptionDetails)throw new Error((value.exceptionDetails.exception?.description || value.exceptionDetails.text) + ' in ' + expression.slice(0,240));return value.result.value;}
   async function wait(expression){for(let n=0;n<100;n++){if(await evaluate(`Boolean(${expression})`))return;await pause(100);}throw new Error(`UI condition timed out: ${expression}`);}
   await wait("document.getElementById('conversation-list') && !document.getElementById('conversation-list').textContent.includes('Carregando')");
-  if (process.env.CONTEXT_UI === '1') {
+  if (process.env.AGENDA_BROWSER_ZOOM) {
+    const {verifyAgendaZoom}=await import('./agenda-redesign-browser-flow.mjs');
+    await verifyAgendaZoom({base,call,evaluate,wait,zoom});
+  } else if (process.env.AGENDA_REDESIGN_UI === '1') {
+    const {verifyRedesign}=await import('./agenda-redesign-browser-flow.mjs');
+    await verifyRedesign({base,call,evaluate,wait});
+  } else if (process.env.CONTEXT_UI === '1') {
     const {verifyContext}=await import('./contextual-browser-flow.mjs');
     await verifyContext({base,call,evaluate,wait});
   } else if (process.env.REAL_AGENT_UI === '1') {

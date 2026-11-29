@@ -1,5 +1,16 @@
 # Agente ELEVA — checkpoint de continuidade
 
+## Pedido vigente — redesign de Minha Agenda (29/11/2026)
+
+Implementação local das cinco views e preservação dos consumidores dos mesmos registros.
+Mapeamento, baseline antes da implementação, defeitos anteriores reproduzidos, mudanças,
+matriz e evidências em [AGENDA_REDESIGN.md](AGENDA_REDESIGN.md).
+Implementação pronta para revisão visual: suíte ampla 389 casos OK (um benchmark opcional
+ignorado), 35 dirigidos finais OK, 15 JavaScript OK, build/checks aprovados.
+Chrome verificou as cinco views, integrações, temas e seis níveis de zoom real.
+Capturas em [galeria](evidence/agenda-redesign/index.html).
+Sem publicação, commit ou chamada paga; autorizações antigas não foram reutilizadas.
+
 ## Novo pedido vigente — entrega contextual concluída em 29/11/2026
 
 Implementação de conversa contextual, simulação contínua e diagnóstico por etapas.

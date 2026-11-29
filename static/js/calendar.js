@@ -4,10 +4,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const status = document.getElementById("calendar-status");
   if (!window.FullCalendar) { status.textContent = "Não foi possível carregar o calendário. Atualize a página."; return; }
   const authenticated = Boolean(element.dataset.eventsUrl);
+  const routine = element.dataset.agendaView === 'routine';
+  const timeGrid = element.dataset.agendaView === 'week' || routine;
+  const calendarHeight = () => timeGrid ? Math.max(360, Math.floor(innerHeight - element.getBoundingClientRect().top - 52)) : 'auto';
   const key = "studyagent:events:v1";
   const categories = ["study", "break", "exam", "assignment", "class", "personal"];
   let records = [];
-  if (!authenticated) {
+  let mutationFeedback = '';
+  if (!authenticated && !routine) {
     try {
       const raw = localStorage.getItem(key);
       if (raw) {
@@ -17,42 +21,60 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     } catch { status.textContent = "Não foi possível recuperar os eventos locais. Salvar poderá substituir um arquivo local inválido."; }
   }
+  async function persistMove(info) {
+    if(!confirm('Confirmar o novo horário desta atividade?')){info.revert();return;}
+    const csrf=document.cookie.split('; ').find(x=>x.startsWith('csrftoken='))?.slice(10);
+    try{const response=await fetch(info.event.extendedProps.moveUrl,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-CSRFToken':decodeURIComponent(csrf||'')},body:JSON.stringify({start:info.event.start.toISOString(),end:info.event.end?.toISOString(),version:info.event.extendedProps.version,confirmed:true})});const result=await response.json();if(!response.ok)throw Error(result.detail||'Não foi possível reagendar.');info.event.setExtendedProp('version',result.version);mutationFeedback='Atividade reagendada.';status.textContent=mutationFeedback;calendar.refetchEvents();}catch(error){info.revert();status.textContent=error.message;}
+  }
   const calendar = new FullCalendar.Calendar(element, {
-    locale: "pt-br", initialView: element.dataset.agendaView==='week'?'timeGridWeek':"dayGridMonth", initialDate:element.dataset.date||undefined, height:element.dataset.agendaView==='week'?Math.max(520,innerHeight-320):"auto", firstDay: 1,scrollTime:'06:00:00',
-    headerToolbar: { left: "prev,next today", center: "title", right:element.dataset.agendaView?'':"dayGridMonth,timeGridWeek,timeGridDay" },
-    windowResize:()=>{if(element.dataset.agendaView==='week')calendar.setOption('height',Math.max(520,innerHeight-320));},
+    locale: "pt-br", initialView: timeGrid?'timeGridWeek':"dayGridMonth", initialDate:element.dataset.date||undefined, height:calendarHeight(), firstDay: 1,scrollTime:'06:00:00',
+    slotMinTime:'00:00:00',slotMaxTime:'24:00:00',allDaySlot:!routine,
+    dayHeaderFormat:routine?{weekday:'short'}:undefined,
+    headerToolbar: routine?false:{ left: "prev,next today", center: "title", right:element.dataset.agendaView?'':"dayGridMonth,timeGridWeek,timeGridDay" },
+    windowResize:()=>{if(timeGrid)calendar.setOption('height',calendarHeight());},
     buttonText: { today: "Hoje", month: "Mês", week: "Semana", day: "Dia" },
-    nowIndicator: true, navLinks: true, dayMaxEvents: 3, selectable: false,
-    eventDidMount:info=>{info.el.title=info.event.title;},
+    nowIndicator: !routine, navLinks: !routine, dayMaxEvents: 3, selectable: false,
+    dayCellClassNames:info=>!routine && info.date.toLocaleDateString('en-CA')===element.dataset.date?['agenda-selected-day']:[],
+    eventDidMount:info=>{info.el.title=info.event.title;info.el.setAttribute('aria-label',info.event.title);},
+    datesSet:info=>{
+      if(!authenticated || !element.dataset.agendaView)return;
+      mutationFeedback='';
+      const date=calendar.getDate();const selected=new Date(date.getTime()-date.getTimezoneOffset()*60000).toISOString().slice(0,10);
+      element.dataset.date=selected;
+      element.querySelectorAll('.fc-daygrid-day[data-date],.fc-timegrid-col[data-date]').forEach(cell=>cell.classList.toggle('agenda-selected-day',cell.dataset.date===selected));
+      const url=new URL(location.href);url.searchParams.set('date',selected);history.replaceState(null,'',url);
+      document.querySelectorAll('.agenda-context nav a').forEach(link=>{const target=new URL(link.href);target.searchParams.set('date',selected);link.href=target;});
+      const input=document.querySelector('.agenda-calendar-filter [name=date]');if(input)input.value=selected;
+    },
     editable:false,
     navLinkDayClick:element.dataset.dayUrl?(date)=>{const day=new Date(date.getTime()-date.getTimezoneOffset()*60000).toISOString().slice(0,10);location.assign(element.dataset.dayUrl+'?date='+day);}:undefined,
-    events: authenticated ? (info, success, failure) => {
+    events: routine ? JSON.parse(document.getElementById(element.dataset.routineData).textContent) : authenticated ? (info, success, failure) => {
       let limited=false;
       const url = new URL(element.dataset.eventsUrl, location.origin);
       url.searchParams.set("start", info.startStr); url.searchParams.set("end", info.endStr);
-      if(element.dataset.agendaView==='month')url.searchParams.set('compact_month','1');
+      if(element.dataset.agendaView==='month'){url.searchParams.set('compact_month','1');url.searchParams.set('scope',element.dataset.scope||'relevant');}
       if(element.dataset.agendaView==='week')url.searchParams.set('availability','1');
+      url.searchParams.set('markers','1');
       fetch(url, { credentials: "same-origin", headers: { Accept: "application/json" } }).then(response => {
         if (!response.ok || !response.headers.get("content-type")?.includes("application/json")) throw Error();
         limited=response.headers.get('X-Results-Truncated')==='1';
         return response.json();
-      }).then(data => { status.textContent = limited?'Mostrando os primeiros 1000 registros. Consulte um período menor para ver todos.':""; success(data); }).catch(() => { status.textContent = "Não foi possível carregar os compromissos. Verifique a conexão ou entre novamente."; failure(new Error("Eventos indisponíveis")); });
+      }).then(data => { status.textContent = [mutationFeedback,limited?'Mostrando os primeiros 1000 registros. Consulte um período menor para ver todos.':''].filter(Boolean).join(' '); success(data); }).catch(() => { status.textContent = "Não foi possível carregar os compromissos. Verifique a conexão ou entre novamente."; failure(new Error("Eventos indisponíveis")); });
     } : records.map(item => ({ ...item, classNames: [`event-${item.category}`] })),
     loading: busy => { element.setAttribute("aria-busy", String(busy)); },
     dateClick: info => {
+      if(routine)return;
       if(element.dataset.agendaView==='month'){location.assign(element.dataset.dayUrl+'?date='+info.dateStr.slice(0,10));return;}
       if (authenticated) { const url = new URL(element.dataset.createUrl, location.origin); url.searchParams.set("start", info.date.toISOString()); location.assign(url); }
       else openDialog(null, info.date);
     },
-    eventClick: info => { if (!authenticated) { info.jsEvent.preventDefault(); openDialog(records.find(item => item.id === info.event.id)); } },
-    eventDrop: async info=>{
-      if(!confirm('Confirmar o novo horário desta atividade?')){info.revert();return;}
-      const csrf=document.cookie.split('; ').find(x=>x.startsWith('csrftoken='))?.slice(10);
-      try{const response=await fetch(info.event.extendedProps.moveUrl,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-CSRFToken':decodeURIComponent(csrf||'')},body:JSON.stringify({start:info.event.start.toISOString(),end:info.event.end?.toISOString(),version:info.event.extendedProps.version,confirmed:true})});const result=await response.json();if(!response.ok)throw Error(result.detail||'Não foi possível reagendar.');info.event.setExtendedProp('version',result.version);status.textContent='Atividade reagendada.';calendar.refetchEvents();}catch(error){info.revert();status.textContent=error.message;}
-    },
+    eventClick: info => { if (!authenticated && !routine) { info.jsEvent.preventDefault(); openDialog(records.find(item => item.id === info.event.id)); } },
+    eventDrop:persistMove,
+    eventResize:persistMove,
   });
   calendar.render();
-  if (authenticated) return;
+  element._calendar=calendar;
+  if (authenticated || routine) return;
   const dialog = document.getElementById("guest-event-dialog");
   const form = document.getElementById("guest-event-form");
   const input = name => document.getElementById(`event-${name}`);

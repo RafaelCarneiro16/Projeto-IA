@@ -4,7 +4,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
 from django.db import transaction,IntegrityError
-from django.http import JsonResponse
+from django.http import JsonResponse, Http404
 from django.shortcuts import get_object_or_404,redirect,render
 from django.urls import reverse
 from django.utils import timezone
@@ -23,11 +23,18 @@ def edit(request,pk=None):
     obj=get_object_or_404(Event,user=request.user,pk=pk) if pk else Event(user=request.user)
     initial={}
     if not pk:
+        source=None
+        if request.GET.get('copy'):
+            if not request.GET['copy'].isdecimal():raise Http404
+            source=get_object_or_404(Event,user=request.user,pk=request.GET['copy'])
         try:
             start=parse_datetime(request.GET.get('start','')) or timezone.now().replace(second=0,microsecond=0)
             if timezone.is_naive(start):start=timezone.make_aware(start)
             initial={'start':start,'end':start+timedelta(hours=1),'category':request.GET.get('category','personal'),'study_task':request.GET.get('task')}
         except ValueError:pass
+        if source:
+            initial={name:getattr(source,name) for name in ('title','category','start','end','all_day','subject','priority','executable','flexible','description')}
+            initial['description']=source.display_description
     form=ActivityForm(request.POST if request.method=='POST' else None,instance=obj,user=request.user,initial=initial)
     if request.method=='POST' and form.is_valid():
         try:

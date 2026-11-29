@@ -105,11 +105,6 @@ class StudyTask(OwnedModel):
         return self.title
 
     def save(self,*args,**kwargs):
-        result=super().save(*args,**kwargs)
-        if self.due_date:DailyGoal.objects.filter(task_id=self.pk,user_id=self.user_id).update(date=self.due_date)
-        return result
-
-    def save(self,*args,**kwargs):
         from django.db import transaction
         from apps.calendar_app.models import Event
         if self.completed:self.execution_state='done'
@@ -119,4 +114,7 @@ class StudyTask(OwnedModel):
         with transaction.atomic():
             result=super().save(*args,**kwargs)
             Event.objects.filter(study_task=self,user_id=self.user_id).update(status=self.execution_state,title=self.title,updated_at=timezone.now())
+            linked=Event.objects.filter(study_task=self,user_id=self.user_id).first()
+            goal_date=timezone.localdate(linked.start) if linked else self.due_date
+            if goal_date:DailyGoal.objects.filter(task_id=self.pk,user_id=self.user_id).update(date=goal_date)
             return result
