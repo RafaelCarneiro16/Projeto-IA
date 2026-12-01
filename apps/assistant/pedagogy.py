@@ -48,6 +48,7 @@ necessários para resolvê-la. Inclua os pré-requisitos como conceitos separado
 fórmulas, habilidades, complexidade e incerteza. Para slides e teoria, extraia a hierarquia
 conceitual, definições, métodos e exemplos, ignorando decoração e regras de entrega.
 Use nomes canônicos e aliases para relacionar materiais de disciplinas diferentes.
+Represente cada conceito uma única vez e reúna nomes equivalentes em aliases.
 Separe required=true (conhecimento exigido/pré-requisito) de conteúdos apenas complementares.
 Cada conceito, mesmo inferido, precisa de ao menos uma evidência com source_id igual ao
 id de uma passagem enviada que motive a inferência. Cada questão também aponta seu
@@ -158,7 +159,7 @@ def fingerprint(document, model, chunks):
     return hashlib.sha256(json.dumps(value, ensure_ascii=False).encode()).hexdigest()
 
 
-def interpret_document(interaction, document):
+def interpret_document(interaction, document, *, cached_only=False):
     if document.conversation.user_id != interaction.message.conversation.user_id:
         raise PermissionDenied
     policy = AgentPolicy.current()
@@ -170,8 +171,12 @@ def interpret_document(interaction, document):
     # Reuse only inside this account, never across private ownership boundaries.
     reused = MaterialInterpretation.objects.filter(document__conversation__user_id=document.conversation.user_id, fingerprint=key).exclude(document=document).order_by('-coverage__selected_chunks', '-updated_at').first()
     if reused and (cached is None or reused.coverage.get('selected_chunks', 0) > cached.coverage.get('selected_chunks', 0)):
+        if cached_only:
+            return reused
         cached = MaterialInterpretation.objects.update_or_create(document=document, defaults={'fingerprint': key, 'engine_version': ENGINE_VERSION, 'model': model, 'data': reused.data, 'coverage': reused.coverage})[0]
         if cached.coverage.get('complete'): return cached
+    if cached_only:
+        return cached
     if document.status not in ('ready', 'partial') or not chunks:
         raise ValidationError('O material ainda não tem texto legível para interpretação pedagógica.')
     # Include complete chunks in order and explicitly report any omitted material.
@@ -186,7 +191,8 @@ def interpret_document(interaction, document):
             selected.append({'id': index, **chunk})
             if input_bound(context, SCHEMA, []) > policy.input_tokens or len(json.dumps(context, ensure_ascii=False)) > policy.context_chars:
                 selected.pop(); break
-        if not selected: raise LimitReached('O contexto configurado é insuficiente para interpretar um trecho e seu esquema. Ajuste os limites administrativos.')
+        if not selected:
+            raise LimitReached('Não consegui interpretar o texto extraído deste material.')
         try:
             data = complete(interaction, 'document_interpretation', context, structured_schema=SCHEMA, allow_tools=False)
         except LimitReached:
@@ -234,24 +240,35 @@ def merge_batches(previous, new):
             'gaps': list(dict.fromkeys(previous['gaps'] + new['gaps'])), 'warnings': list(dict.fromkeys(previous['warnings'] + new['warnings']))}
 
 
-def interpret_materials(interaction, conversation):
+def interpret_materials(interaction, conversation, *, cached_document_ids=None, document_ids=None):
     concepts = {}; questions = []; documents = []; warnings = []; gaps = []
     selected_documents=conversation.documents.order_by('created_at')
-    if '_document_ids' in conversation.context:selected_documents=selected_documents.filter(pk__in=conversation.context['_document_ids'])
+    if document_ids is None:
+        document_ids = conversation.context.get('_document_ids')
+    if document_ids is not None:
+        selected_documents = selected_documents.filter(pk__in=document_ids)
+    if cached_document_ids is not None:
+        selected_documents = selected_documents.filter(pk__in=cached_document_ids)
     for document in selected_documents:
         try:
-            item = interpret_document(interaction, document)
+            item = interpret_document(interaction, document, cached_only=True) if cached_document_ids is not None else interpret_document(interaction, document)
         except LimitReached:
             if not concepts: raise
             documents.append({'id': str(document.pk), 'name': document.name, 'complete': False, 'selected_chunks': 0})
             warnings.append(f'{document.name}: interpretação pendente por limite de consumo. O conteúdo já interpretado foi preservado para continuar sem repetição.')
+            continue
+        if item is None:
+            documents.append({'id': str(document.pk), 'name': document.name, 'complete': False, 'text_complete': False})
+            warnings.append(f'{document.name}: ainda não há interpretação pedagógica disponível.')
             continue
         documents.append({'id': str(document.pk), 'name': document.name, **item.coverage})
         warnings.extend(item.data['warnings']); gaps.extend(item.data['gaps'])
         if not item.coverage['complete']: warnings.append(f'{document.name}: cobertura parcial do texto; confira o material antes de usar o plano.')
         for concept in item.data['concepts']:
             key = normalize(concept['name'])
-            matching = next((k for k, c in concepts.items() if key in [normalize(a) for a in c['aliases']] or k in [normalize(a) for a in concept['aliases']]), key)
+            names = {key, *(normalize(alias) for alias in concept['aliases'])}
+            matching = next((k for k, c in concepts.items()
+                             if names.intersection({k, *(normalize(alias) for alias in c['aliases'])})), key)
             sources = [{'document_id': str(document.pk), 'source': document.name, **e} for e in concept['evidence']]
             if matching not in concepts:
                 concepts[matching] = {**concept, 'sources': sources, 'exercises': []}
@@ -259,7 +276,8 @@ def interpret_materials(interaction, conversation):
                 old = concepts[matching]; old['sources'].extend(sources)
                 old['required'] = old['required'] or concept['required']
                 old['difficulty'] = max(old['difficulty'], concept['difficulty'])
-                for field in ('aliases', 'subtopics', 'methods', 'skills', 'prerequisites'):
+                old['aliases'] = list(dict.fromkeys(old['aliases'] + [concept['name']] + concept['aliases']))
+                for field in ('subtopics', 'methods', 'skills', 'prerequisites'):
                     old[field] = list(dict.fromkeys(old[field] + concept[field]))
         for question in item.data['questions']:
             questions.append({**question, 'document_id': str(document.pk), 'source': document.name})
@@ -268,7 +286,8 @@ def interpret_materials(interaction, conversation):
     for concept in concepts.values():
         concept['prerequisites'] = list(dict.fromkeys(aliases.get(normalize(p), p) for p in concept['prerequisites'] if aliases.get(normalize(p), p) != concept['name']))
         concept['exercises'] = [{'number': q['number'], 'source': q['source'], 'page': q['page']} for q in questions if concept['name'] in [aliases.get(normalize(n), n) for n in q['concepts']]]
-    return {'concepts': list(concepts.values()), 'questions': questions, 'documents': documents,
+    ranked = sorted(concepts.values(), key=lambda concept: (not concept['required'], -len(concept['exercises'])))
+    return {'concepts': ranked, 'questions': questions, 'documents': documents,
             'gaps': list(dict.fromkeys(gaps)), 'warnings': list(dict.fromkeys(warnings)), 'engine_version': ENGINE_VERSION}
 
 

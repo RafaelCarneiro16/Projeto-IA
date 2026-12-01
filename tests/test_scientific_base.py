@@ -3,10 +3,11 @@ from datetime import datetime, timedelta
 from unittest.mock import patch
 
 from django.test import SimpleTestCase
+from django.core.exceptions import ValidationError
 from django.utils import timezone
 
 from apps.assistant import scientific_base
-from apps.assistant.planning import apply_scientific_adaptations, build_schedule, scientific_session_minutes
+from apps.assistant.planning import apply_scientific_adaptations, build_schedule, scientific_session_minutes, validate_schedule_intervals
 from apps.planner.style import QUESTIONS, QUESTION_KEYS, validate_answer
 
 
@@ -164,6 +165,27 @@ class ScientificBaseTests(SimpleTestCase):
         self.assertTrue(pauses)
         self.assertTrue(all(session["minutes"] == 5 for session in pauses))
         self.assertEqual([item["id"] for item in adaptations], ["R07"])
+
+    def test_pause_is_not_inserted_over_existing_commitment(self):
+        day_start = timezone.make_aware(datetime(2026, 12, 2, 13, 0))
+        gap_start, gap_end = day_start + timedelta(minutes=30), day_start + timedelta(minutes=35)
+        schedule = {
+            'parameters': {'break_minutes': 5},
+            'sessions': [
+                {'topic': 'TCP', 'kind': 'study', 'start': day_start.isoformat(), 'end': gap_start.isoformat()},
+                {'topic': 'UDP', 'kind': 'study', 'start': gap_end.isoformat(),
+                 'end': (gap_end + timedelta(minutes=30)).isoformat()},
+            ],
+            'warnings': [],
+        }
+        rule = {'id': 'R07', 'action': {'tipo': 'inserir_pausa', 'parametros': {}}}
+        busy = [(gap_start, gap_end)]
+
+        self.assertEqual(apply_scientific_adaptations(schedule, [rule], busy=busy), [])
+        self.assertEqual([session['kind'] for session in schedule['sessions']], ['study', 'study'])
+        validate_schedule_intervals(schedule['sessions'], busy)
+        with self.assertRaises(ValidationError):
+            validate_schedule_intervals(schedule['sessions'] + schedule['sessions'][:1], busy)
 
     def test_priority_uses_assessment_deadline_then_weight(self):
         start = timezone.localdate() + timedelta(days=1)

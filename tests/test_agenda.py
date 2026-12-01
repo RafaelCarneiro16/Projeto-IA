@@ -27,11 +27,37 @@ class AgendaTests(TestCase):
    response=self.client.get('/agenda/',{'view':view,'date':self.day.isoformat()});self.assertEqual(response.status_code,200)
   self.assertEqual(self.client.get(reverse('calendar_app:detail',args=[e.pk])).status_code,200)
   self.assertEqual(self.client.get(reverse('study_plans:detail',args=[self.plan.pk])).status_code,200)
+ def test_month_defaults_to_all_calendar_activities(self):
+  response=self.client.get('/agenda/',{'view':'month','date':self.day.isoformat()})
+  self.assertEqual(response.context['calendar_scope'],'all')
+  self.assertContains(response,'value="all" selected')
+  filtered=self.client.get('/agenda/',{'view':'month','scope':'relevant','date':self.day.isoformat()})
+  self.assertEqual(filtered.context['calendar_scope'],'relevant')
  def test_completion_syncs_bidirectionally_without_assuming_minutes(self):
   e=self.event(study_task=self.task);set_status(self.user,e.pk,'done');self.task.refresh_from_db();self.assertTrue(self.task.completed)
   self.assertEqual(self.plan.progress,100);e.refresh_from_db();self.assertIsNone(e.actual_minutes)
   task_status(self.user,self.task,'planned');e.refresh_from_db();self.assertEqual(e.status,'planned')
   self.assertEqual(ExecutionRecord.objects.count(),2)
+ def test_deleting_plan_activity_removes_calendar_block_and_updates_day_total(self):
+  linked=self.event(study_task=self.task)
+  independent=self.event(category='personal')
+
+  response=self.client.post(reverse('study_plans:task_delete',args=[self.task.pk]))
+
+  self.assertEqual(response.status_code,302)
+  self.assertFalse(Event.objects.filter(pk=linked.pk).exists())
+  day=self.client.get('/agenda/',{'date':self.day.isoformat()})
+  self.assertEqual(day.context['plan_total'],0)
+  self.assertEqual([event.pk for event in day.context['activities']],[independent.pk])
+
+ def test_deleting_calendar_block_removes_linked_plan_activity(self):
+  linked=self.event(study_task=self.task)
+
+  response=self.client.post(reverse('calendar_app:event_delete',args=[linked.pk]))
+
+  self.assertEqual(response.status_code,302)
+  self.assertFalse(Event.objects.filter(pk=linked.pk).exists())
+  self.assertFalse(self.plan.tasks.exists())
  def test_partial_minutes_and_difficulties_are_user_reports(self):
   e=self.event(study_task=self.task);set_status(self.user,e.pk,'partial',20,'Dúvida na fatoração','developing')
   self.task.refresh_from_db();self.assertFalse(self.task.completed);self.assertEqual(self.task.execution_state,'partial')

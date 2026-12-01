@@ -4,7 +4,7 @@
 {% block body_class %}assistant-page{% endblock %}
 {% block head %}<link rel="stylesheet" href="{% versioned_static 'css/assistant.css' %}">{% endblock %}
 {% block content %}
-<div id="assistant-app" class="assistant-workspace" data-authenticated="{{ request.user.is_authenticated|yesno:'yes,no' }}" data-user="{{ request.user.pk|default:'' }}" data-root="{% url 'assistant:index' %}" data-profile="{% url 'accounts:profile' %}" data-entry="{{ entry }}">
+<div id="assistant-app" class="assistant-workspace" data-authenticated="{{ request.user.is_authenticated|yesno:'yes,no' }}" data-user="{{ request.user.pk|default:'' }}" data-root="{% url 'assistant:index' %}" data-profile="{% url 'accounts:profile' %}" data-study-questionnaire="{% url 'planner:style' %}" data-entry="{{ entry }}">
   <button id="history-backdrop" class="history-backdrop" type="button" aria-label="Fechar histórico" hidden></button>
   <aside id="chat-history" class="chat-history" aria-label="Histórico de conversas">
     <div class="history-heading"><span>Seu espaço</span><button id="close-history" type="button" class="btn btn-ghost btn-icon" aria-label="Fechar histórico">{% include "components/icon.html" with name="history" %}</button></div>
@@ -28,8 +28,8 @@
           <p>Traga suas dúvidas, seus materiais ou um objetivo.<br>Vamos encontrar um caminho para seus estudos.</p>
           <div class="welcome-suggestions">
             <button type="button" data-prompt="Quero organizar meus estudos para uma prova. Por onde começo?">{% include "components/icon.html" with name="calendar" %}<span>Organizar meus estudos<small>Um plano que cabe na minha rotina</small></span></button>
-            <button type="button" data-attach>{% include "components/icon.html" with name="attachment" %}<span>Estudar com meus materiais<small>Adicionar uma lista ou apostila em PDF</small></span></button>
             <button type="button" data-prompt="Quero revisar um conteúdo e praticar com exercícios. Você pode me ajudar?">{% include "components/icon.html" with name="book" %}<span>Revisar um conteúdo<small>Entender melhor e colocar em prática</small></span></button>
+            {% include "assistant/quick_actions.html" %}
           </div>
         </div>
       </div>
@@ -42,7 +42,16 @@
         <span id="chat-file-limit" class="sr-only">Até <span id="files-limit">10</span> PDFs por mensagem.</span><input id="chat-files" name="files" type="file" accept="application/pdf,.pdf" multiple hidden>
         <div class="composer-footer">
           <div class="composer-actions"><button type="button" class="btn btn-ghost btn-icon" data-attach aria-label="Anexar documentos PDF" title="Anexar PDFs">{% include "components/icon.html" with name="attachment" %}</button>
-            <details id="assistant-tools" class="assistant-tools"><summary>{% include "components/icon.html" with name="tools" %}<span>Ferramentas</span></summary><div class="tools-popover"><span class="tools-label">Para o seu próximo passo</span><button type="button" data-open-planning>{% include "components/icon.html" with name="calendar" %}<span>Preparar planejamento<small>Definir objetivos e disponibilidade</small></span></button><a href="{% url 'calendar_app:index' %}?view=routine">{% include "components/icon.html" with name="clock" %}<span>Minha rotina<small>Consultar meus horários de estudo</small></span></a>{% if request.user.is_staff %}<a href="{% url 'assistant:dashboard' %}">{% include "components/icon.html" with name="settings" %}<span>Gestão da inteligência<small>Acessar o monitoramento existente</small></span></a>{% endif %}</div></details>
+            <details id="assistant-tools" class="assistant-tools">
+              <summary>{% include "components/icon.html" with name="tools" %}<span>Ferramentas</span></summary>
+              <div class="tools-popover">
+                <span class="tools-label">Atalhos do assistente</span>
+                {% include "assistant/quick_actions.html" %}
+                <button type="button" data-open-planning>{% include "components/icon.html" with name="calendar" %}<span>Preparar planejamento<small>Definir objetivos e disponibilidade</small></span></button>
+                <a href="{% url 'calendar_app:index' %}?view=routine">{% include "components/icon.html" with name="clock" %}<span>Minha rotina<small>Consultar meus horários de estudo</small></span></a>
+                {% if request.user.is_staff %}<a href="{% url 'assistant:dashboard' %}">{% include "components/icon.html" with name="settings" %}<span>Gestão da inteligência<small>Acessar o monitoramento existente</small></span></a>{% endif %}
+              </div>
+            </details>
           </div>
           <div class="actions"><span class="composer-keyboard">Enter envia · Shift + Enter pula linha</span><button type="submit" class="composer-send" id="assistant-send" aria-label="Enviar mensagem" title="Enviar mensagem">{% include "components/brand_symbol.html" with loading=True %}<span class="send-icon">{% include "components/icon.html" with name="send" %}</span><span class="sr-only">Enviar</span></button></div>
         </div>

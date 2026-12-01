@@ -12,6 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const authenticated = app.dataset.authenticated === "yes";
   let current = null, timer = null, sending = false, lastRequest = null, submitting = false;
   let conversations = [], renderedHistory = "", forceBottom = true;
+  let awaitingReply = null;
   let selectedFiles = [];
   let visibleProposal = null;
   let activeQuestion = null;
@@ -282,8 +283,39 @@ document.addEventListener("DOMContentLoaded", () => {
     card.append(node("strong", message.role === "user" ? "Você" : "ELEVA"));
     if(message.role === "user")card.append(node("p",message.text));
     else if(message.text!==payload.interaction_card?.prompt)card.append(richText(message.text));
+    if (payload.kind === "study_recommendation") {
+      const questionnaire = node("a", "Abrir questionário de estudo", "link");
+      questionnaire.href = app.dataset.studyQuestionnaire;
+      card.append(questionnaire);
+    }
     const knowledge = payload.knowledge || payload.proposal?.material_knowledge;
     if (knowledge) {
+      const rankedConcepts = [...(knowledge.concepts || [])].sort((first, second) =>
+        Number(Boolean(second.required)) - Number(Boolean(first.required)) ||
+        (second.exercises?.length || 0) - (first.exercises?.length || 0)
+      );
+      const seenTopics = new Set();
+      const topics = [];
+      for (const concept of rankedConcepts) {
+        const names = [concept.name, ...(concept.aliases || [])].map(name =>
+          name.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().trim().replace(/\s+/g, " ")
+        );
+        if (!names.some(name => seenTopics.has(name))) topics.push(concept.name);
+        for (const name of names) seenTopics.add(name);
+      }
+      if (topics.length) {
+        const details = node("details");
+        details.append(node("summary", "Tópicos candidatos do material"));
+        for (const topic of topics) {
+          details.append(button(topic, () => {
+            const field = $("plan-topics");
+            const existing = field.value.trim();
+            field.value = existing ? `${existing}\n${topic}` : topic;
+            openPlanning();
+          }));
+        }
+        card.append(details);
+      }
       if(knowledge.documents?.some(document=>!document.text_complete))card.append(node("p","Há partes dos materiais ainda não analisadas. Confira essa limitação antes de confirmar o escopo.","small"));
       for(const warning of knowledge.warnings || [])card.append(node("p",warning,"small"));
       const map = node("details"); map.append(node("summary", "Conhecimentos, questões e pré-requisitos"));
@@ -304,13 +336,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     for (const doc of payload.documents || []) {
       card.append(node("p", `${doc.name}: ${doc.pages} páginas · ${documentState(doc.status)}. ${doc.warning || ""}`, "small muted"));
-      if (doc.analysis?.headings?.length) {
-        const details = node("details"); details.append(node("summary", "Tópicos candidatos do material"));
-        doc.analysis.headings.forEach(heading => details.append(button(heading, () => {
-          const existing = $("plan-topics").value.trim(); $("plan-topics").value = existing ? `${existing}\n${heading}` : heading;
-          openPlanning();
-        }))); card.append(details);
-      }
       if (doc.analysis?.topic_groups?.length) {
         const details=node("details"); details.append(node("summary","Assuntos relacionados e redundâncias"));
         for (const group of doc.analysis.topic_groups) details.append(node("p",`${group.topic} · páginas ${group.pages.join(", ")} · ${group.similar_chunks} trechos relacionados`,"small")); card.append(details);
@@ -474,8 +499,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const scrollTop = pane.scrollTop;
     const signature = JSON.stringify([data.messages, data.proposals, data.pending]);
     if (signature !== renderedHistory) {
+      const previousAnswers = new Set([...pane.querySelectorAll("article.agent-assistant")].map(article => article.dataset.messageId));
+      const newAnswer = data.messages.findLast(message => message.role === "assistant" &&
+        ((awaitingReply && message.payload?._interaction_id === awaitingReply) ||
+          (renderedHistory && !previousAnswers.has(String(message.id))))
+      );
       const expanded = new Set([...pane.querySelectorAll("article details[open]")].map(el => `${el.closest("article").dataset.messageId}:${[...el.closest("article").querySelectorAll("details")].indexOf(el)}`));
-      pane.replaceChildren(...data.messages.map(m => renderMessage(m, data.proposals)));
+      const articles = data.messages.map(message => renderMessage(message, data.proposals));
+      pane.replaceChildren(...articles);
       for (const article of pane.querySelectorAll("article")) [...article.querySelectorAll("details")].forEach((el, i) => { el.open = expanded.has(`${article.dataset.messageId}:${i}`); });
       if (data.pending.length) {
         const pending = node("div", undefined, "message-pending"); pending.append(node("span", undefined, "spinner"), node("span", "Preparando sua resposta…")); pane.append(pending);
@@ -486,7 +517,14 @@ document.addEventListener("DOMContentLoaded", () => {
         }));
       }
       renderedHistory = signature;
-      pane.scrollTop = forceBottom || nearBottom ? pane.scrollHeight : scrollTop;
+      if (newAnswer) {
+        const article = articles[data.messages.indexOf(newAnswer)];
+        const padding = parseFloat(getComputedStyle(pane).paddingTop) || 0;
+        pane.scrollTop += article.getBoundingClientRect().top - pane.getBoundingClientRect().top - pane.clientTop - padding;
+        if (newAnswer.payload?._interaction_id === awaitingReply) awaitingReply = null;
+      } else {
+        pane.scrollTop = forceBottom || nearBottom ? pane.scrollHeight : scrollTop;
+      }
     }
     forceBottom = false;
     const shown=data.messages.filter(message=>message.role==="assistant" && message.payload?._interaction_id).at(-1);
@@ -511,7 +549,7 @@ document.addEventListener("DOMContentLoaded", () => {
     $("conversation-list").replaceChildren(...matches.map(c => {
       const item = button(c.title, async () => {
         if (submitting) return;
-        current = c.id; visibleProposal = null; remember(current); populate(); renderedHistory = ""; forceBottom = true;
+        current = c.id; visibleProposal = null; awaitingReply = null; remember(current); populate(); renderedHistory = ""; forceBottom = true;
         $("conversation-title").textContent = c.title; renderConversations();
         if (mobileHistory.matches) setHistoryOpen(false, true);
         try { await loadHistory(); } catch (error) { status.textContent = error.message; setBusy(false); }
@@ -556,6 +594,7 @@ document.addEventListener("DOMContentLoaded", () => {
     submitting = true; setBusy(true); $("new-conversation").disabled = true; status.textContent = "Enviando…";
     try {
       const response = await api(form.action, { method: "POST", body: data }); current = response.conversation_id; remember(current);
+      awaitingReply = response.interaction_id;
       $("chat-message").value = ""; $("chat-files").value = ""; renderFiles(); lastRequest = null;
       resizeMessage(); $("planning-panel").close(); $("assistant-tools").open = false;
       forceBottom = true; status.textContent = "Mensagem recebida."; await listConversations(); await loadHistory();
@@ -574,7 +613,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   $("new-conversation").addEventListener("click", () => {
     if (submitting) return;
-    clearTimeout(timer); current = null; visibleProposal = null; remember(null); lastRequest = null; renderedHistory = ""; forceBottom = true; setBusy(false); populate();
+    clearTimeout(timer); current = null; visibleProposal = null; awaitingReply = null; remember(null); lastRequest = null; renderedHistory = ""; forceBottom = true; setBusy(false); populate();
     $("chat-message").value = ""; $("chat-files").value = ""; renderFiles(); resizeMessage();
     $("chat-messages").replaceChildren(welcome.cloneNode(true)); $("chat-messages").scrollTop = 0; $("conversation-title").textContent = "Uma conversa, novas possibilidades."; $("jump-to-latest").hidden = true; status.textContent = "";
     if (authenticated) renderConversations();
@@ -611,7 +650,15 @@ document.addEventListener("DOMContentLoaded", () => {
   app.addEventListener("click", event => {
     if (event.target.closest("[data-attach]")) { $("assistant-tools").open = false; $("chat-files").click(); }
     const suggestion = event.target.closest("[data-prompt]");
-    if (suggestion) { $("chat-message").value = suggestion.dataset.prompt; resizeMessage(); $("chat-message").focus(); }
+    if (suggestion) {
+      $("assistant-tools").open = false;
+      const message = $("chat-message");
+      message.value = suggestion.dataset.prompt;
+      resizeMessage();
+      message.focus();
+      const placeholder = /\[[^\]]+\]/.exec(message.value);
+      if (placeholder) message.setSelectionRange(placeholder.index, placeholder.index + placeholder[0].length);
+    }
     if (event.target.closest("[data-open-planning]")) openPlanning();
   });
   document.addEventListener("click", event => { if (!event.target.closest("#assistant-tools")) $("assistant-tools").open = false; });

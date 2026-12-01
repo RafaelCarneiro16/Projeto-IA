@@ -61,8 +61,12 @@ class Event(OwnedModel):
     actual_minutes = models.PositiveSmallIntegerField('tempo realizado (minutos)',null=True,blank=True,validators=[MaxValueValidator(1440)])
     difficulty_note = models.CharField('dificuldades relatadas',max_length=1000,blank=True)
     learning_perception = models.CharField('percepção de aprendizagem',max_length=20,blank=True,choices=[('initial','Ainda tenho dúvidas'),('developing','Estou avançando'),('confident','Sinto segurança para praticar')])
-    study_task = models.OneToOneField('study_plans.StudyTask',on_delete=models.SET_NULL,null=True,blank=True,related_name='scheduled_event',verbose_name='atividade do plano')
-    owned_relations = ("subject", "routine_series", 'study_task')
+    study_task = models.OneToOneField('study_plans.StudyTask',on_delete=models.CASCADE,null=True,blank=True,related_name='scheduled_event',verbose_name='atividade do plano')
+    class_subject = models.ForeignKey(
+        "academics.Subject", on_delete=models.CASCADE, null=True, blank=True,
+        related_name="generated_classes", editable=False,
+    )
+    owned_relations = ("subject", "routine_series", 'study_task', "class_subject")
 
     class Meta:
         ordering = ("start",)
@@ -138,11 +142,21 @@ class Event(OwnedModel):
     def delete(self,*args,**kwargs):
         from django.db import transaction
         from apps.assistant.models import LearningDemand
+        from apps.study_plans.models import StudyTask
         from .learning_models import ReviewRecommendation
         with transaction.atomic():
             ReviewRecommendation.objects.filter(user_id=self.user_id,event=self).update(status='dismissed')
             LearningDemand.objects.filter(user_id=self.user_id,source_event=self,plans__isnull=True).update(status='cancelled')
-            return super().delete(*args,**kwargs)
+            result = super().delete(*args,**kwargs)
+            if self.study_task_id:
+                task_count, task_details = StudyTask.objects.filter(
+                    pk=self.study_task_id, user_id=self.user_id,
+                ).delete()
+                count, details = result
+                for model, deleted in task_details.items():
+                    details[model] = details.get(model, 0) + deleted
+                return count + task_count, details
+            return result
 
 
 from .routine_models import RoutineCommitment, RoutineDraft, RoutineException  # noqa: E402,F401

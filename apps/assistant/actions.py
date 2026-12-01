@@ -11,6 +11,7 @@ from .models import AgentAudit, PlanProposal
 from .planning import (
     EXPLICIT_BREAK_MINUTES, apply_scientific_adaptations, build_schedule, busy_times, profile_facts, profile_scientific_rules,
     scientific_session_minutes, completed_progress, enrich_from_materials, parameters,
+    validate_schedule_intervals,
 )
 
 
@@ -71,23 +72,21 @@ def confirm_proposal(user, proposal_id):
     prioritize_assessments = any(rule['action']['tipo'] == 'ordenar_prioridade' for rule in scientific_rules)
     prioritize_missed = any(rule['action']['tipo'] == 'replanejar_falha' for rule in scientific_rules)
     break_duration = EXPLICIT_BREAK_MINUTES if any(rule['action']['tipo'] == 'inserir_pausa' for rule in scientific_rules) else None
+    busy = busy_times(user, exclude_ids=old_events)
     fresh = build_schedule(
-        facts, busy_times(user, exclude_ids=old_events),
+        facts, busy,
         session_minutes=scientific_session_minutes(profile.preferred_study_minutes if profile else 25, study_answers, scientific_rules),
         daily_limit=profile.max_daily_study_minutes if profile else 180, params=proposal.data['parameters'],
         progress=progress, prefer_earlier=prefer_earlier, spread_reviews=spread_reviews,
         prioritize_assessments=prioritize_assessments, prioritize_missed=prioritize_missed,
         break_duration=break_duration,
     )
-    apply_scientific_adaptations(fresh, scientific_rules)
+    apply_scientific_adaptations(fresh, scientific_rules, busy=busy)
     # Compare only calendar-significant fields; never silently shift a preview.
     identity = lambda items: [(s['topic'], s['kind'], s['start'], s['end']) for s in items]
     if identity(fresh['sessions']) != identity(sessions):
         raise ValidationError('A disponibilidade, o horário atual ou a agenda mudou. Gere uma nova prévia antes de confirmar.')
-    for s in sessions:
-        start, end = datetime.fromisoformat(s['start']), datetime.fromisoformat(s['end'])
-        if start <= timezone.now() or Event.objects.filter(user=user, start__lt=end, end__gt=start).exclude(pk__in=old_events).exists():
-            raise ValidationError('Foi detectado um conflito de horários. Gere uma nova prévia.')
+    validate_schedule_intervals(sessions, busy, now=timezone.now())
     if old_events:
         Event.objects.filter(pk__in=old_events, user=user).delete()
     for s in sessions:

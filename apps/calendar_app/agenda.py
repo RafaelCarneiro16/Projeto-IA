@@ -57,7 +57,7 @@ def index(request,extra=None):
     if mode=='commitments':ctx['daily_goals']=ctx['daily_goals'].none();ctx['unscheduled']=[]
     elif mode=='pending':ctx['daily_goals']=ctx['daily_goals'].filter(task__completed=False)
     elif mode=='done':ctx['daily_goals']=ctx['daily_goals'].filter(task__completed=True);ctx['unscheduled']=[]
-    ctx['calendar_scope']=request.GET.get('scope','relevant') if request.GET.get('scope','relevant') in ('relevant','assessments','reviews','tasks','routine','all') else 'relevant'
+    ctx['calendar_scope']=request.GET.get('scope','all') if request.GET.get('scope','all') in ('relevant','assessments','reviews','tasks','routine','all') else 'all'
     if view=='commitments':
         records=Event.objects.filter(user=request.user).select_related('subject','routine_series')
         query=request.GET.get('q','')[:120];category=request.GET.get('category','');status=request.GET.get('status','');recurrence=request.GET.get('recurrence','')

@@ -109,6 +109,7 @@
 .tools-popover > button:hover, .tools-popover > a:hover { background: var(--hover); }
 .tools-popover .icon { margin-top: .15rem; color: var(--primary-text); }
 .tools-popover small { display: block; color: var(--muted); font-size: .75rem; line-height: 1.6; margin-top: .25rem; }
+.tools-popover { max-height: min(28rem, 55dvh); overflow-y: auto; }
 .selected-files { display: flex; gap: .5rem; overflow-x: auto; scrollbar-width: thin; }
 .selected-files:empty { display: none; }
 .file-chip { display: flex; align-items: center; gap: .6rem; padding: .6rem .7rem; margin-bottom: .6rem; border: 1px solid var(--border); background: var(--surface-alt); border-radius: .75rem; flex-shrink: 0; max-width: 18rem; font-size: .8125rem; }

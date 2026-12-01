@@ -50,7 +50,7 @@ def reserve(interaction, component, model, provider, input_bound, output_bound):
     daily_limit = quota.daily_tokens if quota else policy.daily_tokens
     monthly_limit = quota.monthly_tokens if quota else policy.monthly_tokens
     if sum(map(charged_tokens, daily)) + requested > daily_limit or sum(map(charged_tokens, user_calls)) + requested > monthly_limit:
-        raise LimitReached('Sua cota de tokens foi atingida. O planejamento local continua disponível.')
+        raise LimitReached('O assistente está temporariamente indisponível. Você pode continuar pelo painel de planejamento.')
     recent = [c for c in user_calls if c.created_at >= now - timedelta(minutes=1)]
     if len(recent) >= policy.calls_per_minute:
         raise LimitReached('Aguarde um minuto antes de outra consulta à IA.')
