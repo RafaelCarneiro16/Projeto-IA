@@ -2,6 +2,7 @@
 
 The model never selects study times or executes writes. All actions are proposals.
 """
+from .temporary_limits import effective_policy
 import json
 import re
 from django.core.exceptions import ValidationError
@@ -186,7 +187,7 @@ def understand(interaction, conversation):
             from .diagnostics import record
             record(interaction,'validated_interpretation',result)
             return result
-    policy = AgentPolicy.current()
+    policy = effective_policy(AgentPolicy.current())
     recent = list(conversation.messages.exclude(pk=interaction.message_id).order_by('-created_at', '-id').values('role', 'text')[:8])
     from .intents import classify, normalize
     hint = classify(interaction.message.text, conversation.context)

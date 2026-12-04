@@ -1,4 +1,5 @@
 """Small Responses API adapter; no SDK, automatic retries, or remote write tools."""
+from .temporary_limits import effective_policy
 import json
 import time
 import urllib.error
@@ -100,7 +101,7 @@ def complete(interaction, component, context, *, classification=False, tool_cont
         ensure_external_enabled()
     if provider not in ('openai', 'mock') or (provider == 'openai' and not settings.OPENAI_API_KEY):
         raise ProviderUnavailable('A consulta generativa está desativada. Os recursos locais continuam disponíveis.')
-    policy = AgentPolicy.current()
+    policy = effective_policy(AgentPolicy.current())
     model = policy.selected_model or settings.AGENT_MODEL
     schema = structured_schema or (SCOPE_SCHEMA if classification else ANSWER_SCHEMA)
     output_limit = policy.interpretation_output_tokens if component == 'document_interpretation' else policy.output_tokens

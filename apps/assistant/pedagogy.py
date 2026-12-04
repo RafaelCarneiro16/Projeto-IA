@@ -3,6 +3,7 @@
 The local dependency graph feeds the existing scheduler. No keyword taxonomy and
 no claim of pedagogical accuracy without independent human evaluation.
 """
+from .temporary_limits import effective_policy
 import hashlib
 import json
 from collections import defaultdict
@@ -161,7 +162,7 @@ def fingerprint(document, model, chunks):
 def interpret_document(interaction, document):
     if document.conversation.user_id != interaction.message.conversation.user_id:
         raise PermissionDenied
-    policy = AgentPolicy.current()
+    policy = effective_policy(AgentPolicy.current())
     model = policy.selected_model or settings.AGENT_MODEL
     chunks = list(document.chunks.order_by('page', 'pk').values('page', 'text'))
     key = fingerprint(document, model, chunks)

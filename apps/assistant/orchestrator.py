@@ -1,4 +1,5 @@
 """Select local components first, use generative AI only when necessary."""
+from .temporary_limits import effective_policy
 from datetime import timedelta
 import re
 import time
@@ -262,7 +263,7 @@ def answer(interaction):
         if scope['scope'] == 'outside':
             interaction.status, interaction.reason = 'blocked', 'scope'
             return {'kind': 'blocked', 'text': OUTSIDE}, components
-    policy = AgentPolicy.current()
+    policy = effective_policy(AgentPolicy.current())
     generative_enabled = settings.AGENT_PROVIDER == 'mock' or (
         settings.AGENT_PROVIDER == 'openai' and external_enabled)
     components.append('retrieval')

@@ -7,6 +7,7 @@ from django.utils import timezone
 
 from .models import AgentPolicy, LLMCall, ModelPrice, UserQuota
 from .finance import financial_snapshot, record_budget_alerts
+from .temporary_limits import effective_policy, quotas_suspended
 
 
 class LimitReached(Exception):
@@ -27,6 +28,8 @@ def charged_cost(call):
 def reserve(interaction, component, model, provider, input_bound, output_bound):
     AgentPolicy.current()
     policy = AgentPolicy.objects.select_for_update().get(pk=1)
+    policy = effective_policy(policy)
+    unrestricted = quotas_suspended()
     if provider == 'openai' and policy.provider_block_reason:
         raise LimitReached('As chamadas externas estão bloqueadas por um erro de autenticação ou créditos. O administrador precisa corrigir a configuração e reabilitar o provedor.')
     user = interaction.message.conversation.user
@@ -40,7 +43,7 @@ def reserve(interaction, component, model, provider, input_bound, output_bound):
         raise LimitReached('O contexto excede o limite por chamada. Reduza o pedido.')
     requested = input_bound + output_bound
     own = list(interaction.calls.all())
-    if len(own) >= policy.calls_per_interaction or sum(map(charged_tokens, own)) + requested > policy.interaction_tokens:
+    if not unrestricted and (len(own) >= policy.calls_per_interaction or sum(map(charged_tokens, own)) + requested > policy.interaction_tokens):
         raise LimitReached('O limite de chamadas ou tokens desta interação foi atingido.')
     now = timezone.now()
     month = now.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
@@ -49,12 +52,12 @@ def reserve(interaction, component, model, provider, input_bound, output_bound):
     daily = [c for c in user_calls if timezone.localdate(c.created_at) == timezone.localdate(now)]
     daily_limit = quota.daily_tokens if quota else policy.daily_tokens
     monthly_limit = quota.monthly_tokens if quota else policy.monthly_tokens
-    if sum(map(charged_tokens, daily)) + requested > daily_limit or sum(map(charged_tokens, user_calls)) + requested > monthly_limit:
+    if not unrestricted and (sum(map(charged_tokens, daily)) + requested > daily_limit or sum(map(charged_tokens, user_calls)) + requested > monthly_limit):
         raise LimitReached('Sua cota de tokens foi atingida. O planejamento local continua disponível.')
     recent = [c for c in user_calls if c.created_at >= now - timedelta(minutes=1)]
-    if len(recent) >= policy.calls_per_minute:
+    if not unrestricted and len(recent) >= policy.calls_per_minute:
         raise LimitReached('Aguarde um minuto antes de outra consulta à IA.')
-    if sum(map(charged_tokens, calls)) + requested > policy.global_monthly_tokens:
+    if not unrestricted and sum(map(charged_tokens, calls)) + requested > policy.global_monthly_tokens:
         raise LimitReached('O orçamento global de tokens foi atingido.')
     price = ModelPrice.objects.filter(model=model).order_by('-created_at', '-pk').first() if provider == 'openai' else None
     if provider == 'openai' and price is None:
