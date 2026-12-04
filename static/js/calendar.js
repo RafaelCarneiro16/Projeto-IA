@@ -5,12 +5,68 @@ document.addEventListener("DOMContentLoaded", () => {
   if (!window.FullCalendar) { status.textContent = "Não foi possível carregar o calendário. Atualize a página."; return; }
   const authenticated = Boolean(element.dataset.eventsUrl);
   const routine = element.dataset.agendaView === 'routine';
-  const timeGrid = element.dataset.agendaView === 'week' || routine;
+  const weekly = element.dataset.agendaView === 'week';
+  const timeGrid = weekly || routine;
+  const weeklySlotMinutes = 15;
   const calendarHeight = () => timeGrid ? Math.max(360, Math.floor(innerHeight - element.getBoundingClientRect().top - 52)) : 'auto';
   const key = "studyagent:events:v1";
   const categories = ["study", "break", "exam", "assignment", "class", "personal"];
   let records = [];
   let mutationFeedback = '';
+  let slotResizeScheduled = false;
+  let weeklySlotLayout = '';
+
+  function resizeEmptyWeeklySlots() {
+    if (!weekly || slotResizeScheduled) return;
+    slotResizeScheduled = true;
+    requestAnimationFrame(() => {
+      slotResizeScheduled = false;
+      const { activeStart, activeEnd } = calendar.view;
+      const occupied = new Set();
+      const shortPauses = new Set();
+      const minuteOfDay = date => date.getHours() * 60 + date.getMinutes() + date.getSeconds() / 60 + date.getMilliseconds() / 60_000;
+      for (const event of calendar.getEvents()) {
+        if (event.allDay || !event.start || ['background', 'inverse-background', 'none'].includes(event.display)) continue;
+        const shortPause = event.classNames?.includes('event-break') && event.end &&
+          event.end - event.start <= 10 * 60_000;
+        let start = new Date(Math.max(event.start, activeStart));
+        const end = new Date(Math.min(event.end ?? event.start.getTime() + 1, activeEnd));
+        while (start < end) {
+          const nextDay = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 1);
+          const lastMinute = end < nextDay ? minuteOfDay(end) : 24 * 60;
+          const firstSlot = Math.floor(minuteOfDay(start) / weeklySlotMinutes) * weeklySlotMinutes;
+          for (let minute = firstSlot; minute < lastMinute; minute += weeklySlotMinutes) {
+            occupied.add(minute);
+            if (shortPause) shortPauses.add(minute);
+          }
+          start = nextDay;
+        }
+      }
+
+      const layout = Array.from({ length: 24 * 60 / weeklySlotMinutes }, (_, index) => {
+        const minute = index * weeklySlotMinutes;
+        return shortPauses.has(minute) ? 'weekly-pause-slot' : occupied.has(minute) ? '' : 'weekly-empty-slot';
+      });
+      const signature = layout.join('|');
+      if (signature === weeklySlotLayout) return;
+      weeklySlotLayout = signature;
+      const slots = [...element.querySelectorAll('.fc-timegrid-slot-lane[data-time]')];
+      const scroller = slots[0]?.closest('.fc-scroller');
+      const scrollerTop = scroller?.getBoundingClientRect().top;
+      const anchor = scroller && slots.find(slot => slot.getBoundingClientRect().bottom > scrollerTop);
+      const anchorOffset = anchor && anchor.getBoundingClientRect().top - scrollerTop;
+      calendar.setOption('slotLaneClassNames', ({ time }) => {
+        const slotClass = layout[time.milliseconds / (weeklySlotMinutes * 60_000)];
+        return slotClass ? [slotClass] : [];
+      });
+      calendar.updateSize();
+      if (anchor) {
+        const restored = element.querySelector(`.fc-timegrid-slot-lane[data-time="${anchor.dataset.time}"]`);
+        const scrollArea = restored?.closest('.fc-scroller');
+        if (scrollArea) scrollArea.scrollTop += restored.getBoundingClientRect().top - scrollArea.getBoundingClientRect().top - anchorOffset;
+      }
+    });
+  }
   if (!authenticated && !routine) {
     try {
       const raw = localStorage.getItem(key);
@@ -30,13 +86,38 @@ document.addEventListener("DOMContentLoaded", () => {
     locale: "pt-br", initialView: timeGrid?'timeGridWeek':"dayGridMonth", initialDate:element.dataset.date||undefined, height:calendarHeight(), firstDay: 1,scrollTime:'06:00:00',
     slotMinTime:'00:00:00',slotMaxTime:'24:00:00',allDaySlot:!routine,
     dayHeaderFormat:routine?{weekday:'short'}:undefined,
+    ...(weekly && {
+      slotDuration: { minutes: weeklySlotMinutes },
+      slotLabelInterval: '01:00:00',
+      eventsSet: resizeEmptyWeeklySlots,
+      slotEventOverlap: false,
+      eventMinHeight: 0,
+      eventTimeFormat: { hour: '2-digit', minute: '2-digit', hour12: false },
+      eventContent: ({ event, timeText }) => {
+        const short = event.start && event.end && event.end - event.start <= 10 * 60_000;
+        const pause = event.classNames.includes('event-break');
+        const title = document.createElement('span');
+        title.className = 'weekly-event-title';
+        title.textContent = short && pause ? 'Pausa' : event.title;
+        if (short || !timeText) return { domNodes: [title] };
+        const time = document.createElement('span');
+        time.className = 'weekly-event-time';
+        time.textContent = timeText;
+        return { domNodes: [time, title] };
+      },
+    }),
     headerToolbar: routine?false:{ left: "prev,next today", center: "title", right:element.dataset.agendaView?'':"dayGridMonth,timeGridWeek,timeGridDay" },
     windowResize:()=>{if(timeGrid)calendar.setOption('height',calendarHeight());},
     buttonText: { today: "Hoje", month: "Mês", week: "Semana", day: "Dia" },
     nowIndicator: !routine, navLinks: !routine, dayMaxEvents: 3, selectable: false,
     dayCellClassNames:info=>!routine && info.date.toLocaleDateString('en-CA')===element.dataset.date?['agenda-selected-day']:[],
-    eventDidMount:info=>{info.el.title=info.event.title;info.el.setAttribute('aria-label',info.event.title);},
+    eventDidMount: info => {
+      const label = weekly && info.timeText ? `${info.timeText} · ${info.event.title}` : info.event.title;
+      info.el.title = label;
+      info.el.setAttribute('aria-label', label);
+    },
     datesSet:info=>{
+      resizeEmptyWeeklySlots();
       if(!authenticated || !element.dataset.agendaView)return;
       mutationFeedback='';
       const date=calendar.getDate();const selected=new Date(date.getTime()-date.getTimezoneOffset()*60000).toISOString().slice(0,10);
@@ -71,6 +152,7 @@ document.addEventListener("DOMContentLoaded", () => {
     eventClick: info => { if (!authenticated && !routine) { info.jsEvent.preventDefault(); openDialog(records.find(item => item.id === info.event.id)); } },
     eventDrop:persistMove,
     eventResize:persistMove,
+    eventChange: resizeEmptyWeeklySlots,
   });
   calendar.render();
   element._calendar=calendar;

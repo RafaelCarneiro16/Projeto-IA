@@ -65,6 +65,8 @@ def answer(conversation,reference,value):
         if field=='topics':value=values
         elif card['kind']=='single':value=values[0]
     if field=='answer':return {}
+    if field == 'topics' and card['kind'] == 'text' and isinstance(value, str):
+        value = [topic.strip() for topic in value.replace('\n', ',').split(',') if topic.strip()]
     return validate_facts({field:value})
 
 

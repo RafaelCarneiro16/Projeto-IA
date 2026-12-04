@@ -19,7 +19,7 @@ def classify(text, context=None):
         return 'greeting'
     if re.search(r'\b(apost[ae]|cassino|namorad[oa]|fofoca|horoscopo|receita culinaria|comprar acoes)\b', value):
         return 'outside'
-    if re.search(r'\b(replanej|remarc|reorganiz)', value):
+    if re.search(r'\b(replanej|remarc|reorganiz)|\bnao consegui estudar\b.{0,100}\brestante da semana\b', value):
         return 'replan'
     if re.search(r'\b(planej|cronograma|organiz\w*.{0,25}(estud|semana)|(?:distribu|divid)\w*.{0,25}estud)', value):
         return 'planning'

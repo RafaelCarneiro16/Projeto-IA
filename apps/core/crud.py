@@ -52,6 +52,8 @@ def delete_record(request, *, model, return_name, pk, warning=None):
     obj = get_object_or_404(model.objects.filter(user=request.user), pk=pk)
     if model._meta.model_name == 'event' and obj.routine_series_id:
         warning = 'Exclui apenas esta ocorrência. Os demais compromissos da série permanecem na agenda. Para remover a série inteira, use Minha rotina no perfil.'
+    elif model._meta.model_name == 'event' and obj.study_task_id:
+        warning = 'O bloco e a atividade vinculada no plano de estudos serão excluídos.'
     if request.method == "POST":
         with transaction.atomic():
             if model._meta.model_name == 'event' and obj.routine_series_id:

@@ -4,8 +4,9 @@ const vm = require("node:vm");
 const { readFileSync } = require("node:fs");
 const source = readFileSync("static/js/calendar.js", "utf8");
 
-function page(storage = new Map()) {
+function page(storage = new Map(), view) {
   const nodes = new Map();
+  const frames = [];
   function node(id) {
     if (!nodes.has(id)) nodes.set(id, { dataset: {}, value: "", textContent: "", handlers: {}, hidden: false, open: false,
       addEventListener(type, action) { this.handlers[type] = action; }, setAttribute() {},
@@ -21,14 +22,21 @@ function page(storage = new Map()) {
     getEventSources() { return [{ remove: () => { this.events = []; } }]; }
     addEventSource(items) { this.events = items; }
   }
+  if (view) {
+    node("calendar").dataset = { agendaView: view, eventsUrl: "/agenda/eventos/" };
+    node("calendar").getBoundingClientRect = () => ({ top: 100 });
+    node("calendar").querySelectorAll = () => [];
+  }
   vm.runInNewContext(source, {
-    document: { addEventListener: (type, callback) => callback(), getElementById: node },
+    document: { addEventListener: (type, callback) => callback(), getElementById: node, createElement: () => ({}) },
+    innerHeight: 800,
+    requestAnimationFrame: callback => frames.push(callback),
     window: { FullCalendar: { Calendar } }, FullCalendar: { Calendar },
     localStorage: { getItem: key => storage.get(key), setItem: (key, value) => storage.set(key, value) },
     crypto: { randomUUID: () => "temporary-local-id" }, confirm: () => true,
     fetch: () => { throw Error("A guest calendar must never upload data"); },
   });
-  return { node, calendar, storage, submit: () => node("guest-event-form").handlers.submit({ preventDefault() {} }) };
+  return { node, calendar, storage, frames, submit: () => node("guest-event-form").handlers.submit({ preventDefault() {} }) };
 }
 
 test("visitor creates, reloads, edits and removes only local events", () => {
@@ -61,4 +69,53 @@ test("calendar exposes month, week and day navigation", () => {
   const env = page();
   assert.match(env.calendar.options.headerToolbar.right, /dayGridMonth,timeGridWeek,timeGridDay/);
   assert.equal(env.calendar.options.locale, "pt-br");
+});
+
+test("weekly blocks use real times without overlapping minimum heights", () => {
+  const { options } = page(new Map(), "week").calendar;
+  assert.equal(options.slotEventOverlap, false);
+  assert.equal(options.eventMinHeight, 0);
+  assert.equal(options.slotDuration.minutes, 15);
+
+  const start = new Date("2026-11-30T13:00:00");
+  const pause = options.eventContent({
+    event: { start, end: new Date("2026-11-30T13:05:00"), title: "Pausa entre blocos", classNames: ["event-break"] },
+    timeText: "13:00 - 13:05",
+  });
+  assert.equal(pause.domNodes.length, 1);
+  assert.equal(pause.domNodes[0].textContent, "Pausa");
+
+  const study = options.eventContent({
+    event: { start, end: new Date("2026-11-30T13:30:00"), title: "Árvore de decisão", classNames: ["event-study"] },
+    timeText: "13:00 - 13:30",
+  });
+  assert.equal(study.domNodes[0].textContent, "13:00 - 13:30");
+  assert.equal(study.domNodes[1].textContent, "Árvore de decisão");
+});
+
+test("weekly gaps shrink within an occupied hour without shrinking its appointments", () => {
+  const { calendar, frames } = page(new Map(), "week");
+  const at = time => new Date(`2026-11-30T${time}:00`);
+  calendar.view = { activeStart: at("00:00"), activeEnd: new Date("2026-12-07T00:00:00") };
+  const activity = { start: at("16:40"), end: at("17:00") };
+  const availability = { start: at("16:00"), end: at("18:00"), display: "background" };
+  const pause = { start: at("16:55"), end: at("17:00"), classNames: ["event-break"] };
+  let events = [activity, availability, pause];
+  calendar.getEvents = () => events;
+  calendar.setOption = (name, value) => { calendar.options[name] = value; };
+  calendar.updateSize = () => {};
+  calendar.options.eventsSet();
+  frames.shift()();
+  const classes = name => [975, 990, 1005, 1020].map(minute =>
+    calendar.options.slotLaneClassNames({ time: { milliseconds: minute * 60_000 } }).includes(name)
+  );
+  assert.deepEqual(classes("weekly-empty-slot"), [true, false, false, true]);
+  assert.deepEqual(classes("weekly-pause-slot"), [false, false, true, false]);
+  activity.start = at("16:15");
+  activity.end = at("16:30");
+  events = [activity, availability];
+  calendar.options.eventChange();
+  frames.shift()();
+  assert.deepEqual(classes("weekly-empty-slot"), [false, true, true, true]);
+  assert.deepEqual(classes("weekly-pause-slot"), [false, false, false, false]);
 });

@@ -237,7 +237,7 @@ def _tag_rule(session, rule_id):
         rule_ids.append(rule_id)
 
 
-def _insert_break_events(schedule, rule_id):
+def _insert_break_events(schedule, rule_id, busy):
     minutes = schedule.get('pause_duration_minutes', schedule['parameters'].get('break_minutes', 0))
     if minutes <= 0:
         return []
@@ -250,6 +250,8 @@ def _insert_break_events(schedule, rule_id):
         start = datetime.fromisoformat(following['start'])
         gap = int((start - end).total_seconds() // 60)
         if gap != minutes or end.date() != start.date():
+            continue
+        if any(busy_start < start and busy_end > end for busy_start, busy_end in busy):
             continue
         pause = {
             'topic': previous['topic'],
@@ -266,7 +268,7 @@ def _insert_break_events(schedule, rule_id):
     return breaks
 
 
-def apply_scientific_adaptations(schedule, rules):
+def apply_scientific_adaptations(schedule, rules, *, busy=()):
     """Apply validated rules to the proposal and report only effects the plan contains."""
     adaptations = []
     for rule in rules:
@@ -334,7 +336,7 @@ def apply_scientific_adaptations(schedule, rules):
                     'Conteúdos de blocos marcados como não cumpridos foram considerados novamente nos horários disponíveis.'
                 )
         elif action_type == 'inserir_pausa':
-            applied = bool(_insert_break_events(schedule, rule['id']))
+            applied = bool(_insert_break_events(schedule, rule['id'], busy))
             if not applied:
                 schedule['warnings'].append(
                     'Não houve dois blocos consecutivos que permitissem inserir um evento de pausa nesta proposta.'
@@ -640,6 +642,18 @@ def build_schedule(facts, busy, *, session_minutes=25, daily_limit=180, now=None
         'pause_duration_minutes': pause_duration,
         'algorithm': 'eleva-heuristic-v1',
     }
+
+
+def validate_schedule_intervals(sessions, busy, *, now=None):
+    intervals = sorted((datetime.fromisoformat(session['start']), datetime.fromisoformat(session['end']))
+                       for session in sessions)
+    last_end = None
+    for start, end in intervals:
+        if (start >= end or (now is not None and start <= now)
+                or (last_end is not None and start < last_end)
+                or any(busy_start < end and busy_end > start for busy_start, busy_end in busy)):
+            raise ValidationError('Há um conflito de horários no planejamento. Gere uma nova prévia.')
+        last_end = end
 
 
 def busy_times(user, *, exclude_ids=()):

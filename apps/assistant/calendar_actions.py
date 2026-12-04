@@ -107,11 +107,11 @@ def target(user, operation):
     return item
 
 
-def place_study(user, event, operation, conversation):
+def place_study(user, event, operation, conversation, *, reserved=()):
     """Choose a point-move locally. Preserve all other sessions and the plan deadline."""
     from apps.planner.availability import Slot, merge_slots
     from .planning import profile_facts
-    if event.source != 'planner' or event.category != 'study':
+    if (event.source != 'planner' and not event.study_task_id) or event.category != 'study' or event.status == Event.Status.DONE:
         raise ValidationError('Esta alteração é própria de uma sessão de estudo planejada.')
     if not operation.get('start_date'):
         raise ValidationError('Em qual data você deseja estudar?')
@@ -121,6 +121,7 @@ def place_study(user, event, operation, conversation):
     facts, profile = profile_facts(user, conversation)
     daily = Event.objects.filter(user=user,category='study',start__date=day).exclude(pk=event.pk)
     used_minutes = sum(int((e.end-e.start).total_seconds()/60) for e in daily)
+    used_minutes += sum(int((end-start).total_seconds()/60) for start, end in reserved if timezone.localdate(start) == day)
     if used_minutes+int((event.end-event.start).total_seconds()/60) > (profile.max_daily_study_minutes if profile else 180):
         raise ValidationError('A troca ultrapassaria o limite diário do planejamento. Escolha outro dia ou solicite replanejamento.')
     windows = merge_slots([Slot(w['weekday'], time.fromisoformat(w['start']), time.fromisoformat(w['end'])) for w in facts.get('availability',[])])
@@ -129,8 +130,10 @@ def place_study(user, event, operation, conversation):
         if window.weekday != day.weekday(): continue
         left = timezone.make_aware(datetime.combine(day,window.start)); right = timezone.make_aware(datetime.combine(day,window.end))
         pieces = [(max(left,timezone.now()),right)]
-        for busy in Event.objects.filter(user=user,start__lt=right,end__gt=left).exclude(pk=event.pk):
-            pieces = [(a,b) for l,r in pieces for a,b in ((l,min(r,busy.start)),(max(l,busy.end),r)) if a < b]
+        busy_times = list(Event.objects.filter(user=user,start__lt=right,end__gt=left)
+                          .exclude(pk=event.pk).values_list('start', 'end'))
+        for busy_start, busy_end in [*busy_times, *reserved]:
+            pieces = [(a,b) for l,r in pieces for a,b in ((l,min(r,busy_start)),(max(l,busy_end),r)) if a < b]
         intervals.extend(pieces)
     duration = event.end-event.start
     original = timezone.localtime(event.start)
@@ -151,6 +154,10 @@ def place_study(user, event, operation, conversation):
         end = start+duration
     if not any(a<=start and end<=b for a,b in intervals):
         raise ValidationError('O novo horário está fora da disponibilidade confirmada ou tem conflito.')
+    if event.study_task_id:
+        plan = event.study_task.plan
+        if timezone.localdate(start) < plan.start_date or timezone.localdate(end-timedelta(microseconds=1)) > plan.deadline:
+            raise ValidationError('O novo horário precisa estar dentro do período do plano.')
     validate_study_order(event,start,end)
     return start,end
 
@@ -229,7 +236,7 @@ def apply(user, operations, expected=None, conversation=None):
         elif action == 'move_study':
             start,end = place_study(user,item,op,conversation)
             op['start'], op['end'] = start.isoformat(), end.isoformat()
-            before = {'start':item.start.isoformat(),'end':item.end.isoformat()}
+            before = {'start':item.start.isoformat(),'end':item.end.isoformat(), 'status':item.status}
             if item.study_task_id:
                 task = item.study_task
                 if timezone.localdate(end-timedelta(microseconds=1)) > task.plan.deadline:
@@ -244,8 +251,11 @@ def apply(user, operations, expected=None, conversation=None):
                     if session['start'] == before['start'] and session['end'] == before['end']:
                         session['event_id'] = item.pk
                 plan.save(update_fields=['data'])
-            item.start,item.end = start,end; item.save()
-            ExecutionRecord.objects.create(user=user,event=item,task=item.study_task,action='reschedule',before=before,after={'start':start.isoformat(),'end':end.isoformat()})
+            item.start, item.end = start, end
+            if item.status == Event.Status.MISSED:
+                item.status = Event.Status.PLANNED
+            item.save()
+            ExecutionRecord.objects.create(user=user,event=item,task=item.study_task,action='reschedule',before=before,after={'start':start.isoformat(),'end':end.isoformat(), 'status':item.status})
         elif action in ('create_series', 'update_series'):
             item = item or RoutineCommitment(user=user, origin='assisted')
             for field in ('title', 'kind', 'weekdays', 'start_date', 'end_date', 'start_time', 'end_time'):
@@ -316,6 +326,63 @@ def propose(conversation, operations):
     last = conversation.calendar_proposals.order_by('-version').first()
     proposal = CalendarProposal.objects.create(conversation=conversation, operations=operations, targets=versions, version=last.version+1 if last else 1)
     return {'kind': 'calendar_proposal', 'text': 'Confira as alterações propostas. Só vou aplicá-las após sua confirmação.', 'calendar_proposal': card(proposal)}
+
+
+def propose_missed_studies(conversation, study_date=None, request_text=''):
+    from .intents import normalize
+    from .planning import profile_facts
+
+    user = conversation.user
+    today = timezone.localdate()
+    sessions = Event.objects.filter(
+        user=user, category=Event.Category.STUDY, status=Event.Status.MISSED, end__lte=timezone.now(),
+        study_task__plan__status='active', study_task__plan__user=user,
+    ).select_related('study_task__plan').order_by('start', 'pk')
+    if study_date:
+        sessions = sessions.filter(start__date=study_date)
+    sessions = list(sessions)
+    if not sessions:
+        return None
+    plans = {event.study_task.plan_id: event.study_task.plan for event in sessions}
+    if len(plans) > 1:
+        named = [plan for plan in plans.values() if normalize(plan.name) in request_text]
+        if len(named) != 1:
+            return {'kind': 'questions', 'text': 'Há sessões não cumpridas em mais de um plano. Qual deles você quer ajustar? '
+                    + ', '.join(plan.name for plan in plans.values()) + '.'}
+        sessions = [event for event in sessions if event.study_task.plan_id == named[0].pk]
+    plan = sessions[0].study_task.plan
+    if plan.deadline < today:
+        return {'kind': 'questions', 'text': f'O prazo de “{plan.name}” já passou. Informe um novo prazo para poder reagendar.'}
+    facts, _ = profile_facts(user, conversation)
+    weekdays = {window['weekday'] for window in facts.get('availability', [])}
+    if not weekdays:
+        return {'kind': 'questions', 'text': 'Informe os dias e horários em que você pode estudar para eu encaixar as sessões não cumpridas.'}
+
+    operations, reserved, remaining = [], [], []
+    for event in sessions:
+        day = max(today, plan.start_date)
+        while len(operations) < 40 and day <= min(plan.deadline, today + timedelta(days=180)):
+            if day.weekday() in weekdays:
+                operation = {'action': 'move_study', 'target_id': event.pk, 'start_date': day.isoformat()}
+                try:
+                    start, end = place_study(user, event, operation, conversation, reserved=reserved)
+                except ValidationError:
+                    pass
+                else:
+                    operations.append({**operation, 'start': start.isoformat(), 'end': end.isoformat()})
+                    reserved.append((start, end))
+                    break
+            day += timedelta(days=1)
+        else:
+            remaining.append(event.title)
+    if not operations:
+        return {'kind': 'questions', 'text': f'Não encontrei um horário livre para as sessões não cumpridas de “{plan.name}” '
+                f'até {plan.deadline:%d/%m}. Informe outros horários disponíveis para eu tentar novamente.'}
+    response = propose(conversation, operations)
+    response['text'] = 'Encontrei novos horários para as sessões não cumpridas. Confira e confirme para atualizar a agenda.'
+    if remaining:
+        response['clarifications'] = ['Continuam pendentes: ' + ', '.join(remaining) + '.']
+    return response
 
 
 @transaction.atomic

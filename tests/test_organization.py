@@ -64,6 +64,40 @@ class OrganizationTests(TestCase):
         with self.assertRaises(ValidationError):
             Event.objects.create(user=self.a, title="Inválido", start=timezone.now(), end=timezone.now()-timedelta(hours=1))
 
+    def test_subject_schedule_creates_and_updates_calendar_blocks(self):
+        semester = Semester.objects.create(
+            user=self.a, name="Período curto", start_date=date(2026, 11, 30), end_date=date(2026, 12, 6),
+        )
+        data = {"name": "Inteligência Artificial", "semester": semester.pk,
+                "class_times_0": "08:00–09:40", "class_times_2": "14:00-15:00, 16:00-17:00"}
+        self.assertEqual(self.client.post(reverse("academics:subject_create"), data).status_code, 302)
+        subject = Subject.objects.get(name=data["name"])
+        response = self.client.get(reverse("calendar_app:events"), {
+            "start": "2026-11-29T00:00:00-03:00", "end": "2026-12-14T00:00:00-03:00", "scope": "all",
+        })
+        self.assertEqual([event["title"] for event in response.json()], [subject.name] * 3)
+        self.assertEqual(list(subject.generated_classes.values_list("category", flat=True)), ["class"] * 3)
+
+        data["class_times_2"] = ""
+        url = reverse("academics:subject_edit", args=[subject.pk])
+        self.assertEqual(self.client.post(url, data).status_code, 302)
+        self.assertEqual(self.client.post(url, data).status_code, 302)
+        self.assertEqual(subject.generated_classes.count(), 1)
+        self.assertEqual(self.client.post(reverse("academics:semester_edit", args=[semester.pk]), {
+            "name": semester.name, "start_date": "2026-11-30", "end_date": "2026-12-07",
+        }).status_code, 302)
+        self.assertEqual(subject.generated_classes.count(), 2)
+        self.assertEqual(self.client.post(reverse("academics:subject_delete", args=[subject.pk])).status_code, 302)
+        self.assertFalse(Event.objects.filter(title=data["name"]).exists())
+
+    def test_subject_schedule_rejects_overlapping_intervals(self):
+        response = self.client.post(reverse("academics:subject_create"), {
+            "name": "Horário inválido", "semester": self.semester_a.pk,
+            "class_times_0": "08:00-10:00, 09:00-11:00",
+        })
+        self.assertFormError(response.context["form"], "class_times_0", "Os horários de aula deste dia não podem se sobrepor.")
+        self.assertFalse(Event.objects.exists())
+
     def event_data(self, **extra):
         data = {"title": "Prova A", "category": "exam", "subject": self.subject_a.pk, "start": "2026-11-20T09:00", "end": "2026-11-20T10:00", "description": "Revisar"}
         data.update(extra); return data

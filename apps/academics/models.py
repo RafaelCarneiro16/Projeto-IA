@@ -41,6 +41,8 @@ class Semester(OwnedModel):
 
 
 class Subject(OwnedModel):
+    WEEKDAYS = ("Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado", "Domingo")
+
     class Difficulty(models.IntegerChoices):
         VERY_EASY = 1, "1 - Muito fácil"
         EASY = 2, "2 - Fácil"
@@ -52,6 +54,7 @@ class Subject(OwnedModel):
     name = models.CharField("disciplina", max_length=140)
     teacher = models.CharField("professor(a)", max_length=140, blank=True)
     schedule = models.CharField("dias e horários", max_length=200, blank=True)
+    class_times = models.JSONField(default=dict, blank=True)
     location = models.CharField("sala ou local", max_length=140, blank=True)
     notes = models.TextField("anotações", max_length=4000, blank=True)
     difficulty = models.PositiveSmallIntegerField(
@@ -71,6 +74,13 @@ class Subject(OwnedModel):
                 name="academics_subject_valid_difficulty",
             ),
         ]
+
+    @property
+    def display_schedule(self):
+        return " · ".join(
+            f"{day}: {', '.join(f'{start}–{end}' for start, end in self.class_times[str(index)])}"
+            for index, day in enumerate(self.WEEKDAYS) if str(index) in self.class_times
+        ) or self.schedule
 
     def __str__(self):
         return self.name
